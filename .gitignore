@@ -42,3 +42,4 @@ next-env.d.ts
 
 .claude/
 Conception-appli-matchpoint.pdf
+doc/maquette/*.fig
