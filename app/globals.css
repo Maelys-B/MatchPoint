@@ -37,8 +37,8 @@
   --color-clay: #b5502d;
   --color-grass: #3f7d33;
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
 }
 
 body {
