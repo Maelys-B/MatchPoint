@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-slam="ao"] {
+  --brand: #1e7fcb;
+  --brand-deep: #0b3d6b;
+  --brand-soft: #eef5fb;
+}
+
+[data-slam="rg"] {
+  --brand: #b5502d;
+  --brand-deep: #4a1e10;
+  --brand-soft: #f7eee6;
+}
+
+[data-slam="wimbledon"] {
+  --brand: #3f7d33;
+  --brand-deep: #1c3a17;
+  --brand-soft: #f1f5eb;
+}
+
+[data-slam="usopen"] {
+  --brand: #2b5797;
+  --brand-deep: #10223f;
+  --brand-soft: #edf1f8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: #14213d;
+  --color-ball: #d9f03c;
+
+  --color-hard: #1e7fcb;
+  --color-clay: #b5502d;
+  --color-grass: #3f7d33;
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--brand-soft);
+  color: var(--color-ink);
 }
