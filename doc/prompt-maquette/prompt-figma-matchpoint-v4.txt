@@ -1,0 +1,48 @@
+Mets à jour les maquettes de « MatchPoint » avec les modifications suivantes. Garde la direction artistique existante.
+
+1. FICHE JOUEUR · BLOC « EN COURS / PROCHAIN TOURNOI »
+Les boutons dépendent de la situation du joueur (4 variantes à maquetter) :
+- En cours de tournoi ET en train de jouer : badge « En direct » + deux boutons « Voir le match » (plein) et « Voir le tableau » (contour).
+- En cours de tournoi mais pas en train de jouer (entre deux matchs) : un seul bouton « Voir le tableau ».
+- Prochain tournoi connu (son tableau est donc déjà tiré) : un seul bouton « Voir le tableau ».
+- Prochain tournoi non annoncé : aucun bouton, simple mention grise.
+Sur mobile, boutons en pleine largeur, l'un sous l'autre (cibles de 44 px).
+
+2. FACE-À-FACE · DUEL PAR SURFACE À L'HORIZONTALE
+- Sur desktop ET sur mobile, le face-à-face par surface est horizontal : une ligne par surface (Dur, Terre battue, Gazon).
+- Chaque ligne : valeur du joueur de gauche – barre qui part du centre vers la gauche – libellé de la surface au centre – barre qui part du centre vers la droite – valeur du joueur de droite. Barres dans la couleur de la surface.
+- Au-dessus des 3 lignes, les noms des deux joueurs (gauche / droite) pour savoir qui est qui.
+
+3. PAGE MATCH · TABLEAU D'AFFICHAGE MOBILE À LA VERTICALE
+- Desktop : inchangé (portraits de chaque côté, sets empilés au centre).
+- Mobile : disposition verticale, un joueur par ligne, comme un vrai tableau d'affichage :
+      [portrait] Alexander Zverev   ●   6   4   30
+      [portrait] Daniil Medvedev        4   3   15
+  - Ligne 1 : portrait, nom, pays, puis ses jeux pour chaque set, alignés en colonnes.
+  - Ligne 2 : même chose pour l'autre joueur, juste en dessous : chaque score est en face de la tête du joueur concerné.
+  - Une colonne par set (S1, S2, S3), libellés des colonnes en petit au-dessus ; le set en cours mis en évidence.
+  - Dernière colonne : les points du jeu en cours (15, 30, 40, AV), uniquement en direct.
+  - Petite balle jaune à côté du nom du serveur.
+  - Jeux décisifs en petit en exposant (7⁵).
+- Même disposition verticale pour les matchs terminés sur mobile (sans la colonne des points).
+
+4. PAGE MATCH TERMINÉ (ouverte depuis la fiche joueur)
+- Ajoute sous le tableau d'affichage les blocs déjà présents sur la page match en direct : « Le parcours dans le tournoi », « Profil comparé », puis les boutons « Voir le face-à-face complet » et « Voir le tableau du tournoi ».
+- Corrige « Victoire de Alexander Zverev » en « Victoire d'Alexander Zverev ».
+
+5. TOURNOIS · ONGLET « PASSÉS »
+- Tous les tournois joués de la saison, Grands Chelems compris, dans l'ordre chronologique des dates (de janvier au dernier tournoi joué). Plus de séparation « Grands Chelems » / « Autres tournois ».
+- Les Grands Chelems restent repérables dans la liste : carte plus grande, mention « GRAND CHELEM ».
+- Chaque tournoi : dates, nom, badge de surface, vainqueur, finaliste, lien « Voir le tableau ».
+
+5 bis. FICHE JOUEUR · SENS DES FLÈCHES DE L'HISTORIQUE
+- Flèche GAUCHE = tournois passés (plus anciens), flèche DROITE = tournois suivants (plus récents).
+- À l'ouverture, on est sur le dernier tournoi joué : c'est la flèche DROITE qui est grisée (rien de plus récent), la gauche est active.
+- Sur le premier tournoi de la saison, c'est la flèche GAUCHE qui est grisée.
+- Le repère suit l'ordre chronologique : le dernier tournoi joué affiche « Tournoi 22 sur 22 », le premier « Tournoi 1 sur 22 ».
+
+6. COHÉRENCE DES 4 THÈMES
+- L'accueil mobile Open d'Australie a été raccourci (3 184 px) mais pas les versions Roland-Garros, Wimbledon et US Open (4 008 px) : applique la même mise en page aux 4 thèmes, seules les couleurs changent.
+
+LIVRABLES
+- Fiche joueur (4 variantes du bloc : en match, entre deux matchs, prochain tournoi connu, non annoncé), Face-à-face (surfaces horizontales), Match en direct et Match terminé mobile (tableau vertical), Tournois · Passés, accueil mobile des 4 thèmes.

@@ -1,0 +1,87 @@
+Mets à jour les maquettes de « MatchPoint » avec les modifications suivantes. Garde la direction artistique existante (thèmes aux couleurs des courts des Grands Chelems, style moderne et épuré, portraits détourés, navbar avec la balle dans une encoche).
+
+1. NAVIGATION MOBILE
+- La barre de navigation mobile passe EN HAUT de l'écran (plus en bas), sous le logo.
+- Même barre que sur desktop : coins arrondis, balle jaune dans une encoche sous l'onglet actif.
+- Libellés courts pour tenir sur 390 px : Accueil, Classement, Tournois, H2H, Actus.
+
+2. RECHERCHE DE JOUEURS (partout)
+- Ajoute une barre de recherche de joueur en haut de chaque fiche joueur, pour passer directement à un autre joueur.
+- Sur la page Classement, la barre de recherche trouve N'IMPORTE QUEL joueur, même hors du top 150. Résultats en deux groupes :
+  - « Dans le classement » : les joueurs du top 150 qui correspondent (rang, portrait, nom, drapeau)
+  - « Autres joueurs » : les joueurs hors top 150 (nom, drapeau, mention « Hors top 150 »)
+- État « Balle out ! Aucun joueur trouvé » si rien ne correspond.
+
+3. PAGE D'ACCUEIL
+- Retire « La course au trône » de l'accueil : elle passe sur la page Classement (sous le podium).
+- À la place, un bloc « À l'affiche » mis en avant :
+  - s'il y a un match en direct : les deux portraits détourés face à face, le score en direct façon tableau d'affichage, le nom du tournoi et du tour, un bouton principal « Voir le face-à-face » et un lien « Voir le match »
+  - s'il n'y a pas de match en direct : le prochain tournoi (nom, dates, ville, badge de surface)
+- Maquette les deux variantes du bloc.
+
+4. PAGE FACE-À-FACE (H2H)
+Desktop : les deux portraits détourés en grand de chaque côté, les stats au centre.
+Mobile : disposition VERTICALE, de haut en bas :
+- en haut, le portrait du joueur 1 avec son nom ;
+- au centre, les scores empilés : la valeur du joueur 1 en haut, celle du joueur 2 en bas, alignées avec leurs portraits ;
+- en bas, le portrait du joueur 2 avec son nom.
+Chaque stat suit la même logique : chiffre du haut = joueur du haut, chiffre du bas = joueur du bas.
+
+Les blocs de la page, dans cet ordre :
+1. Bilan des confrontations : uniquement les victoires de chacun, en très grand (ex. 2 – 2), avec le pourcentage de victoires de chacun. Pas de nombre de matchs joués au centre (retire le « 4 » et le libellé « VICTOIRES · MATCHS · VICTOIRES »).
+2. Face-à-face par surface : le même bilan séparé en dur, terre battue et gazon (ex. « Sur terre : Alcaraz 3 – 1 »). Barres qui partent du centre vers chaque joueur, dans la couleur de la surface. C'est le bloc phare de la page.
+3. Dernières confrontations : les 5 derniers matchs (date, tournoi, tour, badge de surface, score, vainqueur en gras).
+4. Forme sur chaque surface : le pourcentage de victoires de chaque joueur sur dur, terre et gazon, toutes rencontres confondues.
+5. Profil comparé, en lignes miroir (valeur du joueur 1 – libellé au centre – valeur du joueur 2) : rang, points, âge, taille, main, nationalité, année des débuts.
+6. Saison en cours, en lignes miroir aussi : victoires, défaites, titres, gains de l'année.
+Les blocs 1, 2 et 5 sont visibles en haut ; les blocs 3, 4 et 6 plus bas, ou dans des onglets « Confrontations », « Surfaces », « Saison ».
+En haut de page : onglets ATP / WTA et un bouton « Changer de joueur » sous chaque nom.
+États : « Ces deux joueurs ne se sont jamais rencontrés sur le circuit principal » et « Données indisponibles pour ce joueur ».
+
+5. NOUVELLE PAGE : MATCH (en direct ou terminé)
+Page ouverte en cliquant sur un match dans le tableau d'un tournoi ou dans le bloc « À l'affiche ».
+1. Le tableau d'affichage en grand : noms et portraits des deux joueurs, score set par set (jeux décisifs en petit), petite balle jaune à côté du serveur, badge « En direct » rouge ou « Terminé ».
+2. Le parcours de chaque joueur dans le tournoi : la liste de ses matchs précédents, du premier tour jusqu'à ce match (ex. « 1er tour : bat X 6-3 6-4 », « 8e de finale : bat Y 7-6 6-2 »). Deux colonnes sur desktop, l'une sous l'autre sur mobile.
+3. Le profil comparé des deux joueurs en lignes miroir : rang, âge, taille, main.
+4. Un bouton « Voir le face-à-face complet ».
+5. Un bouton « Voir le tableau du tournoi » pour revenir à l'arbre.
+Pas de statistiques détaillées (aces, % de service…) : elles ne sont pas disponibles.
+Mobile : même logique verticale que le face-à-face (joueur 1 en haut, joueur 2 en bas, score au centre).
+
+LIVRABLES
+- Accueil (2 variantes du bloc « À l'affiche »), Classement, Fiche joueur, Face-à-face et Match, en mobile (390 px) et desktop (1440 px), dans le thème Open d'Australie.
+- La navbar mobile en haut, mise à jour sur la planche de composants.
+
+6. CORRECTIONS POUR COLLER AUX DONNÉES RÉELLES
+Accueil
+- Le bloc « Prochain tournoi » fait doublon avec la variante « pas de match en direct » du bloc « À l'affiche » : supprime-le.
+- Le grand titre et son sous-titre sont générés automatiquement à partir des données : garde une formulation type modèle, par ex. « J–35 avant l'Open d'Australie : Zverev en tête » + « 315 points séparent le n°1 du n°2 ». Pas de phrase éditoriale libre.
+- Le bouton « Explorer la saison » mène vers la page Tournois : renomme-le « Voir le calendrier ».
+- Actualités : les titres des articles sont en anglais (source anglophone) ; mets des titres anglais dans la maquette, avec le badge « EN ». Retire les rubriques inventées (« Le décryptage », « La tendance », « Le grand angle ») : un simple lien « Lire l'article ↗ ».
+
+Classement
+- Mouvements de la semaine : calculés sur le top 100 (pas seulement le top 10). Ajoute un état « Pas de mouvement cette semaine, le classement reprend en janvier ».
+- Anniversaires du jour : uniquement des joueurs et joueuses actuellement classés (top 150 ATP et WTA), jamais d'anciens joueurs. Ajoute l'état « Aucun anniversaire aujourd'hui ».
+- « La course au trône » arrive ici, sous le podium : les 5 premiers triés par points décroissants, avec l'écart au n°1.
+
+Fiche joueur
+- Retire la phrase d'accroche (« Le calme avant la frappe ») et « Revers à deux mains » : ces informations n'existent pas dans les données.
+- Ajoute dans « La saison en chiffres » : titres en simple, titres en double, gains de l'année (en $).
+- Prévois la variante sans photo (silhouette) et la variante d'un joueur hors top 150 (champs vides affichés proprement, accordéon surfaces « Données indisponibles »).
+
+Tableau en direct
+- Retire la durée du match (« 1 H 24 ») : elle n'est pas disponible.
+- Ajoute un sélecteur de tour (1er tour, 2e tour, 8es, quarts, demies, finale) : les vrais tableaux comptent 32 à 128 joueurs, l'arbre affiche 3 tours à la fois sur desktop.
+- Chaque match est cliquable et mène à la page Match.
+
+Pied de page (toutes les pages)
+- Remplace « Photos : ESPN / Unsplash » par « Données : ESPN, AcesAPI · Photos : ESPN ».
+- Ajoute un lien discret « Crédits API » vers une page /credits.
+
+7. NOUVELLE PAGE BONUS : CRÉDITS API (/credits)
+Page simple et sobre, une colonne :
+- Le solde estimé en grand : « ≈ 312 / 500 crédits restants ce mois-ci », avec une barre de progression dans la couleur du thème.
+- « Recharge dans 24 jours ».
+- Un tableau des tarifs : Recherche de joueur = 1 crédit · Stats par surface = 3 · Face-à-face = 3, avec deux repères (« Une fiche : 4 crédits la première fois », « Un nouveau duel : environ 9 crédits »).
+- Une note en petit : « Estimation calculée localement, pour la clé configurée dans le projet. »
+- États : « Aucune clé configurée » (avec lien vers le README), « Mode données simulées : aucun crédit consommé ».

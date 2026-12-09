@@ -1,0 +1,81 @@
+Crée la direction artistique complète d'une application web responsive de statistiques de tennis appelée « MatchPoint » (ATP et WTA), puis les maquettes de ses pages. Approche mobile-first : chaque page en mobile (390 px) et en desktop (1440 px).
+
+CONCEPT
+Le site entier prend l'identité visuelle du court du prochain Grand Chelem. Une seule direction artistique, déclinée en 4 thèmes qui ne changent QUE les couleurs : la mise en page, la typographie et les composants restent identiques. Style éditorial, façon magazine sportif haut de gamme : grands titres, beaucoup d'air, photos de joueurs détourées.
+
+STYLE : MODERNE ET ÉPURÉ
+- Beaucoup d'espace : marges généreuses (64 à 96 px entre les sections en desktop, 40 px en mobile). Mieux vaut moins d'éléments, bien espacés, qu'une page remplie.
+- Une seule idée forte par section : un titre, une donnée clé mise en avant, et le reste en retrait.
+- Hiérarchie par la taille, pas par la couleur : très grands titres et chiffres, texte courant sobre, libellés petits et gris.
+- Couleurs dosées : environ 70 % de fond clair ou blanc, 20 % de couleur principale du thème, 10 % d'accent (jaune balle). Une seule zone de couleur pleine forte par écran.
+- Formes douces : coins arrondis (12 à 20 px), ombres très légères et diffuses, aucune bordure épaisse.
+- Pas de surcharge : pas de dégradés multicolores, pas de motifs partout (les lignes de court seulement dans l'en-tête et un bloc phare), pas d'icônes décoratives inutiles, pas d'emoji.
+- Photos détourées comme élément de style principal : elles apportent la vie, le reste de l'interface reste calme.
+- Grilles nettes et alignées : tout s'aligne sur une grille de 12 colonnes en desktop, 4 en mobile.
+- Micro-interactions subtiles : survol des cartes avec une légère élévation, transitions douces de 200 à 300 ms, rebond léger de la balle de la nav. Rien de clignotant.
+- Inspiration : les interfaces d'Apple Sports, de Linear ou de The Athletic (sobres, typographiques, premium), avec l'énergie du tennis apportée par les couleurs des courts.
+
+LES 4 THÈMES (couleurs des courts, aucun logo officiel)
+Chaque thème a 4 couleurs : principale (le court), profonde (fonds sombres, footer, blocs forts), claire (fond de page), lignes (bordures et lignes de court).
+1. Open d'Australie (dur bleu)
+   principale #1E7FCB · profonde #0B3D6B · claire #EEF5FB · lignes #FFFFFF
+2. Roland-Garros (terre battue)
+   principale #B5502D · profonde #4A1E10 · claire #F7EEE6 · lignes #FFFFFF
+3. Wimbledon (gazon)
+   principale #3F7D33 · profonde #1C3A17 · claire #F1F5EB · lignes #FFFFFF
+4. US Open (dur bleu entouré de vert)
+   principale #2B5797 · profonde #10223F · claire #EDF1F8 · lignes #4E8A4A
+Couleur commune aux 4 thèmes : jaune balle de tennis #D9F03C, utilisée avec parcimonie (balle de la nav, point du serveur, un chiffre clé). Jamais pour du texte sur fond clair.
+Les stats par surface gardent toujours les mêmes couleurs, quel que soit le thème : dur #1E7FCB, terre #B5502D, gazon #3F7D33.
+
+TYPOGRAPHIE
+- Titres : Space Grotesk Bold, très grands (56 à 72 px en desktop)
+- Texte : Inter
+- Chiffres (scores, points, rangs) : Space Grotesk, en gras, alignés
+- Contrastes WCAG AA partout
+
+MOTIF SIGNATURE
+Les lignes blanches d'un court de tennis vu de dessus, en trait fin et semi-transparent, utilisées en fond de l'en-tête et d'un bloc phare.
+
+COMPOSANTS COMMUNS
+1. Barre de navigation
+   - Barre blanche aux coins très arrondis (18 px), légère ombre, posée sous l'en-tête
+   - Onglets : Accueil, Classement, Tournois, Face-à-face, Actus
+   - Sous l'onglet actif, une petite balle de tennis jaune (22 px) est posée dans une ENCOCHE circulaire découpée dans le bord bas de la barre, avec 10 px d'écart constant autour de la balle
+   - L'onglet actif est écrit dans la couleur principale du thème
+   - Mobile : la même barre, fixée en bas de l'écran, libellés courts (« H2H » pour Face-à-face)
+2. Portrait de joueur
+   - Photo en buste (tête et épaules), fond transparent, qui se fond vers le bas dans la couleur du fond (dégradé)
+   - Variante sans photo : silhouette de joueur stylisée, même cadrage
+3. Tableau d'affichage : fond couleur profonde, noms, scores par set, petite balle jaune à côté du serveur
+4. Cartes : fond blanc, coins 16 px, pas de bordure colorée sur le côté
+5. Boutons : pilule pleine (couleur principale) et pilule contour (noir)
+6. Badge de surface : pastille Dur / Terre / Gazon dans sa couleur
+
+PAGES
+1. Accueil (style éditorial, 5 blocs seulement)
+   - Grand titre d'actualité, par ex. « Cap sur Melbourne : qui peut détrôner Zverev ? », avec le compte à rebours « J-35 · Open d'Australie », et sur le côté le bloc « Joueur du jour » : portrait détouré sur un court dessiné vu de dessus, nom, rang, bilan de la saison
+   - « La course au trône » : barres horizontales montrant l'écart de points entre le n°1 et les 4 suivants
+   - Bloc « En direct » (hors période de tournoi : le prochain tournoi)
+   - Classements ATP et WTA (top 3) en tableaux sobres
+   - Actualités « À la une » : 3 articles avec image, circuit, date, mention « EN »
+2. Classement : onglets ATP / WTA, podium du top 3 avec portraits détourés, liste du top 150 (rang, portrait, nom, drapeau, points, tendance), filtre par pays, bloc « Mouvements de la semaine » (▲ / ▼ + nombre de places), petit bloc « Anniversaires du jour » (portrait et âge)
+3. Fiche joueur : grand portrait détouré à gauche, nom en très grand, identité (âge, taille, main, pays, débuts), bilan de la saison en chiffres, accordéon fermé « Performances par surface » (une fois ouvert : 3 mini-courts vus de dessus avec le % de victoires), bouton « Comparer avec… »
+4. Face-à-face : fond couleur profonde ; les deux portraits détourés en grand, chacun d'un côté de l'écran ; au centre, les noms avec un bouton « Changer de joueur », onglets ATP / WTA, le score du face-à-face en très grand dans un anneau (ex. 2 – 4 – 2 : victoires, matchs joués, victoires), puis des barres par surface qui partent du centre vers chaque joueur. Mobile : les deux portraits plus petits côte à côte en haut, stats en dessous.
+5. Tournois à venir : liste chronologique des prochains tournois (dates, ville, badge de surface), Grands Chelems mis en avant en grand
+6. Tableau en direct d'un tournoi : desktop en arbre (quarts → demies → finale), mobile en liste avec un onglet par tour
+7. Actualités : grille d'articles, filtre ATP / WTA
+
+ÉTATS
+- Chargement : balle de tennis qui rebondit, « Service en cours… »
+- Aucun résultat : « Balle out ! Aucun joueur trouvé »
+- Erreur : « Faute ! Les données n'ont pas pu être chargées » + bouton « Rejouer le point »
+- Face-à-face vide : « Ces deux joueurs ne se sont jamais rencontrés sur le circuit »
+- 404 : « Let ! Cette page n'existe pas »
+
+LIVRABLES
+- La page d'accueil dans les 4 thèmes, pour montrer que seule la couleur change
+- Toutes les autres pages dans le thème Open d'Australie
+- Une planche de composants (nav, portrait, tableau d'affichage, cartes, boutons, badges) avec les 4 palettes
+
+Données d'exemple : vrais noms de joueurs (Zverev, Sinner, Alcaraz, Sabalenka, Rybakina, Andreeva). Aucun logo de tournoi.

@@ -1,0 +1,24 @@
+Ajoute aux maquettes de « MatchPoint » les éléments suivants, dans le thème Open d'Australie, en mobile (390 px) et desktop (1440 px). Garde la direction artistique existante.
+
+1. ANNIVERSAIRE DU JOUR (page Classement, bloc « En marge »)
+- Remplace l'exemple actuel par un joueur ou une joueuse actuellement classé(e) dans le top 150 (exemple fictif, données de démonstration).
+- Contenu : portrait détouré rond, nom, « fête ses 25 ans aujourd'hui », rang actuel, drapeau, lien « Voir sa fiche ».
+- S'il y a plusieurs anniversaires le même jour : une petite liste de 2 ou 3 cartes côte à côte.
+- État vide : « Aucun anniversaire aujourd'hui ».
+
+2. PAGE BONUS : LE JOUEUR MYSTÈRE (nouvelle page, accessible depuis l'accueil et le pied de page)
+Un jeu quotidien façon Wordle : chaque jour, un joueur à deviner, le même pour tout le monde.
+- En-tête : « Le joueur mystère », date du jour, « Essai 2 sur 5 ».
+- Silhouette du joueur (portrait noirci) au centre, révélée seulement en fin de partie.
+- Indices sous forme de cartes, révélés un par un à chaque essai raté :
+  1. Circuit (ATP / WTA) et nationalité (drapeau)
+  2. Âge
+  3. Main (droitier / gaucher)
+  4. Classement actuel (fourchette, ex. « entre 10 et 20 »)
+  5. Initiales
+  Indices pas encore révélés : cartes grisées avec un cadenas.
+- Champ de recherche avec autocomplétion pour proposer un joueur, bouton « Valider ».
+- Historique des essais : chaque proposition ratée avec une comparaison visuelle (même pays ✓ / ✗, plus jeune ↑ / plus âgé ↓, mieux classé ↑ / moins bien classé ↓).
+- Fin de partie gagnée : le portrait se dévoile, « Jeu, set et match ! Trouvé en 3 essais », bouton « Voir sa fiche », compte à rebours « Prochain joueur dans 14 h 32 ».
+- Fin de partie perdue : portrait dévoilé, « Balle de match sauvée… par lui. C'était Holger Rune », mêmes boutons.
+- Maquette 3 états : partie en cours (2 indices révélés), gagnée, perdue.
