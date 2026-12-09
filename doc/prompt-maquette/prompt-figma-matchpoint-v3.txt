@@ -1,0 +1,54 @@
+Mets à jour les maquettes de « MatchPoint » avec les modifications suivantes. Garde la direction artistique existante (thèmes aux couleurs des courts des Grands Chelems, style moderne et épuré, portraits détourés, navbar avec la balle dans une encoche).
+
+1. FICHE JOUEUR
+a) Prochain tournoi / tournoi en cours
+- Sous l'identité du joueur, un bloc compact :
+  - s'il joue en ce moment : « En cours : Brisbane International · Quarts de finale », badge « En direct » si son match est en cours, bouton « Voir le match »
+  - sinon, si son prochain tournoi est connu (tableau publié) : « Prochain tournoi : Open d'Australie · dès le 10 janvier », badge de surface
+  - sinon : « Prochain tournoi non annoncé » en gris discret
+- Maquette les 3 variantes.
+
+b) Historique de la saison, tournoi par tournoi (remplace le bloc « Derniers matchs »)
+- Un seul tournoi affiché à la fois, en commençant par le dernier tournoi joué.
+- Navigation : flèche gauche = tournoi précédent, flèche droite = tournoi suivant (flèche grisée aux extrémités), repère « Tournoi 1 sur 22 » entre les deux.
+- En-tête du tournoi : nom, dates, badge de surface.
+- Résultat du joueur dans ce tournoi, bien visible : « Vainqueur », « Finaliste », « Éliminé en quarts »…
+- Ses matchs, du plus récent au plus ancien : tour, adversaire (petit portrait + nom), score, pastille V (victoire) ou D (défaite).
+- Chaque ligne de match est entièrement cliquable (effet au survol, petite flèche →) et mène à la page Match.
+- Mobile : mêmes flèches (cibles de 44 px), le tournoi occupe toute la largeur.
+
+2. PAGE MATCH (en direct ou terminé)
+a) Nouveau tableau d'affichage
+- Les deux joueurs côte à côte (portrait détouré, nom, pays), le score AU CENTRE, entre les deux portraits.
+- Le score se lit de haut en bas : UNE LIGNE PAR SET, la valeur de gauche pour le joueur de gauche, celle de droite pour le joueur de droite. Exemple pour un match en 3 sets :
+      6 – 1
+      5 – 7
+      6 – 4
+- Le set en cours est mis en évidence (fond légèrement coloré) ; jeux décisifs en petit à côté (ex. 7 – 6 ⁽⁵⁾).
+- En direct, une ligne supplémentaire sous les sets pour les points du jeu en cours (ex. « 30 – 15 »), avec la petite balle jaune du côté du serveur.
+- Même disposition sur mobile : les deux portraits face à face en haut, plus petits, et le score empilé au centre, en face des portraits.
+b) Bouton « Retour à la fiche » quand on arrive depuis une fiche joueur.
+
+3. PAGE FACE-À-FACE, MOBILE
+- Ordre : portrait et nom du joueur 1 → bilan des confrontations (2 – 2) → portrait et nom du joueur 2 → face-à-face par surface (le « duel sur le sol ») → dernières confrontations → forme sur chaque surface → profil comparé → saison en cours.
+- Retire toutes les mentions « JOUEUR DU HAUT », « JOUEUR DU BAS », « JOUEUR 1 », « JOUEUR 2 », « Haut : … · Bas : … » : les portraits suffisent.
+- Sous chaque joueur, deux boutons : « Voir sa fiche » et « Changer de joueur ».
+- Dernières confrontations : panneaux dépliables (accordéons). Fermé : date, tournoi, vainqueur. Ouvert : tour, badge de surface, score complet.
+- Objectif : la page mobile doit être nettement plus courte qu'aujourd'hui (plus de 7 000 px) : réduis les espacements et les grands chiffres décoratifs.
+- Desktop : ajoute aussi le bouton « Voir sa fiche » sous chaque joueur.
+
+4. PAGE TOURNOIS
+- Deux onglets : « À venir » et « Passés ».
+- « Passés » : les tournois déjà joués de la saison, du plus récent au plus ancien, avec le vainqueur (petit portrait + nom) et le finaliste, badge de surface, bouton « Voir le tableau ».
+- Ajoute un sélecteur d'année pour les archives (de 2007 à aujourd'hui), avec les Grands Chelems mis en avant.
+- État « Tableau incomplet pour ce tournoi » pour les anciens petits tournois.
+
+5. SÉLECTEUR DE THÈME
+- Dans l'en-tête, une petite icône palette ouvre un menu : « Automatique (Open d'Australie) », puis Open d'Australie, Roland-Garros, Wimbledon, US Open, chacun avec sa pastille de couleur de court.
+- L'option choisie est cochée. Maquette le menu ouvert, desktop et mobile.
+
+6. ACCUEIL MOBILE
+- La page fait encore près de 4 000 px : resserre les espacements et réduis la hauteur des blocs, sans retirer de contenu.
+
+LIVRABLES
+- Fiche joueur (3 variantes du bloc prochain tournoi + historique par tournoi), page Match (en direct et terminé), Face-à-face, Tournois (onglets À venir / Passés + archives), menu de thème : en mobile (390 px) et desktop (1440 px), thème Open d'Australie.
