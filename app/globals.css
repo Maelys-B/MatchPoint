@@ -41,6 +41,13 @@
   --font-display: var(--font-space-grotesk);
 }
 
+@property --notch-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+
 body {
   background: var(--brand-soft);
   color: var(--color-ink);
@@ -60,6 +67,11 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+@utility nav-shadow {
+  filter: drop-shadow(0 0 0.6px rgb(0 0 0 / 0.25))
+    drop-shadow(0 6px 12px rgb(0 0 0 / 0.08));
 }
 
 @utility page-container {

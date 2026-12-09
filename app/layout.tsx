@@ -5,6 +5,7 @@ import { getSlamTheme } from "@/lib/theme"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import { cacheLife } from "next/cache";
+import TennisNav from "@/components/TennisNav"
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -38,6 +39,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Header />
+        <TennisNav />
         <main id="contenu" className="flex-1">
           {children}
         </main>
