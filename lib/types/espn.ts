@@ -1,0 +1,234 @@
+export type EspnRef = {
+  $ref: string;
+};
+
+export type EspnErrorResponse = {
+  error: {
+    message: string;
+    code: number;
+  };
+};
+
+export type EspnLink = {
+  rel: string[];
+  href: string;
+  text: string;
+};
+
+export type EspnRankAthlete = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  displayName: string;
+  shortname: string;
+  flag: string;
+  flagAltText: string;
+  headshot: string;
+  age: number;
+  citizenshipCountry: string;
+};
+
+export type EspnRank = {
+  current: number;
+  previous: number;
+  points: number;
+  trend: string;
+  athlete: EspnRankAthlete;
+};
+
+export type EspnRanking = {
+  name: string;
+  update: string;
+  ranks: EspnRank[];
+};
+
+export type EspnRankingsResponse = {
+  rankings: EspnRanking[];
+};
+
+export type EspnStatus = {
+  period: number;
+  type: {
+    name: string;
+    state: "pre" | "in" | "post";
+    completed: boolean;
+    description: string;
+    detail: string;
+    shortDetail: string;
+  };
+};
+
+export type EspnFlag = {
+  href: string;
+  alt: string;
+};
+
+export type EspnLinescore = {
+  value: number;
+  tiebreak?: number;
+  winner?: boolean;
+};
+
+export type EspnCompetitor = {
+  id: string;
+  order: number;
+  homeAway: "home" | "away";
+  winner?: boolean;
+  curatedRank?: {
+    current: number;
+  };
+  athlete: {
+    displayName: string;
+    shortName: string;
+    fullName: string;
+    flag?: EspnFlag;
+    links: EspnLink[];
+  };
+  linescores?: EspnLinescore[];
+};
+
+export type EspnCompetition = {
+  id: string;
+  date: string;
+  startDate: string;
+  status: EspnStatus;
+  venue: {
+    fullName: string;
+    court: string;
+  };
+  type: {
+    text: string;
+    slug: string;
+  };
+  round: {
+    displayName: string;
+  };
+  competitors: EspnCompetitor[];
+};
+
+export type EspnGrouping = {
+  grouping: {
+    id: string;
+    slug: string;
+    displayName: string;
+  };
+  competitions: EspnCompetition[];
+};
+
+export type EspnPreviousWinner = {
+  displayName: string;
+  shortDisplayName: string;
+  type: {
+    text: string;
+    slug: string;
+  };
+};
+
+export type EspnScoreboardEvent = {
+  id: string;
+  date: string;
+  endDate: string;
+  major: boolean;
+  name: string;
+  shortName: string;
+  season: {
+    year: number;
+  };
+  status: EspnStatus;
+  venue: {
+    displayName: string;
+  };
+  previousWinners?: EspnPreviousWinner[];
+  groupings: EspnGrouping[];
+};
+
+export type EspnScoreboardResponse = {
+  events: EspnScoreboardEvent[];
+};
+
+export type EspnNewsImage = {
+  id: number;
+  url: string;
+  width: number;
+  height: number;
+  name: string;
+  credit?: string;
+};
+
+export type EspnArticle = {
+  id: number;
+  type: string;
+  headline: string;
+  description: string;
+  published: string;
+  lastModified: string;
+  images: EspnNewsImage[];
+  links: {
+    web: {
+      href: string;
+    };
+  };
+};
+
+export type EspnNewsResponse = {
+  header: string;
+  articles: EspnArticle[];
+};
+
+export type EspnEventsResponse = {
+  count: number;
+  pageIndex: number;
+  pageSize: number;
+  pageCount: number;
+  items: EspnRef[];
+};
+
+export type EspnAthleteResponse = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  displayName: string;
+  shortName: string;
+  age: number;
+  dateOfBirth: string;
+  displayHeight: string;
+  displayWeight: string;
+  debutYear: number;
+  active: boolean;
+  birthPlace: {
+    summary: string;
+  };
+  hand: {
+    type: string;
+    abbreviation: string;
+    displayValue: string;
+  };
+  experience: {
+    years: number;
+  };
+  links: EspnLink[];
+  statistics: EspnRef;
+};
+
+export type EspnStat = {
+  name: string;
+  displayName: string;
+  abbreviation: string;
+  value: number;
+  displayValue: string;
+};
+
+export type EspnStatCategory = {
+  name: string;
+  displayName: string;
+  stats: EspnStat[];
+};
+
+export type EspnAthleteStatsResponse = {
+  athlete: EspnRef;
+  splits: {
+    name: string;
+    categories: EspnStatCategory[];
+  };
+};
