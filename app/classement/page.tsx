@@ -1,0 +1,115 @@
+import { Suspense } from "react";
+import Link from "next/link";
+import { getRankings, type Tour } from "@/lib/espn";
+
+type SearchParams = PageProps<"/classement">["searchParams"];
+
+function toTour(value: string | string[] | undefined): Tour {
+  const circuit = Array.isArray(value) ? value[0] : value;
+  return circuit === "wta" ? "wta" : "atp";
+}
+
+function trend(value: string): number {
+  const places = Number(value);
+  return Number.isNaN(places) ? 0 : places;
+}
+
+function Evolution({ places }: { places: number }) {
+  if (places === 0) {
+    return (
+      <span>
+        <span aria-hidden="true">–</span>
+        <span className="sr-only">stable</span>
+      </span>
+    );
+  }
+
+  const monte = places > 0;
+  const nombre = Math.abs(places);
+
+  return (
+    <span>
+      <span aria-hidden="true">
+        {monte ? "↑" : "↓"}
+        {nombre}
+      </span>
+      <span className="sr-only">
+        {monte ? "gagne" : "perd"} {nombre} {nombre > 1 ? "places" : "place"}
+      </span>
+    </span>
+  );
+}
+
+const ONGLETS: { tour: Tour; label: string }[] = [
+  { tour: "atp", label: "ATP" },
+  { tour: "wta", label: "WTA" },
+];
+
+export default function ClassementPage({ searchParams }: PageProps<"/classement">) {
+  return (
+    <section>
+      <Suspense fallback={<p>Chargement du classement…</p>}>
+        <Classement searchParams={searchParams} />
+      </Suspense>
+    </section>
+  );
+}
+
+async function Classement({ searchParams }: { searchParams: SearchParams }) {
+  const tour = toTour((await searchParams).circuit);
+
+  const data = await getRankings(tour);
+  const classement = data.rankings[0];
+  const joueurs = classement.ranks.slice(0, 100);
+
+  const dateMaj = new Date(classement.update).toLocaleDateString("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+  return (
+    <>
+      <nav aria-label="Circuit">
+        <ul>
+          {ONGLETS.map((onglet) => (
+            <li key={onglet.tour}>
+              <Link
+                href={`/classement?circuit=${onglet.tour}`}
+                aria-current={onglet.tour === tour ? "page" : undefined}
+              >
+                {onglet.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <h1>Classement {classement.name}</h1>
+      <p>Mis à jour le {dateMaj}</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Rang</th>
+            <th scope="col">Joueur</th>
+            <th scope="col">Pays</th>
+            <th scope="col">Points</th>
+          </tr>
+        </thead>
+        <tbody>
+          {joueurs.map((rang) => (
+            <tr key={rang.athlete.id}>
+              <td>
+                {rang.current} <Evolution places={trend(rang.trend)} />
+              </td>
+              <td>{rang.athlete.displayName}</td>
+              <td>{rang.athlete.citizenshipCountry}</td>
+              <td>{rang.points.toLocaleString("fr-FR")}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
