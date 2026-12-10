@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { getRankings, type Tour } from "@/lib/espn";
+import type { EspnRank } from "@/lib/types/espn";
 
 type SearchParams = PageProps<"/classement">["searchParams"];
 
@@ -37,6 +38,47 @@ function Evolution({ places }: { places: number }) {
         {monte ? "gagne" : "perd"} {nombre} {nombre > 1 ? "places" : "place"}
       </span>
     </span>
+  );
+}
+
+function Podium({ joueurs }: { joueurs: EspnRank[] }) {
+  return (
+    <section aria-labelledby="titre-podium">
+      <h2 id="titre-podium">Podium</h2>
+      <ol>
+        {joueurs.map((rang) => (
+          <li key={rang.athlete.id}>
+            <span>{rang.current}</span>
+            <span>{rang.athlete.displayName}</span>
+            <span>{rang.athlete.citizenshipCountry}</span>
+            <span>{rang.points.toLocaleString("fr-FR")} pts</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function CourseAuTrone({ joueurs }: { joueurs: EspnRank[] }) {
+  const pointsLeader = joueurs[0].points;
+
+  return (
+    <section aria-labelledby="titre-course">
+      <h2 id="titre-course">La course au trône</h2>
+      <ol>
+        {joueurs.map((rang) => {
+          const ecart = pointsLeader - rang.points;
+
+          return (
+            <li key={rang.athlete.id}>
+              <span>{rang.athlete.displayName}</span>
+              <span>{rang.points.toLocaleString("fr-FR")} pts</span>
+              <span>{ecart === 0 ? "Leader" : `−${ecart.toLocaleString("fr-FR")} pts`}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }
 
@@ -87,6 +129,9 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
 
       <h1>Classement {classement.name}</h1>
       <p>Mis à jour le {dateMaj}</p>
+
+      <Podium joueurs={joueurs.slice(0, 3)} />
+      <CourseAuTrone joueurs={joueurs.slice(0, 5)} />
 
       <table>
         <thead>
