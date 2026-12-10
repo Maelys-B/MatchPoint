@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { cacheLife } from "next/cache";
-import type { EspnRankingsResponse } from "./types/espn";
+import type { EspnRankingsResponse, EspnScoreboardResponse, EspnNewsResponse, EspnAthleteResponse, EspnAthleteStatsResponse, EspnEventsResponse } from "./types/espn";
 
 const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/tennis";
+const ESPN_CORE_BASE = "https://sports.core.api.espn.com/v2/sports/tennis/leagues";
 const USE_MOCKS = process.env.USE_MOCKS === "true";
 
 export type Tour = "atp" | "wta";
@@ -30,4 +31,54 @@ export async function getRankings(tour: Tour): Promise<EspnRankingsResponse> {
     return readMock<EspnRankingsResponse>(`espn-rankings-${tour}.json`);
   }
   return fetchEspn<EspnRankingsResponse>(`${ESPN_BASE}/${tour}/rankings`);
+}
+
+export async function getScoreboard(tour: Tour): Promise<EspnScoreboardResponse> {
+  "use cache";
+  cacheLife("minutes");
+
+  if (USE_MOCKS) {
+    return readMock<EspnScoreboardResponse>(`espn-scoreboard-${tour}.json`);
+  }
+  return fetchEspn<EspnScoreboardResponse>(`${ESPN_BASE}/${tour}/scoreboard`);
+}
+
+export async function getNews(tour: Tour): Promise<EspnNewsResponse> {
+  "use cache";
+  cacheLife("hours");
+
+  if (USE_MOCKS) {
+    return readMock<EspnNewsResponse>(`espn-news-${tour}.json`);
+  }
+  return fetchEspn<EspnNewsResponse>(`${ESPN_BASE}/${tour}/news`);
+}
+
+export async function getEvents(tour: Tour, year: number): Promise<EspnEventsResponse> {
+  "use cache";
+  cacheLife("days");
+
+  if (USE_MOCKS) {
+    return readMock<EspnEventsResponse>(`espn-events-${year}.json`);
+  }
+  return fetchEspn<EspnEventsResponse>(`${ESPN_CORE_BASE}/${tour}/events?dates=${year}&limit=100`);
+}
+
+export async function getAthlete(tour: Tour, id: string): Promise<EspnAthleteResponse> {
+  "use cache";
+  cacheLife("days");
+
+  if (USE_MOCKS) {
+    return readMock<EspnAthleteResponse>(`espn-athlete.json`);
+  }
+  return fetchEspn<EspnAthleteResponse>(`${ESPN_CORE_BASE}/${tour}/athletes/${id}`);
+}
+
+export async function getAthleteStats(tour: Tour, id: string): Promise<EspnAthleteStatsResponse> {
+  "use cache";
+  cacheLife("days");
+
+  if (USE_MOCKS) {
+    return readMock<EspnAthleteStatsResponse>(`espn-athlete-stats.json`);
+  }
+  return fetchEspn<EspnAthleteStatsResponse>(`${ESPN_CORE_BASE}/${tour}/athletes/${id}/statistics/0`);
 }
