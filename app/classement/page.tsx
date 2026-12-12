@@ -1,9 +1,11 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import Form from "next/form";
 import { getRankings, type Tour } from "@/lib/espn";
 import type { EspnRank } from "@/lib/types/espn";
 import Portrait from "@/components/Portrait";
+import SelectPays from "@/components/SelectPays";
 
 type SearchParams = PageProps<"/classement">["searchParams"];
 
@@ -197,19 +199,13 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
       <CourseAuTrone joueurs={joueurs.slice(0, 5)} />
       <Mouvements joueurs={joueurs.slice(0, 100)} />
 
-      <form method="get" action="/classement">
+      <Form action="/classement" scroll={false}>
         <input type="hidden" name="circuit" value={tour} />
-        <label htmlFor="filtre-pays">Pays</label>
-        <select id="filtre-pays" name="pays" defaultValue={pays ?? ""}>
-          <option value="">Tous les pays</option>
-          {listePays.map((nomPays) => (
-            <option key={nomPays} value={nomPays}>
-              {nomPays}
-            </option>
-          ))}
-        </select>
-        <button type="submit">Filtrer</button>
-      </form>
+        <SelectPays key={`${tour}-${pays}`} listePays={listePays} paysChoisi={pays} />
+        <noscript>
+          <button type="submit">Filtrer</button>
+        </noscript>
+      </Form>
 
       {joueursFiltres.length === 0 ? (
         <p>Balle out ! Aucun joueur trouvé</p>
