@@ -12,6 +12,11 @@ function toTour(value: string | string[] | undefined): Tour {
   return circuit === "wta" ? "wta" : "atp";
 }
 
+function toPays(value: string | string[] | undefined): string | undefined {
+  const pays = Array.isArray(value) ? value[0] : value;
+  return pays || undefined;
+}
+
 function trend(value: string): number {
   const places = Number(value);
   return Number.isNaN(places) ? 0 : places;
@@ -53,7 +58,6 @@ function Podium({ joueurs }: { joueurs: EspnRank[] }) {
             <span>{rang.current}</span>
             <Portrait src={rang.athlete.headshot} taille={120} />
             <span>{rang.athlete.displayName}</span>
-            <Image src={rang.athlete.flag} alt={rang.athlete.flagAltText} width={24} height={24} />
             <span>{rang.points.toLocaleString("fr-FR")} pts</span>
           </li>
         ))}
@@ -151,11 +155,17 @@ export default function ClassementPage({ searchParams }: PageProps<"/classement"
 }
 
 async function Classement({ searchParams }: { searchParams: SearchParams }) {
-  const tour = toTour((await searchParams).circuit);
+  const params = await searchParams;
+  const tour = toTour(params.circuit);
+  const pays = toPays(params.pays);
 
   const data = await getRankings(tour);
   const classement = data.rankings[0];
   const joueurs = classement.ranks.slice(0, 150);
+
+  const listePays = [...new Set(joueurs.map((rang) => rang.athlete.flagAltText))].sort((a, b) => a.localeCompare(b));
+
+  const joueursFiltres = pays ? joueurs.filter((rang) => rang.athlete.flagAltText === pays) : joueurs;
 
   const dateMaj = new Date(classement.update).toLocaleDateString("fr-FR", {
     day: "numeric",
@@ -187,6 +197,23 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
       <CourseAuTrone joueurs={joueurs.slice(0, 5)} />
       <Mouvements joueurs={joueurs.slice(0, 100)} />
 
+      <form method="get" action="/classement">
+        <input type="hidden" name="circuit" value={tour} />
+        <label htmlFor="filtre-pays">Pays</label>
+        <select id="filtre-pays" name="pays" defaultValue={pays ?? ""}>
+          <option value="">Tous les pays</option>
+          {listePays.map((nomPays) => (
+            <option key={nomPays} value={nomPays}>
+              {nomPays}
+            </option>
+          ))}
+        </select>
+        <button type="submit">Filtrer</button>
+      </form>
+
+      {joueursFiltres.length === 0 ? (
+        <p>Balle out ! Aucun joueur trouvé</p>
+      ) : (
       <table>
         <thead>
           <tr>
@@ -197,7 +224,7 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
           </tr>
         </thead>
         <tbody>
-          {joueurs.map((rang) => (
+          {joueursFiltres.map((rang) => (
             <tr key={rang.athlete.id}>
               <td>
                 {rang.current} <Evolution places={trend(rang.trend)} />
@@ -206,12 +233,15 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
                 <Portrait src={rang.athlete.headshot} taille={40} />
                 {rang.athlete.displayName}
               </td>
-              <Image src={rang.athlete.flag} alt={rang.athlete.flagAltText} width={24} height={24} />
+              <td>
+                <Image src={rang.athlete.flag} alt={rang.athlete.flagAltText} width={24} height={24} />
+              </td>
               <td>{rang.points.toLocaleString("fr-FR")}</td>
             </tr>
           ))}
         </tbody>
       </table>
+      )}
     </>
   );
 }
