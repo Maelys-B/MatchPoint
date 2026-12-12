@@ -23,7 +23,7 @@ export type EspnRankAthlete = {
   shortname: string;
   flag: string;
   flagAltText: string;
-  headshot: string;
+  headshot?: string;
   age: number;
   citizenshipCountry: string;
 };

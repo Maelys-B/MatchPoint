@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { getRankings, type Tour } from "@/lib/espn";
 import type { EspnRank } from "@/lib/types/espn";
+import Portrait from "@/components/Portrait";
 
 type SearchParams = PageProps<"/classement">["searchParams"];
 
@@ -49,6 +50,7 @@ function Podium({ joueurs }: { joueurs: EspnRank[] }) {
         {joueurs.map((rang) => (
           <li key={rang.athlete.id}>
             <span>{rang.current}</span>
+            <Portrait src={rang.athlete.headshot} taille={120} />
             <span>{rang.athlete.displayName}</span>
             <span>{rang.athlete.citizenshipCountry}</span>
             <span>{rang.points.toLocaleString("fr-FR")} pts</span>
@@ -102,7 +104,7 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
 
   const data = await getRankings(tour);
   const classement = data.rankings[0];
-  const joueurs = classement.ranks.slice(0, 100);
+  const joueurs = classement.ranks.slice(0, 150);
 
   const dateMaj = new Date(classement.update).toLocaleDateString("fr-FR", {
     day: "numeric",
@@ -148,7 +150,10 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
               <td>
                 {rang.current} <Evolution places={trend(rang.trend)} />
               </td>
-              <td>{rang.athlete.displayName}</td>
+              <td>
+                <Portrait src={rang.athlete.headshot} taille={40} />
+                {rang.athlete.displayName}
+              </td>
               <td>{rang.athlete.citizenshipCountry}</td>
               <td>{rang.points.toLocaleString("fr-FR")}</td>
             </tr>
