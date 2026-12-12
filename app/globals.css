@@ -39,6 +39,23 @@
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk);
+
+  --animate-rebond: rebond 0.8s infinite;
+
+  @keyframes rebond {
+    0%,
+    100% {
+      transform: translateY(0) scale(1.15, 0.85);
+      animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
+    }
+    15% {
+      transform: translateY(-4px) scale(1);
+    }
+    50% {
+      transform: translateY(-28px);
+      animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+    }
+  }
 }
 
 @property --notch-x {
