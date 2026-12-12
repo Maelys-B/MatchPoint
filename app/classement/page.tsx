@@ -85,6 +85,56 @@ function CourseAuTrone({ joueurs }: { joueurs: EspnRank[] }) {
   );
 }
 
+function ListeMouvements({ titre, joueurs }: { titre: string; joueurs: EspnRank[] }) {
+  if (joueurs.length === 0) {
+    return null;
+  }
+
+  return (
+    <div>
+      <h3>{titre}</h3>
+      <ol>
+        {joueurs.map((rang) => (
+          <li key={rang.athlete.id}>
+            <Portrait src={rang.athlete.headshot} taille={40} />
+            <span>{rang.athlete.displayName}</span>
+            <span>{rang.current}e</span>
+            <Evolution places={trend(rang.trend)} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+function Mouvements({ joueurs }: { joueurs: EspnRank[] }) {
+  const mouvements = joueurs.filter((rang) => trend(rang.trend) !== 0);
+
+  const montees = mouvements
+    .filter((rang) => trend(rang.trend) > 0)
+    .sort((a, b) => trend(b.trend) - trend(a.trend))
+    .slice(0, 3);
+
+  const descentes = mouvements
+    .filter((rang) => trend(rang.trend) < 0)
+    .sort((a, b) => trend(a.trend) - trend(b.trend))
+    .slice(0, 3);
+
+  return (
+    <section aria-labelledby="titre-mouvements">
+      <h2 id="titre-mouvements">Mouvements de la semaine</h2>
+      {mouvements.length === 0 ? (
+        <p>Pas de mouvement cette semaine, le classement reprend en janvier.</p>
+      ) : (
+        <>
+          <ListeMouvements titre="En hausse" joueurs={montees} />
+          <ListeMouvements titre="En baisse" joueurs={descentes} />
+        </>
+      )}
+    </section>
+  );
+}
+
 const ONGLETS: { tour: Tour; label: string }[] = [
   { tour: "atp", label: "ATP" },
   { tour: "wta", label: "WTA" },
@@ -135,6 +185,7 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
 
       <Podium joueurs={joueurs.slice(0, 3)} />
       <CourseAuTrone joueurs={joueurs.slice(0, 5)} />
+      <Mouvements joueurs={joueurs.slice(0, 100)} />
 
       <table>
         <thead>
