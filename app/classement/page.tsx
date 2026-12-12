@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { getRankings, type Tour } from "@/lib/espn";
 import type { EspnRank } from "@/lib/types/espn";
 import Portrait from "@/components/Portrait";
@@ -52,7 +53,7 @@ function Podium({ joueurs }: { joueurs: EspnRank[] }) {
             <span>{rang.current}</span>
             <Portrait src={rang.athlete.headshot} taille={120} />
             <span>{rang.athlete.displayName}</span>
-            <span>{rang.athlete.citizenshipCountry}</span>
+            <Image src={rang.athlete.flag} alt={rang.athlete.flagAltText} width={24} height={24} />
             <span>{rang.points.toLocaleString("fr-FR")} pts</span>
           </li>
         ))}
@@ -154,7 +155,7 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
                 <Portrait src={rang.athlete.headshot} taille={40} />
                 {rang.athlete.displayName}
               </td>
-              <td>{rang.athlete.citizenshipCountry}</td>
+              <Image src={rang.athlete.flag} alt={rang.athlete.flagAltText} width={24} height={24} />
               <td>{rang.points.toLocaleString("fr-FR")}</td>
             </tr>
           ))}

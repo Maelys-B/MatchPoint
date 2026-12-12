@@ -20,7 +20,14 @@ const nextConfig: NextConfig = {
       port: '',
       pathname: '/i/headshots/tennis/players/full/**',
     },
+    {
+      protocol: 'https',
+      hostname: 'a.espncdn.com',
+      port: '',
+      pathname: '/i/teamlogos/countries/500/**',
+    },
   ],
+
 },
 };
 
