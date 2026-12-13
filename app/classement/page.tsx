@@ -249,7 +249,7 @@ function PlayerHighlight({ rank, tour, children }: { rank: EspnRank; tour: Tour;
                 </span>
                 <Link
                     href={`/joueurs/${rank.athlete.id}?circuit=${tour}`}
-                    className="mt-0.5 w-fit font-display text-xs font-semibold text-brand-deep underline underline-offset-2 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    className="relative mt-0.5 w-fit font-display after:absolute after:-inset-x-1 after:-inset-y-1 after:content-[''] text-xs font-semibold text-brand-deep underline underline-offset-2 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                     Voir sa fiche<span className="sr-only"> de {rank.athlete.displayName}</span>
                 </Link>
