@@ -120,12 +120,12 @@ function Mouvements({ joueurs }: { joueurs: EspnRank[] }) {
     const montees = mouvements
         .filter((rang) => trend(rang.trend) > 0)
         .sort((a, b) => trend(b.trend) - trend(a.trend))
-        .slice(0, 3);
+        .slice(0, 1);
 
     const descentes = mouvements
         .filter((rang) => trend(rang.trend) < 0)
         .sort((a, b) => trend(a.trend) - trend(b.trend))
-        .slice(0, 3);
+        .slice(0, 1);
 
     return (
         <section aria-labelledby="titre-mouvements">
@@ -149,7 +149,7 @@ const ONGLETS: { tour: Tour; label: string }[] = [
 
 export default function ClassementPage({ searchParams }: PageProps<"/classement">) {
     return (
-        <section>
+        <section className="page-container flex flex-col gap-10 pt-4 pb-16 md:gap-20 md:pt-8 md:pb-24">
             <Suspense fallback={<Chargement />}>
                 <Classement searchParams={searchParams} />
             </Suspense>
@@ -178,28 +178,33 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
 
     return (
         <>
-        
-            <nav aria-label="Circuit">
-                <ul>
-                    {ONGLETS.map((onglet) => (
-                        <li key={onglet.tour}>
-                            <Link
-                                href={`/classement?circuit=${onglet.tour}`}
-                                aria-current={onglet.tour === tour ? "page" : undefined}
-                            >
-                                {onglet.label}
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            </nav>
+            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+                <div className="flex flex-col gap-2">
+                    <h1 className="font-display text-4xl font-bold text-ink md:text-7xl">
+                        Classement {classement.name}
+                    </h1>
+                    <p className="text-sm text-ink/60">Mis à jour le {dateMaj}</p>
+                </div>
 
-            <h1>Classement {classement.name}</h1>
-            <p>Mis à jour le {dateMaj}</p>
+                <nav aria-label="Circuit">
+                    <ul className="inline-flex rounded-full bg-brand-soft p-1">
+                        {ONGLETS.map((onglet) => (
+                            <li key={onglet.tour}>
+                                <Link
+                                    href={`/classement?circuit=${onglet.tour}`}
+                                    aria-current={onglet.tour === tour ? "page" : undefined}
+                                    className="flex min-h-11 items-center rounded-full px-6 font-display font-semibold text-brand-deep transition-colors hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[current=page]:bg-brand aria-[current=page]:text-white"
+                                >
+                                    {onglet.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            </div>
 
             <Podium joueurs={joueurs.slice(0, 3)} />
             <CourseAuTrone joueurs={joueurs.slice(0, 5)} />
-            <Mouvements joueurs={joueurs.slice(0, 100)} />
 
             <Form action="/classement" scroll={false}>
                 <input type="hidden" name="circuit" value={tour} />
@@ -240,6 +245,8 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
                     </tbody>
                 </table>
             )}
+
+            <Mouvements joueurs={joueurs.slice(0, 100)} />
         </>
     );
 }
