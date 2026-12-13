@@ -219,28 +219,6 @@ function RaceToTheTop({ players, tourName }: { players: EspnRank[]; tourName: st
     );
 }
 
-function MoverList({ title, players }: { title: string; players: EspnRank[] }) {
-    if (players.length === 0) {
-        return null;
-    }
-
-    return (
-        <div>
-            <h3>{title}</h3>
-            <ol>
-                {players.map((rank) => (
-                    <li key={rank.athlete.id}>
-                        <Portrait src={rank.athlete.headshot} size={40} />
-                        <span>{rank.athlete.displayName}</span>
-                        <span>{rank.current}e</span>
-                        <RankChange places={trend(rank.trend)} />
-                    </li>
-                ))}
-            </ol>
-        </div>
-    );
-}
-
 function WeeklyMoves({ players }: { players: EspnRank[] }) {
     const movers = players.filter((rank) => trend(rank.trend) !== 0);
 
@@ -255,17 +233,32 @@ function WeeklyMoves({ players }: { players: EspnRank[] }) {
         .slice(0, 1);
 
     return (
-        <section aria-labelledby="moves-title">
-            <h2 id="moves-title">Mouvements de la semaine</h2>
-            {movers.length === 0 ? (
-                <p>Pas de mouvement cette semaine, le classement reprend en janvier.</p>
-            ) : (
-                <>
-                    <MoverList title="En hausse" players={risers} />
-                    <MoverList title="En baisse" players={fallers} />
-                </>
-            )}
-        </section>
+        <div className="grid gap-6 md:grid-cols-2">
+            <section aria-labelledby="moves-title" className="flex flex-col gap-4 rounded-2xl bg-white p-6">
+                <h2 id="moves-title" className="font-display text-2xl leading-[1.1] font-bold text-ink md:text-[30px]">
+                    Mouvements de la semaine
+                </h2>
+                {movers.length === 0 ? (
+                    <p className="text-[13px] text-muted">
+                        Pas de mouvement cette semaine, le classement reprend en janvier.
+                    </p>
+                ) : (
+                    <>
+                        <ul className="flex flex-col gap-4">
+                            {[...risers, ...fallers].map((rank) => (
+                                <li key={rank.athlete.id} className="flex items-baseline gap-4 text-[15px]">
+                                    <span className="w-10 shrink-0">
+                                        <RankChange places={trend(rank.trend)} />
+                                    </span>
+                                    <span className="font-display font-bold text-ink">{rank.athlete.displayName}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="text-[13px] text-muted">Progressions et reculs dans le top 150.</p>
+                    </>
+                )}
+            </section>
+        </div>
     );
 }
 
@@ -425,7 +418,7 @@ async function Rankings({ searchParams }: { searchParams: SearchParams }) {
                 )}
             </div>
 
-            <WeeklyMoves players={players.slice(0, 100)} />
+            <WeeklyMoves players={players} />
         </>
     );
 }
