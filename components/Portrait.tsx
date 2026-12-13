@@ -2,16 +2,16 @@ import Image from "next/image";
 
 type PortraitProps = {
   src?: string;
-  taille: number;
+  size: number;
 };
 
-export default function Portrait({ src, taille }: PortraitProps) {
+export default function Portrait({ src, size }: PortraitProps) {
   return (
     <Image
       src={src ?? "/silhouette.svg"}
       alt=""
-      width={taille}
-      height={taille}
+      width={size}
+      height={size}
     />
   );
 }

@@ -1,9 +1,9 @@
 export type SlamTheme = "ao" | "rg" | "wimbledon" | "usopen";
 
 export function getSlamTheme(date: Date): SlamTheme {
-  const mois = date.getMonth();
-  const jour = date.getDate();
-  const md = mois * 100 + jour;
+  const month = date.getMonth();
+  const day = date.getDate();
+  const md = month * 100 + day;
 
   if (md >= 815 || md <= 31) {
     return "ao";
