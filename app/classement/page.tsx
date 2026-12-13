@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Form from "next/form";
-import { getRankings, type Tour, searchPlayers } from "@/lib/espn";
+import { connection } from "next/server";
+import { getRankings, getAthlete, type Tour, searchPlayers } from "@/lib/espn";
 import type { EspnRank } from "@/lib/types/espn";
 import Portrait from "@/components/Portrait";
 import CountrySelect from "@/components/CountrySelect";
@@ -225,7 +226,39 @@ function RaceToTheTop({ players, tourName }: { players: EspnRank[]; tourName: st
     );
 }
 
-function WeeklyMoves({ players }: { players: EspnRank[] }) {
+function PlayerHighlight({ rank, tour, children }: { rank: EspnRank; tour: Tour; children: React.ReactNode }) {
+    return (
+        <li className="flex items-center gap-4">
+            <span className="size-12 shrink-0 overflow-hidden rounded-full bg-brand-soft md:size-14 [&>img]:size-full [&>img]:object-cover">
+                <Portrait src={rank.athlete.headshot} size={56} />
+            </span>
+            <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-display text-base leading-tight font-bold text-ink md:text-[17px]">{rank.athlete.displayName}</span>
+                <span className="text-xs text-ink md:text-[13px]">{children}</span>
+                <span className="flex items-center gap-1.5 text-[11px] text-muted md:text-xs">
+                    <Image
+                        src={rank.athlete.flag}
+                        alt={rank.athlete.flagAltText}
+                        width={15}
+                        height={9}
+                        className="h-2.25 w-3.75 object-cover"
+                    />
+                    <span>
+                        <span aria-hidden="true">{rank.athlete.citizenshipCountry}</span> · n° {rank.current} {tour.toUpperCase()}
+                    </span>
+                </span>
+                <Link
+                    href={`/joueurs/${rank.athlete.id}?circuit=${tour}`}
+                    className="mt-0.5 w-fit font-display text-xs font-semibold text-brand-deep underline underline-offset-2 hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                >
+                    Voir sa fiche<span className="sr-only"> de {rank.athlete.displayName}</span>
+                </Link>
+            </span>
+        </li>
+    );
+}
+
+function WeeklyMoves({ players, tour }: { players: EspnRank[]; tour: Tour }) {
     const movers = players.filter((rank) => trend(rank.trend) !== 0);
 
     const risers = movers
@@ -239,32 +272,83 @@ function WeeklyMoves({ players }: { players: EspnRank[] }) {
         .slice(0, 1);
 
     return (
-        <div className="grid gap-6 md:grid-cols-2">
-            <section aria-labelledby="moves-title" className="flex flex-col gap-4 rounded-2xl bg-white p-6">
-                <h2 id="moves-title" className="font-display text-2xl leading-[1.1] font-bold text-ink md:text-[30px]">
-                    Mouvements de la semaine
-                </h2>
-                {movers.length === 0 ? (
-                    <p className="text-[13px] text-muted">
-                        Pas de mouvement cette semaine, le classement reprend en janvier.
-                    </p>
-                ) : (
-                    <>
-                        <ul className="flex flex-col gap-4">
-                            {[...risers, ...fallers].map((rank) => (
-                                <li key={rank.athlete.id} className="flex items-baseline gap-4 text-[15px]">
-                                    <span className="w-10 shrink-0">
-                                        <RankChange places={trend(rank.trend)} />
-                                    </span>
-                                    <span className="font-display font-bold text-ink">{rank.athlete.displayName}</span>
-                                </li>
-                            ))}
-                        </ul>
-                        <p className="text-[13px] text-muted">Progressions et reculs dans le top 150.</p>
-                    </>
-                )}
-            </section>
-        </div>
+        <section aria-labelledby="moves-title" className="flex flex-col gap-4 rounded-2xl bg-white p-5">
+            <h2 id="moves-title" className="text-[11px] text-muted uppercase">
+                Mouvements de la semaine
+            </h2>
+            {movers.length === 0 ? (
+                <p className="text-[13px] text-muted">
+                    Pas de mouvement cette semaine, le classement reprend en janvier.
+                </p>
+            ) : (
+                <>
+                    <ul className="flex flex-col gap-4">
+                        {[...risers, ...fallers].map((rank) => (
+                            <PlayerHighlight key={rank.athlete.id} rank={rank} tour={tour}>
+                                <RankChange places={trend(rank.trend)} />
+                                <span aria-hidden="true"> {Math.abs(trend(rank.trend)) > 1 ? "places" : "place"}</span> cette semaine
+                            </PlayerHighlight>
+                        ))}
+                    </ul>
+                    <p className="text-xs text-muted">Progressions et reculs dans le top 150.</p>
+                </>
+            )}
+        </section>
+    );
+}
+
+function todayInParis(): string {
+    return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Paris",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+    }).format(new Date());
+}
+
+async function Birthdays({ players, tour }: { players: EspnRank[]; tour: Tour }) {
+    await connection();
+    const today = todayInParis();
+
+    const athletes = await Promise.all(
+        players.map((rank) => getAthlete(tour, rank.athlete.id).catch(() => null))
+    );
+
+    const birthdays = players
+        .map((rank, index) => ({ rank, dateOfBirth: athletes[index]?.dateOfBirth }))
+        .filter(({ dateOfBirth }) => dateOfBirth?.slice(5, 10) === today.slice(5, 10))
+        .slice(0, 3)
+        .map(({ rank, dateOfBirth }) => ({
+            rank,
+            age: Number(today.slice(0, 4)) - Number(dateOfBirth?.slice(0, 4)),
+        }));
+
+    return (
+        <section aria-labelledby="birthdays-title" className="flex flex-col gap-4 rounded-2xl bg-white p-5">
+            <h2 id="birthdays-title" className="text-[11px] text-muted uppercase">
+                Anniversaires du jour
+            </h2>
+            {birthdays.length === 0 ? (
+                <p className="text-[13px] text-muted">Aucun anniversaire aujourd&apos;hui</p>
+            ) : (
+                <ul className="flex flex-col gap-4">
+                    {birthdays.map(({ rank, age }) => (
+                        <PlayerHighlight key={rank.athlete.id} rank={rank} tour={tour}>
+                            fête ses {age} ans aujourd&apos;hui
+                        </PlayerHighlight>
+                    ))}
+                </ul>
+            )}
+        </section>
+    );
+}
+
+function BirthdaysLoading() {
+    return (
+        <section aria-busy="true" className="flex flex-col gap-4 rounded-2xl bg-white p-5">
+            <h2 className="text-[11px] text-muted uppercase">Anniversaires du jour</h2>
+            <p className="text-[13px] text-muted">Service en cours…</p>
+        </section>
     );
 }
 
@@ -521,7 +605,12 @@ async function Rankings({ searchParams }: { searchParams: SearchParams }) {
                 )}
             </div>
 
-            <WeeklyMoves players={players} />
+            <div className="grid gap-6 md:grid-cols-2">
+                <WeeklyMoves players={players} tour={tour} />
+                <Suspense fallback={<BirthdaysLoading />}>
+                    <Birthdays players={players} tour={tour} />
+                </Suspense>
+            </div>
         </>
     );
 }

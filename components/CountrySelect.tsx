@@ -175,7 +175,7 @@ export default function CountrySelect({ countries, selectedCountry }: CountrySel
           role="listbox"
           aria-labelledby={`${id}-label`}
           tabIndex={-1}
-          className="absolute top-full left-0 z-20 mt-2 max-h-80 w-64 animate-dropdown-in overflow-y-auto rounded-2xl bg-white p-1.5 shadow-[0_0_0_1px_rgb(20_33_61/0.06),0_16px_40px_rgb(20_33_61/0.14)] [scrollbar-color:rgb(20_33_61/0.2)_transparent] [scrollbar-width:thin] md:right-0 md:left-auto"
+          className="absolute top-full left-0 z-20 mt-2 max-h-80 w-64 animate-dropdown-in overflow-y-auto rounded-2xl bg-white p-1.5 shadow-[0_0_0_1px_rgb(20_33_61/0.06),0_16px_40px_rgb(20_33_61/0.14)] [scrollbar-color:rgb(20_33_61/0.2)_transparent] scrollbar-thinmd:right-0 md:left-auto"
         >
           {options.map((option, index) => {
             const isSelected = index === selectedIndex;
