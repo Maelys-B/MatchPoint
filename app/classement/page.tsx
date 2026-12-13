@@ -54,14 +54,35 @@ function Evolution({ places }: { places: number }) {
 function Podium({ joueurs }: { joueurs: EspnRank[] }) {
     return (
         <section aria-labelledby="titre-podium">
-            <h2 id="titre-podium">Podium</h2>
-            <ol>
-                {joueurs.map((rang) => (
-                    <li key={rang.athlete.id}>
-                        <span>{rang.current}</span>
-                        <Portrait src={rang.athlete.headshot} taille={120} />
-                        <span>{rang.athlete.displayName}</span>
-                        <span>{rang.points.toLocaleString("fr-FR")} pts</span>
+            <h2 id="titre-podium" className="sr-only">Podium</h2>
+            <ol className="flex flex-col gap-2 md:flex-row md:gap-6">
+                {joueurs.map((rang, index) => (
+                    <li
+                        key={rang.athlete.id}
+                        className={`flex items-center gap-3.5 rounded-2xl p-2 font-display font-bold leading-[1.1] md:flex-1 md:flex-col md:items-start md:gap-3 md:p-6 ${
+                            index === 0 ? "bg-brand-deep text-white" : "bg-white text-ink"
+                        }`}
+                    >
+                        <span
+                            className={`w-8 shrink-0 self-start text-2xl md:w-auto md:text-5xl ${
+                                index === 0 ? "text-ball" : "text-brand-deep"
+                            }`}
+                        >
+                            {String(rang.current).padStart(2, "0")}
+                        </span>
+                        <span className="size-14 shrink-0 md:h-45 md:w-full [&>img]:size-full [&>img]:object-contain">
+                            <Portrait src={rang.athlete.headshot} taille={180} />
+                        </span>
+                        <span className="flex min-w-0 flex-1 flex-col gap-1 md:w-full md:gap-3">
+                            <span className="text-[15px] md:text-[27px]">
+                                <span className="md:hidden">{rang.athlete.shortname}</span>
+                                <span className="hidden md:inline">{rang.athlete.displayName}</span>
+                            </span>
+                            <span className="text-xs md:text-sm">
+                                {rang.points.toLocaleString("fr-FR")}
+                                <span className="hidden md:inline"> POINTS</span>
+                            </span>
+                        </span>
                     </li>
                 ))}
             </ol>
@@ -69,21 +90,41 @@ function Podium({ joueurs }: { joueurs: EspnRank[] }) {
     );
 }
 
-function CourseAuTrone({ joueurs }: { joueurs: EspnRank[] }) {
+function CourseAuTrone({ joueurs, circuit }: { joueurs: EspnRank[]; circuit: string }) {
     const pointsLeader = joueurs[0].points;
 
     return (
-        <section aria-labelledby="titre-course">
-            <h2 id="titre-course">La course au trône</h2>
-            <ol>
+        <section aria-labelledby="titre-course" className="flex flex-col gap-6">
+            <h2 id="titre-course" className="font-display text-[32px] leading-[1.1] font-bold text-ink md:text-[44px]">
+                La course au trône
+            </h2>
+            <p className="text-[11px] text-muted">{circuit} · TOP 5 · Points et écart au n°1</p>
+            <ol className="flex flex-col gap-6">
                 {joueurs.map((rang) => {
                     const ecart = pointsLeader - rang.points;
 
                     return (
-                        <li key={rang.athlete.id}>
-                            <span>{rang.athlete.displayName}</span>
-                            <span>{rang.points.toLocaleString("fr-FR")} pts</span>
-                            <span>{ecart === 0 ? "Leader" : `−${ecart.toLocaleString("fr-FR")} pts`}</span>
+                        <li key={rang.athlete.id} className="flex flex-col gap-2">
+                            <div className="flex items-baseline gap-2 md:gap-6">
+                                <span className="w-6 shrink-0 text-[11px] text-muted">
+                                    {String(rang.current).padStart(2, "0")}
+                                </span>
+                                <span className="min-w-0 flex-1 truncate font-display text-[15px] font-bold text-ink md:text-xl">
+                                    {rang.athlete.lastName}
+                                </span>
+                                <span className="w-15 shrink-0 text-right font-display text-[15px] font-bold text-ink">
+                                    {rang.points}
+                                </span>
+                                <span className="w-15 shrink-0 text-right text-[11px] text-muted md:w-25">
+                                    {ecart === 0 ? "Écart 0" : `−${ecart}`}
+                                </span>
+                            </div>
+                            <div aria-hidden="true" className="h-1.5">
+                                <div
+                                    className={`h-full rounded-full ${ecart === 0 ? "bg-brand-deep" : "bg-brand"}`}
+                                    style={{ width: `${(rang.points / pointsLeader) * 100}%` }}
+                                />
+                            </div>
                         </li>
                     );
                 })}
@@ -149,7 +190,7 @@ const ONGLETS: { tour: Tour; label: string }[] = [
 
 export default function ClassementPage({ searchParams }: PageProps<"/classement">) {
     return (
-        <section className="page-container flex flex-col gap-10 pt-4 pb-16 md:gap-20 md:pt-8 md:pb-24">
+        <section className="page-container flex flex-col gap-10 pt-6 pb-16 md:gap-16 md:pt-10 md:pb-24">
             <Suspense fallback={<Chargement />}>
                 <Classement searchParams={searchParams} />
             </Suspense>
@@ -178,22 +219,23 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
 
     return (
         <>
-            <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-                <div className="flex flex-col gap-2">
-                    <h1 className="font-display text-4xl font-bold text-ink md:text-7xl">
-                        Classement {classement.name}
-                    </h1>
-                    <p className="text-sm text-ink/60">Mis à jour le {dateMaj}</p>
-                </div>
+            <div className="flex flex-col gap-6 md:gap-8">
+                <p className="text-[11px] text-muted uppercase">Le baromètre du circuit</p>
+                <h1 className="font-display text-[44px] leading-[1.1] font-bold text-ink md:text-7xl">
+                    La hiérarchie
+                    <br />
+                    du jeu.
+                </h1>
+                <p className="text-[11px] text-muted">Classement mondial · {dateMaj}</p>
 
                 <nav aria-label="Circuit">
-                    <ul className="inline-flex rounded-full bg-brand-soft p-1">
+                    <ul className="flex gap-2">
                         {ONGLETS.map((onglet) => (
                             <li key={onglet.tour}>
                                 <Link
                                     href={`/classement?circuit=${onglet.tour}`}
                                     aria-current={onglet.tour === tour ? "page" : undefined}
-                                    className="flex min-h-11 items-center rounded-full px-6 font-display font-semibold text-brand-deep transition-colors hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-[current=page]:bg-brand aria-[current=page]:text-white"
+                                    className="flex min-h-11 w-19 items-center justify-center rounded-[22px] bg-white text-xs text-muted transition-colors hover:text-brand-deep aria-[current=page]:bg-brand-deep aria-[current=page]:text-white"
                                 >
                                     {onglet.label}
                                 </Link>
@@ -201,10 +243,10 @@ async function Classement({ searchParams }: { searchParams: SearchParams }) {
                         ))}
                     </ul>
                 </nav>
-            </div>
 
-            <Podium joueurs={joueurs.slice(0, 3)} />
-            <CourseAuTrone joueurs={joueurs.slice(0, 5)} />
+                <Podium joueurs={joueurs.slice(0, 3)} />
+            </div>
+            <CourseAuTrone joueurs={joueurs.slice(0, 5)} circuit={classement.name} />
 
             <Form action="/classement" scroll={false}>
                 <input type="hidden" name="circuit" value={tour} />
