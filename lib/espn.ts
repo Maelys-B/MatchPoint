@@ -1,10 +1,11 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { cacheLife } from "next/cache";
-import type { EspnRankingsResponse, EspnScoreboardResponse, EspnNewsResponse, EspnAthleteResponse, EspnAthleteStatsResponse, EspnEventsResponse } from "./types/espn";
+import type { EspnRankingsResponse, EspnScoreboardResponse, EspnNewsResponse, EspnSearchResponse, EspnAthleteResponse, EspnAthleteStatsResponse, EspnEventsResponse } from "./types/espn";
 
 const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/tennis";
 const ESPN_CORE_BASE = "https://sports.core.api.espn.com/v2/sports/tennis/leagues";
+const ESPN_SEARCH = "https://site.web.api.espn.com/apis/common/v3/search";
 const USE_MOCKS = process.env.USE_MOCKS === "true";
 
 export type Tour = "atp" | "wta";
@@ -81,4 +82,16 @@ export async function getAthleteStats(tour: Tour, id: string): Promise<EspnAthle
     return readMock<EspnAthleteStatsResponse>(`espn-athlete-stats.json`);
   }
   return fetchEspn<EspnAthleteStatsResponse>(`${ESPN_CORE_BASE}/${tour}/athletes/${id}/statistics/0`);
+}
+
+export async function searchPlayers(query: string): Promise<EspnSearchResponse> {
+  "use cache";
+  cacheLife("hours");
+
+  if (USE_MOCKS) {
+    const mock = await readMock<EspnSearchResponse>(`espn-search.json`);
+    const items = mock.items.filter((player) => player.displayName.toLowerCase().includes(query.toLowerCase()));
+    return { ...mock, items };
+  }
+  return fetchEspn<EspnSearchResponse>(`${ESPN_SEARCH}?query=${encodeURIComponent(query)}&limit=10&type=player&sport=tennis`);
 }

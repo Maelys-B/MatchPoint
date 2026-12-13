@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 :root,
 [data-slam="ao"] {
   --brand: #1e7fcb;
@@ -31,6 +38,7 @@
   --color-brand-soft: var(--brand-soft);
 
   --color-ink: #14213d;
+  --color-muted: #546775;
   --color-ball: #d9f03c;
 
   --color-hard: #1e7fcb;
@@ -39,6 +47,32 @@
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-space-grotesk);
+
+  --animate-ball-bounce: ball-bounce 0.8s infinite;
+
+  @keyframes ball-bounce {
+    0%,
+    100% {
+      transform: translateY(0) scale(1.15, 0.85);
+      animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
+    }
+    15% {
+      transform: translateY(-4px) scale(1);
+    }
+    50% {
+      transform: translateY(-28px);
+      animation-timing-function: cubic-bezier(0.4, 0, 1, 1);
+    }
+  }
+
+  --animate-dropdown-in: dropdown-in 0.15s ease-out;
+
+  @keyframes dropdown-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
 }
 
 @property --notch-x {
