@@ -20,6 +20,11 @@ function toCountry(value: string | string[] | undefined): string | undefined {
     return country || undefined;
 }
 
+function toQuery(value: string | string[] | undefined): string | undefined {
+    const query = (Array.isArray(value) ? value[0] : value)?.trim();
+    return query || undefined;
+}
+
 const PLAYERS_PER_PAGE = 15;
 
 function toPage(value: string | string[] | undefined, pageCount: number): number {
@@ -281,6 +286,7 @@ async function Rankings({ searchParams }: { searchParams: SearchParams }) {
     const params = await searchParams;
     const tour = toTour(params.circuit);
     const country = toCountry(params.pays);
+    const query = toQuery(params.q);
 
     const data = await getRankings(tour);
     const ranking = data.rankings[0];
@@ -289,6 +295,8 @@ async function Rankings({ searchParams }: { searchParams: SearchParams }) {
     const countries = [...new Set(players.map((rank) => rank.athlete.flagAltText))].sort((a, b) => a.localeCompare(b));
 
     const filteredPlayers = country ? players.filter((rank) => rank.athlete.flagAltText === country) : players;
+
+    const searchResults = query ? players.filter((rank) => rank.athlete.displayName.toLowerCase().includes(query.toLowerCase())) : [];
 
     const pageCount = Math.max(1, Math.ceil(filteredPlayers.length / PLAYERS_PER_PAGE));
     const page = toPage(params.page, pageCount);
@@ -342,8 +350,25 @@ async function Rankings({ searchParams }: { searchParams: SearchParams }) {
             <RaceToTheTop players={players.slice(0, 5)} tourName={ranking.name} />
 
             <div className="flex flex-col gap-6 md:gap-8">
-                <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                    <p className="text-[13px] text-muted">Classement mondial · {updatedOn}</p>
+                <p className="text-[13px] text-muted">Classement mondial · {updatedOn}</p>
+
+                <div className="flex flex-col gap-3 md:flex-row">
+                    <Form action="/classement" scroll={false} role="search" className="flex-1">
+                        <input type="hidden" name="circuit" value={tour} />
+                        <label htmlFor="player-search" className="sr-only">
+                            Rechercher un joueur
+                        </label>
+                        <input
+                            id="player-search"
+                            type="search"
+                            name="q"
+                            defaultValue={query}
+                            placeholder="Rechercher un joueur…"
+                            autoComplete="off"
+                            className="h-13 w-full rounded-full bg-white px-5 text-[15px] text-ink placeholder:text-muted"
+                        />
+                    </Form>
+
                     <Form action="/classement" scroll={false} className="flex">
                         <input type="hidden" name="circuit" value={tour} />
                         <CountrySelect key={`${tour}-${country}`} countries={countries} selectedCountry={country} />
@@ -352,6 +377,44 @@ async function Rankings({ searchParams }: { searchParams: SearchParams }) {
                         </noscript>
                     </Form>
                 </div>
+
+                {query && (
+                    <section aria-labelledby="search-title" className="rounded-2xl bg-white p-4 md:p-6">
+                        {searchResults.length > 0 ? (
+                            <>
+                                <h2 id="search-title" className="pb-3 text-[11px] text-muted uppercase">
+                                    Dans le classement · {searchResults.length}
+                                </h2>
+                                <ol>
+                                    {searchResults.map((rank) => (
+                                        <li key={rank.athlete.id} className="flex items-center gap-3 border-t border-ink/10 py-3 md:gap-6">
+                                            <span className="w-6 font-display text-xs font-bold text-ink md:w-8 md:text-base">
+                                                {String(rank.current).padStart(2, "0")}
+                                            </span>
+                                            <span className="size-8 shrink-0 overflow-hidden rounded-full bg-brand-soft md:size-11 [&>img]:size-full [&>img]:object-cover">
+                                                <Portrait src={rank.athlete.headshot} size={44} />
+                                            </span>
+                                            <span className="min-w-0 flex-1 truncate font-display text-[13px] font-bold text-ink md:text-base">
+                                                {rank.athlete.displayName}
+                                            </span>
+                                            <Image
+                                                src={rank.athlete.flag}
+                                                alt={rank.athlete.flagAltText}
+                                                width={15}
+                                                height={9}
+                                                className="h-2.25 w-3.75 object-cover"
+                                            />
+                                        </li>
+                                    ))}
+                                </ol>
+                            </>
+                        ) : (
+                            <p id="search-title" className="text-center font-display font-bold text-ink">
+                                Balle out ! Aucun joueur trouvé. Essayez un autre nom.
+                            </p>
+                        )}
+                    </section>
+                )}
 
                 {filteredPlayers.length === 0 ? (
                     <p className="rounded-2xl bg-white p-6 text-center font-display font-bold text-ink">
