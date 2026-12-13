@@ -232,3 +232,20 @@ export type EspnAthleteStatsResponse = {
     categories: EspnStatCategory[];
   };
 };
+
+export type EspnSearchPlayer = {
+  id: string;
+  displayName: string;
+  league: string;
+  isActive: boolean;
+  isRetired: boolean;
+  flag?: EspnFlag;
+  citizenshipCountry?: {
+    abbreviation: string;
+    name: string;
+  };
+};
+
+export type EspnSearchResponse = {
+  items: EspnSearchPlayer[];
+};

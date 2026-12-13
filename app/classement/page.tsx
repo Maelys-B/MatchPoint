@@ -2,11 +2,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Form from "next/form";
-import { getRankings, type Tour } from "@/lib/espn";
+import { getRankings, type Tour, searchPlayers } from "@/lib/espn";
 import type { EspnRank } from "@/lib/types/espn";
 import Portrait from "@/components/Portrait";
 import CountrySelect from "@/components/CountrySelect";
 import Loading from "@/components/Loading";
+
 
 type SearchParams = PageProps<"/classement">["searchParams"];
 
@@ -298,6 +299,9 @@ async function Rankings({ searchParams }: { searchParams: SearchParams }) {
 
     const searchResults = query ? players.filter((rank) => rank.athlete.displayName.toLowerCase().includes(query.toLowerCase())) : [];
 
+    const searchResponse = query ? await searchPlayers(query) : { items: [] };
+    const otherPlayers = searchResponse.items.filter((player) => player.league === tour && !player.isRetired && !searchResults.some((rank) => rank.athlete.id === player.id));
+
     const pageCount = Math.max(1, Math.ceil(filteredPlayers.length / PLAYERS_PER_PAGE));
     const page = toPage(params.page, pageCount);
     const pagePlayers = filteredPlayers.slice((page - 1) * PLAYERS_PER_PAGE, page * PLAYERS_PER_PAGE);
@@ -380,36 +384,72 @@ async function Rankings({ searchParams }: { searchParams: SearchParams }) {
 
                 {query && (
                     <section aria-labelledby="search-title" className="rounded-2xl bg-white p-4 md:p-6">
-                        {searchResults.length > 0 ? (
-                            <>
-                                <h2 id="search-title" className="pb-3 text-[11px] text-muted uppercase">
-                                    Dans le classement · {searchResults.length}
-                                </h2>
-                                <ol>
-                                    {searchResults.map((rank) => (
-                                        <li key={rank.athlete.id} className="flex items-center gap-3 border-t border-ink/10 py-3 md:gap-6">
-                                            <span className="w-6 font-display text-xs font-bold text-ink md:w-8 md:text-base">
-                                                {String(rank.current).padStart(2, "0")}
-                                            </span>
-                                            <span className="size-8 shrink-0 overflow-hidden rounded-full bg-brand-soft md:size-11 [&>img]:size-full [&>img]:object-cover">
-                                                <Portrait src={rank.athlete.headshot} size={44} />
-                                            </span>
-                                            <span className="min-w-0 flex-1 truncate font-display text-[13px] font-bold text-ink md:text-base">
-                                                {rank.athlete.displayName}
-                                            </span>
-                                            <Image
-                                                src={rank.athlete.flag}
-                                                alt={rank.athlete.flagAltText}
-                                                width={15}
-                                                height={9}
-                                                className="h-2.25 w-3.75 object-cover"
-                                            />
-                                        </li>
-                                    ))}
-                                </ol>
-                            </>
+                        <h2 id="search-title" className="sr-only">
+                            Résultats de la recherche
+                        </h2>
+                        {searchResults.length > 0 || otherPlayers.length > 0 ? (
+                            <div className="flex flex-col gap-6">
+                                {searchResults.length > 0 && (
+                                    <div>
+                                        <h3 className="pb-3 text-[11px] text-muted uppercase">
+                                            Dans le classement · {searchResults.length}
+                                        </h3>
+                                        <ol>
+                                            {searchResults.map((rank) => (
+                                                <li key={rank.athlete.id} className="flex items-center gap-3 border-t border-ink/10 py-3 md:gap-6">
+                                                    <span className="w-6 font-display text-xs font-bold text-ink md:w-8 md:text-base">
+                                                        {String(rank.current).padStart(2, "0")}
+                                                    </span>
+                                                    <span className="size-8 shrink-0 overflow-hidden rounded-full bg-brand-soft md:size-11 [&>img]:size-full [&>img]:object-cover">
+                                                        <Portrait src={rank.athlete.headshot} size={44} />
+                                                    </span>
+                                                    <span className="min-w-0 flex-1 truncate font-display text-[13px] font-bold text-ink md:text-base">
+                                                        {rank.athlete.displayName}
+                                                    </span>
+                                                    <Image
+                                                        src={rank.athlete.flag}
+                                                        alt={rank.athlete.flagAltText}
+                                                        width={15}
+                                                        height={9}
+                                                        className="h-2.25 w-3.75 object-cover"
+                                                    />
+                                                </li>
+                                            ))}
+                                        </ol>
+                                    </div>
+                                )}
+                                {otherPlayers.length > 0 && (
+                                    <div>
+                                        <h3 className="pb-3 text-[11px] text-muted uppercase">
+                                            Autres joueurs · {otherPlayers.length}
+                                        </h3>
+                                        <ul>
+                                            {otherPlayers.map((player) => (
+                                                <li key={player.id} className="flex items-center gap-3 border-t border-ink/10 py-3 md:gap-6">
+                                                    <span className="size-8 shrink-0 overflow-hidden rounded-full bg-brand-soft md:size-11 [&>img]:size-full [&>img]:object-cover">
+                                                        <Portrait size={44} />
+                                                    </span>
+                                                    <span className="min-w-0 flex-1 truncate font-display text-[13px] font-bold text-ink md:text-base">
+                                                        {player.displayName}
+                                                    </span>
+                                                    {player.flag && (
+                                                        <Image
+                                                            src={player.flag.href}
+                                                            alt={player.flag.alt}
+                                                            width={15}
+                                                            height={9}
+                                                            className="h-2.25 w-3.75 object-cover"
+                                                        />
+                                                    )}
+                                                    <span className="shrink-0 text-[11px] text-muted">Hors top 150</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                )}
+                            </div>
                         ) : (
-                            <p id="search-title" className="text-center font-display font-bold text-ink">
+                            <p className="text-center font-display font-bold text-ink">
                                 Balle out ! Aucun joueur trouvé. Essayez un autre nom.
                             </p>
                         )}
