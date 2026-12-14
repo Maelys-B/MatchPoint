@@ -192,6 +192,7 @@ export type EspnAthleteResponse = {
   shortName: string;
   age: number;
   dateOfBirth: string;
+  height?: number;
   displayHeight: string;
   displayWeight: string;
   debutYear: number;

@@ -1,22 +1,10 @@
-import type { Tour } from "@/lib/espn";
-
-type ParamValue = string | string[] | undefined;
+import type { ParamValue } from "@/lib/params";
 
 export const PLAYERS_PER_PAGE = 15;
-
-export function toTour(value: ParamValue): Tour {
-    const tour = Array.isArray(value) ? value[0] : value;
-    return tour === "wta" ? "wta" : "atp";
-}
 
 export function toCountry(value: ParamValue): string | undefined {
     const country = Array.isArray(value) ? value[0] : value;
     return country || undefined;
-}
-
-export function toQuery(value: ParamValue): string | undefined {
-    const query = (Array.isArray(value) ? value[0] : value)?.trim();
-    return query || undefined;
 }
 
 export function toPage(value: ParamValue, pageCount: number): number {

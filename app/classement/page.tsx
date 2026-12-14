@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { getRankings, searchPlayers } from "@/lib/espn";
 import Loading from "@/components/Loading";
-import { PLAYERS_PER_PAGE, toCountry, toPage, toQuery, toTour } from "./_lib/params";
+import { toTour, toQuery } from "@/lib/params";
+import { PLAYERS_PER_PAGE, toCountry, toPage } from "./_lib/params";
 import TourTabs from "./_components/TourTabs";
 import Podium from "./_components/Podium";
 import RaceToTheTop from "./_components/RaceToTheTop";
