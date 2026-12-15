@@ -74,14 +74,14 @@ export async function getAthlete(tour: Tour, id: string): Promise<EspnAthleteRes
   return fetchEspn<EspnAthleteResponse>(`${ESPN_CORE_BASE}/${tour}/athletes/${id}`);
 }
 
-export async function getAthleteStats(tour: Tour, id: string): Promise<EspnAthleteStatsResponse> {
+export async function getAthleteStats(tour: Tour, id: string, year: number): Promise<EspnAthleteStatsResponse> {
   "use cache";
   cacheLife("days");
 
   if (USE_MOCKS) {
     return readMock<EspnAthleteStatsResponse>(`espn-athlete-stats.json`);
   }
-  return fetchEspn<EspnAthleteStatsResponse>(`${ESPN_CORE_BASE}/${tour}/athletes/${id}/statistics/0`);
+  return fetchEspn<EspnAthleteStatsResponse>(`${ESPN_CORE_BASE}/${tour}/seasons/${year}/types/2/athletes/${id}/statistics`);
 }
 
 export async function searchPlayers(query: string): Promise<EspnSearchResponse> {

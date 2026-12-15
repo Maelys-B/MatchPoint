@@ -6,6 +6,7 @@ import { getAthlete, getRankings } from "@/lib/espn";
 import Portrait from "@/components/Portrait";
 import Loading from "@/components/Loading";
 import { toTour } from "@/lib/params";
+import SeasonStats from "./_components/SeasonStats";
 
 type PlayerProps = Pick<PageProps<"/joueurs/[id]">, "params" | "searchParams">;
 
@@ -106,6 +107,10 @@ async function Player({ params, searchParams }: PlayerProps) {
                     )}
                 </div>
             </article>
+
+            <Suspense fallback={<Loading />}>
+                <SeasonStats tour={tour} id={id} />
+            </Suspense>
         </>
     );
 }
