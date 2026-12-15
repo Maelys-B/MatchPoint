@@ -1,6 +1,8 @@
+import Link from "next/link";
+import type { Tour } from "@/lib/espn";
 import type { EspnRank } from "@/lib/types/espn";
 
-export default function RaceToTheTop({ players, tourName }: { players: EspnRank[]; tourName: string }) {
+export default function RaceToTheTop({ players, tourName, tour }: { players: EspnRank[]; tourName: string; tour: Tour }) {
     const leaderPoints = players[0].points;
 
     return (
@@ -14,14 +16,17 @@ export default function RaceToTheTop({ players, tourName }: { players: EspnRank[
                     const gap = leaderPoints - rank.points;
 
                     return (
-                        <li key={rank.athlete.id} className="flex flex-col gap-2">
+                        <li key={rank.athlete.id} className="relative flex flex-col gap-2">
                             <div className="flex items-baseline gap-2 md:gap-6">
                                 <span className="w-6 shrink-0 text-[11px] text-muted">
                                     {String(rank.current).padStart(2, "0")}
                                 </span>
-                                <span className="min-w-0 flex-1 truncate font-display text-[15px] font-bold text-ink md:text-xl">
+                                <Link
+                                    href={`/joueurs/${rank.athlete.id}?circuit=${tour}`}
+                                    className="min-w-0 flex-1 truncate font-display text-[15px] font-bold text-ink after:absolute after:inset-0 after:content-[''] hover:underline md:text-xl"
+                                >
                                     {rank.athlete.lastName}
-                                </span>
+                                </Link>
                                 <span className="w-15 shrink-0 text-right font-display text-[15px] font-bold text-ink">
                                     {rank.points}
                                 </span>
