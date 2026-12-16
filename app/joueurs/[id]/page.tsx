@@ -8,6 +8,7 @@ import Loading from "@/components/Loading";
 import { toQuery, toTour } from "@/lib/params";
 import SeasonStats from "./_components/SeasonStats";
 import NextTournament from "./_components/NextTournament";
+import { toPosition } from "./_lib/history";
 import PlayerSearch from "./_components/PlayerSearch";
 import PlayerSearchResults from "./_components/PlayerSearchResults";
 
@@ -125,7 +126,7 @@ async function Player({ params, searchParams }: PlayerProps) {
             </article>
 
             <Suspense fallback={<Loading />}>
-                <SeasonStats tour={tour} id={id} />
+                <SeasonStats tour={tour} id={id} position={toPosition(search.tournoi)} />
             </Suspense>
         </>
     );

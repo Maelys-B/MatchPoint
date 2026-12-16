@@ -1,0 +1,321 @@
+{
+  "events": [
+    {
+      "id": "13-2026",
+      "uid": "s:850~l:851~e:13-2026",
+      "date": "2026-10-31T04:00Z",
+      "endDate": "2026-11-09T04:59Z",
+      "major": false,
+      "name": "Rolex Paris Masters",
+      "shortName": "Rolex Paris Masters",
+      "season": {
+        "year": 2026,
+        "type": 2
+      },
+      "groupings": [
+        {
+          "grouping": {
+            "id": "1",
+            "slug": "mens-singles",
+            "displayName": "Men's Singles"
+          },
+          "competitions": [
+            {
+              "id": "186478",
+              "uid": "s:850~l:851~e:13-2026~c:186478",
+              "date": "2026-11-04T12:40Z",
+              "startDate": "2026-11-04T12:40Z",
+              "timeValid": true,
+              "recent": false,
+              "status": {
+                "period": 2,
+                "type": {
+                  "id": "3",
+                  "name": "STATUS_FINAL",
+                  "state": "post",
+                  "completed": true,
+                  "description": "Final",
+                  "detail": "Final",
+                  "shortDetail": "Final"
+                }
+              },
+              "venue": {
+                "fullName": "Paris, France",
+                "court": "Court Central"
+              },
+              "format": {
+                "regulation": {
+                  "periods": 5
+                }
+              },
+              "notes": [
+                {
+                  "text": "Lorenzo Musetti (ITA) bt (1) Alexander Zverev (GER) 7-6 (7-5) 6-2",
+                  "type": "event"
+                }
+              ],
+              "geoBroadcasts": [],
+              "broadcasts": [],
+              "broadcast": "",
+              "competitors": [
+                {
+                  "id": "3764",
+                  "uid": "s:850~l:851~a:3764",
+                  "type": "athlete",
+                  "order": 2,
+                  "homeAway": "away",
+                  "winner": true,
+                  "linescores": [
+                    {
+                      "value": 7,
+                      "tiebreak": 7,
+                      "winner": true
+                    },
+                    {
+                      "value": 6,
+                      "winner": true
+                    }
+                  ],
+                  "athlete": {
+                    "guid": "9b79e506-da5f-e10a-6b4e-9a2a93ed34bb",
+                    "displayName": "Lorenzo Musetti",
+                    "shortName": "L. Musetti",
+                    "fullName": "Lorenzo Musetti",
+                    "flag": {
+                      "href": "https://a.espncdn.com/i/teamlogos/countries/500/ita.png",
+                      "alt": "Italy",
+                      "rel": [
+                        "country-flag"
+                      ]
+                    },
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/tennis/player/_/id/3764/lorenzo-musetti",
+                        "text": "Player Card",
+                        "shortText": "Player Card",
+                        "isExternal": false,
+                        "isPremium": false,
+                        "isHidden": false
+                      }
+                    ]
+                  },
+                  "statistics": []
+                },
+                {
+                  "id": "2375",
+                  "uid": "s:850~l:851~a:2375",
+                  "type": "athlete",
+                  "order": 1,
+                  "homeAway": "home",
+                  "winner": false,
+                  "curatedRank": {
+                    "current": 1
+                  },
+                  "linescores": [
+                    {
+                      "value": 6,
+                      "tiebreak": 5,
+                      "winner": false
+                    },
+                    {
+                      "value": 2,
+                      "winner": false
+                    }
+                  ],
+                  "athlete": {
+                    "guid": "fd06b6ea-593b-d5b3-da2b-767ec3e4232c",
+                    "displayName": "Alexander Zverev",
+                    "shortName": "A. Zverev",
+                    "fullName": "Alexander Zverev",
+                    "flag": {
+                      "href": "https://a.espncdn.com/i/teamlogos/countries/500/ger.png",
+                      "alt": "Germany",
+                      "rel": [
+                        "country-flag"
+                      ]
+                    },
+                    "links": [
+                      {
+                        "language": "en-US",
+                        "rel": [
+                          "playercard",
+                          "desktop",
+                          "athlete"
+                        ],
+                        "href": "https://www.espn.com/tennis/player/_/id/2375/alexander-zverev",
+                        "text": "Player Card",
+                        "shortText": "Player Card",
+                        "isExternal": false,
+                        "isPremium": false,
+                        "isHidden": false
+                      }
+                    ]
+                  },
+                  "statistics": []
+                }
+              ],
+              "tournamentId": 13,
+              "type": {
+                "id": "1",
+                "text": "Men's Singles",
+                "slug": "mens-singles"
+              },
+              "round": {
+                "id": "2",
+                "displayName": "Round 2"
+              },
+              "wasSuspended": false
+            }
+          ]
+        }
+      ],
+      "status": {
+        "period": 2,
+        "type": {
+          "id": "3",
+          "name": "STATUS_FINAL",
+          "state": "post",
+          "completed": true,
+          "description": "Final",
+          "detail": "Final",
+          "shortDetail": "Final"
+        }
+      },
+      "venue": {
+        "displayName": "Paris, France"
+      },
+      "links": [
+        {
+          "language": "en-US",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/13-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        },
+        {
+          "language": "en-US",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/13/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false,
+          "isHidden": false
+        }
+      ],
+      "previousWinners": [
+        {
+          "displayName": "Jannik Sinner",
+          "shortDisplayName": "J. Sinner",
+          "type": {
+            "id": "1",
+            "text": "Men's Singles",
+            "slug": "mens-singles"
+          },
+          "headshot": "https://a.espncdn.com/i/headshots/tennis/players/full/3623.png",
+          "links": [
+            {
+              "language": "en-US",
+              "rel": [
+                "playercard",
+                "desktop",
+                "athlete"
+              ],
+              "href": "https://www.espn.com/tennis/player/_/id/3623/jannik-sinner",
+              "text": "Player Card",
+              "shortText": "Player Card",
+              "isExternal": false,
+              "isPremium": false,
+              "isHidden": false
+            }
+          ]
+        },
+        {
+          "displayName": "Harri Heliovaara / Henry Patten",
+          "shortDisplayName": "H. Heliovaara / H. Patten",
+          "type": {
+            "id": "3",
+            "text": "Men's Doubles",
+            "slug": "mens-doubles"
+          },
+          "athletes": [
+            {
+              "displayName": "Harri Heliovaara",
+              "shortDisplayName": "H. Heliovaara",
+              "links": [
+                {
+                  "language": "en-US",
+                  "rel": [
+                    "playercard",
+                    "desktop",
+                    "athlete"
+                  ],
+                  "href": "https://www.espn.com/tennis/player/_/id/3540/harri-heliovaara",
+                  "text": "Player Card",
+                  "shortText": "Player Card",
+                  "isExternal": false,
+                  "isPremium": false,
+                  "isHidden": false
+                }
+              ]
+            },
+            {
+              "displayName": "Henry Patten",
+              "shortDisplayName": "H. Patten",
+              "links": [
+                {
+                  "language": "en-US",
+                  "rel": [
+                    "playercard",
+                    "desktop",
+                    "athlete"
+                  ],
+                  "href": "https://www.espn.com/tennis/player/_/id/10685/henry-patten",
+                  "text": "Player Card",
+                  "shortText": "Player Card",
+                  "isExternal": false,
+                  "isPremium": false,
+                  "isHidden": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "calendar": {
+        "type": "day",
+        "timeZone": "America/New_York",
+        "startDate": "2026-10-31T04:00Z",
+        "endDate": "2026-11-08T05:00Z",
+        "calendar": [
+          "2026-10-31T04:00Z",
+          "2026-11-01T04:00Z",
+          "2026-11-02T05:00Z",
+          "2026-11-03T05:00Z",
+          "2026-11-04T05:00Z",
+          "2026-11-05T05:00Z",
+          "2026-11-06T05:00Z",
+          "2026-11-07T05:00Z",
+          "2026-11-08T05:00Z"
+        ]
+      }
+    }
+  ]
+}

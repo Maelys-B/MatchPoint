@@ -1,0 +1,167 @@
+{
+  "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/seasons/2026/athletes/2375/eventlog?lang=en&region=us",
+  "events": {
+    "count": 13,
+    "pageIndex": 1,
+    "pageSize": 200,
+    "pageCount": 1,
+    "items": [
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187527?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187527/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187529?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187529/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187503?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187503/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187504?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187504/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187505?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187505/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186463?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186463/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186478?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186478/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168496?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168496/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168578?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168578/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168592?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168592/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168567?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168567/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168602?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168602/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      },
+      {
+        "event": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026?lang=en&region=us"
+        },
+        "competition": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168573?lang=en&region=us"
+        },
+        "competitor": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168573/competitors/2375?lang=en&region=us"
+        },
+        "played": true
+      }
+    ]
+  }
+}

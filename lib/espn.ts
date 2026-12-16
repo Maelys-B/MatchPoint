@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { USE_MOCKS, readMock } from "./mocks";
-import type { EspnRankingsResponse, EspnScoreboardResponse, EspnNewsResponse, EspnSearchResponse, EspnAthleteResponse, EspnAthleteStatsResponse, EspnEventsResponse } from "./types/espn";
+import type { EspnRankingsResponse, EspnScoreboardResponse, EspnNewsResponse, EspnSearchResponse, EspnAthleteResponse, EspnAthleteStatsResponse, EspnEventsResponse, EspnEventLogResponse, EspnEventResponse } from "./types/espn";
 
 const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/tennis";
 const ESPN_CORE_BASE = "https://sports.core.api.espn.com/v2/sports/tennis/leagues";
@@ -86,4 +86,34 @@ export async function searchPlayers(query: string): Promise<EspnSearchResponse> 
     return { ...mock, items };
   }
   return fetchEspn<EspnSearchResponse>(`${ESPN_SEARCH}?query=${encodeURIComponent(query)}&limit=10&type=player&sport=tennis`);
+}
+
+export async function getEventLog(tour: Tour, id: string, season: number): Promise<EspnEventLogResponse> {
+  "use cache";
+  cacheLife("days");
+
+  if (USE_MOCKS) {
+    return readMock<EspnEventLogResponse>(`espn-eventlog.json`);
+  }
+  return fetchEspn<EspnEventLogResponse>(`${ESPN_CORE_BASE}/${tour}/seasons/${season}/athletes/${id}/eventlog?limit=200`);
+}
+
+export async function getEvent(tour: Tour, eventId: string): Promise<EspnEventResponse> {
+  "use cache";
+  cacheLife("days");
+
+  if (USE_MOCKS) {
+    return readMock<EspnEventResponse>(`espn-event-${eventId}.json`);
+  }
+  return fetchEspn<EspnEventResponse>(`${ESPN_CORE_BASE}/${tour}/events/${eventId}`);
+}
+
+export async function getScoreboardRange(tour: Tour, start: string, end: string): Promise<EspnScoreboardResponse> {
+  "use cache";
+  cacheLife("days");
+
+  if (USE_MOCKS) {
+    return readMock<EspnScoreboardResponse>(`espn-scoreboard-${start}-${end}.json`);
+  }
+  return fetchEspn<EspnScoreboardResponse>(`${ESPN_BASE}/${tour}/scoreboard?dates=${start}-${end}`);
 }

@@ -250,3 +250,49 @@ export type EspnSearchPlayer = {
 export type EspnSearchResponse = {
   items: EspnSearchPlayer[];
 };
+
+export type EspnEventLogItem = {
+  event: EspnRef;
+  competition: EspnRef;
+  competitor: EspnRef;
+  played: boolean;
+};
+
+export type EspnEventLogResponse = {
+  events: {
+    count: number;
+    items: EspnEventLogItem[];
+  };
+};
+
+export type EspnEventCompetitor = {
+  id: string;
+  name: string;
+  order: number;
+  winner?: boolean;
+};
+
+export type EspnEventCompetition = {
+  id: string;
+  date: string;
+  type: {
+    slug: string;
+  };
+  round: {
+    description: string;
+  };
+  competitors: EspnEventCompetitor[];
+};
+
+export type EspnEventResponse = {
+  id: string;
+  name: string;
+  date: string;
+  endDate: string;
+  location?: {
+    city: string;
+    country: string;
+  };
+  status?: EspnStatus;
+  competitions: EspnEventCompetition[];
+};
