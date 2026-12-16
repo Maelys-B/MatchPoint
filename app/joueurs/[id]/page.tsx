@@ -5,9 +5,11 @@ import Image from "next/image";
 import { getAthlete, getRankings } from "@/lib/espn";
 import Portrait from "@/components/Portrait";
 import Loading from "@/components/Loading";
-import { toTour } from "@/lib/params";
+import { toQuery, toTour } from "@/lib/params";
 import SeasonStats from "./_components/SeasonStats";
 import NextTournament from "./_components/NextTournament";
+import PlayerSearch from "./_components/PlayerSearch";
+import PlayerSearchResults from "./_components/PlayerSearchResults";
 
 type PlayerProps = Pick<PageProps<"/joueurs/[id]">, "params" | "searchParams">;
 
@@ -30,6 +32,7 @@ async function Player({ params, searchParams }: PlayerProps) {
     const { id } = await params;
     const search = await searchParams;
     const tour = toTour(search.circuit);
+    const query = toQuery(search.q);
 
     const athlete = await getAthlete(tour, id).catch(() => null);
     if (!athlete) {
@@ -48,6 +51,14 @@ async function Player({ params, searchParams }: PlayerProps) {
 
     return (
         <>
+            <PlayerSearch key={query} id={id} tour={tour} query={query} />
+
+            {query && (
+                <Suspense fallback={<Loading />}>
+                    <PlayerSearchResults query={query} />
+                </Suspense>
+            )}
+
             <nav aria-label="Fil d'Ariane" className="text-[11px] text-muted uppercase">
                 <ol className="flex flex-wrap gap-1.5">
                     <li>
