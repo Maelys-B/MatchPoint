@@ -1,0 +1,99 @@
+{
+  "data": {
+    "tour": "ATP",
+    "player_id": "2375",
+    "name": "Alexander Zverev",
+    "season": 2026,
+    "overall": {
+      "wins": 65,
+      "losses": 17,
+      "win_pct": 0.793,
+      "sets_won": 166,
+      "sets_lost": 64,
+      "games_won": 1314,
+      "games_lost": 1021,
+      "games_won_pct": 0.563,
+      "tiebreaks_won": 39,
+      "tiebreaks_lost": 18,
+      "deciding_sets": 25,
+      "deciding_sets_won": 16,
+      "sets_won_6_0": 3,
+      "sets_lost_0_6": 1,
+      "wins_by_retirement": 0,
+      "retired_or_lost_to_ret": 0
+    },
+    "splits": [
+      {
+        "surface": "hard",
+        "wins": 36,
+        "losses": 11,
+        "win_pct": 0.766,
+        "sets_won": 92,
+        "sets_lost": 38,
+        "games_won": 748,
+        "games_lost": 596,
+        "games_won_pct": 0.557,
+        "tiebreaks_won": 24,
+        "tiebreaks_lost": 12,
+        "deciding_sets": 15,
+        "deciding_sets_won": 8,
+        "sets_won_6_0": 2,
+        "sets_lost_0_6": 0,
+        "wins_by_retirement": 0,
+        "retired_or_lost_to_ret": 0
+      },
+      {
+        "surface": "clay",
+        "wins": 20,
+        "losses": 4,
+        "win_pct": 0.833,
+        "sets_won": 48,
+        "sets_lost": 18,
+        "games_won": 363,
+        "games_lost": 261,
+        "games_won_pct": 0.582,
+        "tiebreaks_won": 4,
+        "tiebreaks_lost": 4,
+        "deciding_sets": 8,
+        "deciding_sets_won": 7,
+        "sets_won_6_0": 1,
+        "sets_lost_0_6": 1,
+        "wins_by_retirement": 0,
+        "retired_or_lost_to_ret": 0
+      },
+      {
+        "surface": "grass",
+        "wins": 9,
+        "losses": 2,
+        "win_pct": 0.818,
+        "sets_won": 26,
+        "sets_lost": 8,
+        "games_won": 203,
+        "games_lost": 164,
+        "games_won_pct": 0.553,
+        "tiebreaks_won": 11,
+        "tiebreaks_lost": 2,
+        "deciding_sets": 2,
+        "deciding_sets_won": 1,
+        "sets_won_6_0": 0,
+        "sets_lost_0_6": 0,
+        "wins_by_retirement": 0,
+        "retired_or_lost_to_ret": 0
+      }
+    ],
+    "ratings": {
+      "clay": {
+        "rating": 2086,
+        "matches": 240
+      },
+      "grass": {
+        "rating": 1910,
+        "matches": 78
+      },
+      "hard": {
+        "rating": 2090,
+        "matches": 449
+      }
+    }
+  }
+}

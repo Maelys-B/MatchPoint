@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { getAthleteStats, type Tour } from "@/lib/espn";
 import type { EspnAthleteStatsResponse } from "@/lib/types/espn";
+import SurfaceStats from "./SurfaceStats";
 
 async function getLatestSeason(tour: Tour, id: string) {
     await connection();
@@ -55,6 +56,8 @@ export default async function SeasonStats({ tour, id }: { tour: Tour; id: string
             ) : (
                 <p className="rounded-2xl bg-white p-5 text-[13px] text-muted">Données indisponibles pour ce joueur.</p>
             )}
+
+            {season && <SurfaceStats tour={tour} id={id} season={season.year} />}
         </section>
     );
 }
