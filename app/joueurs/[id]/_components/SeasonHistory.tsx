@@ -104,8 +104,22 @@ export default async function SeasonHistory({
                                     </span>
                                     <span className="text-[11px] text-muted">{roundLabel(match.round.description)}</span>
                                 </span>
-                                <span className="shrink-0 font-display text-[13px] text-ink tabular-nums md:text-base">
-                                    {score ?? "—"}
+                                <span className="flex shrink-0 gap-2 font-display text-[13px] text-ink tabular-nums md:text-base">
+                                    {score
+                                        ? score.map((set, index) => (
+                                              <span key={index}>
+                                                  {set.player}–{set.opponent}
+                                                  {set.tiebreak !== undefined && (
+                                                      <>
+                                                          <sup aria-hidden="true" className="text-[9px] md:text-[11px]">
+                                                              {set.tiebreak}
+                                                          </sup>
+                                                          <span className="sr-only"> (jeu décisif {set.tiebreak})</span>
+                                                      </>
+                                                  )}
+                                              </span>
+                                          ))
+                                        : "—"}
                                 </span>
                                 <span
                                     className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${

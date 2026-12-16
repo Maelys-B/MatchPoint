@@ -3,6 +3,12 @@ import type { ParamValue } from "@/lib/params";
 import type { EspnEventCompetition, EspnEventLogResponse, EspnEventResponse, EspnScoreboardResponse } from "@/lib/types/espn";
 import { roundElimination } from "./rounds";
 
+export type MatchSet = {
+    player: number;
+    opponent: number;
+    tiebreak?: number;
+};
+
 export type SeasonTournament = {
     event: EspnEventResponse;
     matches: EspnEventCompetition[];
@@ -66,7 +72,15 @@ export function matchScore(scoreboard: EspnScoreboardResponse | null, matchId: s
     if (!player?.linescores || !opponent?.linescores) {
         return undefined;
     }
-    return player.linescores.map((set, index) => `${set.value}–${opponent.linescores?.[index]?.value ?? 0}`).join(" ");
+    return player.linescores.map((set, index): MatchSet => {
+        const other = opponent.linescores?.[index];
+        const tiebreaks = [set.tiebreak, other?.tiebreak].filter((points) => points !== undefined);
+        return {
+            player: set.value,
+            opponent: other?.value ?? 0,
+            tiebreak: tiebreaks.length === 2 ? Math.min(...tiebreaks) : undefined,
+        };
+    });
 }
 
 export function shortName(name: string) {
