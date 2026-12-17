@@ -1,0 +1,1026 @@
+{
+  "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026?lang=en",
+  "id": "339-2026",
+  "guid": "da46f9e5-e542-3dbc-9289-0ea19a565125",
+  "uid": "s:850~l:851~e:339-2026",
+  "date": "2026-11-15T05:00Z",
+  "endDate": "2026-11-23T04:59Z",
+  "name": "Nitto ATP Finals",
+  "shortName": "Nitto ATP Finals",
+  "season": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/seasons/2026?lang=en"
+  },
+  "seasonType": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/seasons/2026/types/2?lang=en"
+  },
+  "competitions": [
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187505?lang=en",
+      "id": "187505",
+      "guid": "37bca843-8f60-36d1-b7d2-07a585cef7ef",
+      "uid": "s:850~l:851~e:339-2026~c:187505",
+      "date": "2026-11-15T13:25Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Turin, Italy"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187505/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 1,
+          "name": "Alexander Zverev",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187505/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 1
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187505/competitors/12657?lang=en",
+          "id": "12657",
+          "uid": "s:850~l:851~a:12657",
+          "type": "athlete",
+          "order": 2,
+          "name": "Rafael Jodar",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/12657?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187505/competitors/12657/linescores?lang=en"
+          },
+          "tournamentSeed": 8
+        }
+      ],
+      "notes": [
+        {
+          "type": "Group Stage - Inalpi Arena",
+          "text": "(1) Alexander Zverev (GER) bt (8) Rafael Jodar (ESP) 6-4 6-4"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187505/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187505/odds?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/339-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/339/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 339,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 15,
+        "description": "Group Stage",
+        "abbreviation": "GS"
+      },
+      "court": {
+        "description": "Inalpi Arena"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187503?lang=en",
+      "id": "187503",
+      "guid": "416f4220-d8aa-32d6-ab34-a5b0b21a16e8",
+      "uid": "s:850~l:851~e:339-2026~c:187503",
+      "date": "2026-11-17T19:40Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Turin, Italy"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187503/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 1,
+          "name": "Alexander Zverev",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187503/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 1
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187503/competitors/9250?lang=en",
+          "id": "9250",
+          "uid": "s:850~l:851~a:9250",
+          "type": "athlete",
+          "order": 2,
+          "name": "Ben Shelton",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/9250?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187503/competitors/9250/linescores?lang=en"
+          },
+          "tournamentSeed": 3
+        }
+      ],
+      "notes": [
+        {
+          "type": "Group Stage - Inalpi Arena",
+          "text": "(1) Alexander Zverev (GER) bt (3) Ben Shelton (USA) 6-2 7-6 (7-4)"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187503/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187503/odds?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/339-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/339/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 339,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 15,
+        "description": "Group Stage",
+        "abbreviation": "GS"
+      },
+      "court": {
+        "description": "Inalpi Arena"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187504?lang=en",
+      "id": "187504",
+      "guid": "a9ca03b0-c1b9-31fd-b502-fc1a111f21d8",
+      "uid": "s:850~l:851~e:339-2026~c:187504",
+      "date": "2026-11-19T19:40Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Turin, Italy"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187504/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 1,
+          "name": "Alexander Zverev",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187504/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 1
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187504/competitors/10052?lang=en",
+          "id": "10052",
+          "uid": "s:850~l:851~a:10052",
+          "type": "athlete",
+          "order": 2,
+          "name": "Arthur Fils",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/10052?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187504/competitors/10052/linescores?lang=en"
+          },
+          "tournamentSeed": 6
+        }
+      ],
+      "notes": [
+        {
+          "type": "Group Stage - Inalpi Arena",
+          "text": "(1) Alexander Zverev (GER) bt (6) Arthur Fils (FRA) 6-4 7-6 (8-6)"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187504/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187504/odds?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/339-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/339/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 339,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 15,
+        "description": "Group Stage",
+        "abbreviation": "GS"
+      },
+      "court": {
+        "description": "Inalpi Arena"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187527?lang=en",
+      "id": "187527",
+      "guid": "99eee810-e000-3568-86c3-53ad8a5571a6",
+      "uid": "s:850~l:851~e:339-2026~c:187527",
+      "date": "2026-11-21T19:45Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Turin, Italy"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187527/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 1,
+          "name": "Alexander Zverev",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187527/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 1
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187527/competitors/2383?lang=en",
+          "id": "2383",
+          "uid": "s:850~l:851~a:2383",
+          "type": "athlete",
+          "order": 2,
+          "name": "Daniil Medvedev",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2383?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187527/competitors/2383/linescores?lang=en"
+          },
+          "tournamentSeed": 4
+        }
+      ],
+      "notes": [
+        {
+          "type": "Semifinal - Inalpi Arena",
+          "text": "(1) Alexander Zverev (GER) bt (4) Daniil Medvedev (RUS) 7-6 (7-0) 6-4"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187527/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187527/odds?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/339-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/339/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 339,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 6,
+        "description": "Semifinal",
+        "abbreviation": "SF"
+      },
+      "court": {
+        "description": "Inalpi Arena"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187529?lang=en",
+      "id": "187529",
+      "guid": "60599c0d-385b-3287-8352-e6c391ac740a",
+      "uid": "s:850~l:851~e:339-2026~c:187529",
+      "date": "2026-11-22T17:15Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Turin, Italy"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187529/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 1,
+          "name": "Alexander Zverev",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187529/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 1
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187529/competitors/3782?lang=en",
+          "id": "3782",
+          "uid": "s:850~l:851~a:3782",
+          "type": "athlete",
+          "order": 2,
+          "name": "Carlos Alcaraz",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3782?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187529/competitors/3782/linescores?lang=en"
+          },
+          "tournamentSeed": 2
+        }
+      ],
+      "notes": [
+        {
+          "type": "Final - Inalpi Arena",
+          "text": "(2) Carlos Alcaraz (ESP) bt (1) Alexander Zverev (GER) 6-2 7-6 (9-7)"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187529/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187529/odds?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/339-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/339/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 339,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 7,
+        "description": "Final",
+        "abbreviation": "F"
+      },
+      "court": {
+        "description": "Inalpi Arena"
+      }
+    }
+  ],
+  "links": [
+    {
+      "language": "en",
+      "rel": [
+        "summary",
+        "desktop",
+        "event"
+      ],
+      "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/339-2026/competitionType/1",
+      "text": "Summary",
+      "shortText": "Summary",
+      "isExternal": false,
+      "isPremium": false
+    },
+    {
+      "language": "en",
+      "rel": [
+        "summary",
+        "sportscenter",
+        "app",
+        "event"
+      ],
+      "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+      "text": "Summary",
+      "shortText": "Summary",
+      "isExternal": false,
+      "isPremium": false
+    },
+    {
+      "language": "en",
+      "rel": [
+        "bracket",
+        "desktop",
+        "event"
+      ],
+      "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/339/type/1",
+      "text": "Bracket",
+      "shortText": "Bracket",
+      "isExternal": false,
+      "isPremium": false
+    },
+    {
+      "language": "en",
+      "rel": [
+        "bracket",
+        "sportscenter",
+        "app",
+        "event"
+      ],
+      "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+      "text": "Bracket",
+      "shortText": "Bracket",
+      "isExternal": false,
+      "isPremium": false
+    }
+  ],
+  "venues": [
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/faux?name=Turin%252C+Italy&lang=en"
+    }
+  ],
+  "league": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp?lang=en"
+  },
+  "tournament": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/tournaments/339/seasons/2026?lang=en"
+  },
+  "status": {
+    "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final"
+    }
+  },
+  "purse": 0,
+  "location": {
+    "city": "Turin",
+    "country": " Italy"
+  },
+  "winners": [
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187532/competitors/10882-1965?lang=en",
+        "id": "10882-1965",
+        "uid": "s:850~l:851~t:10882-1965",
+        "type": "team",
+        "order": 2,
+        "name": "Theo Arribage/Albano Olivetti",
+        "winner": true,
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187532/competitors/10882-1965/linescores?lang=en"
+        },
+        "roster": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187532/competitors/10882-1965/roster?lang=en"
+        },
+        "tournamentSeed": 6
+      },
+      "competitionType": {
+        "id": "3",
+        "text": "Men's Doubles",
+        "slug": "mens-doubles",
+        "type": "doubles"
+      }
+    },
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187529/competitors/3782?lang=en",
+        "id": "3782",
+        "uid": "s:850~l:851~a:3782",
+        "type": "athlete",
+        "order": 2,
+        "name": "Carlos Alcaraz",
+        "winner": true,
+        "athlete": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3782?lang=en"
+        },
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2026/competitions/187529/competitors/3782/linescores?lang=en"
+        },
+        "tournamentSeed": 2
+      },
+      "competitionType": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      }
+    }
+  ],
+  "defendingChampions": [
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2025/competitions/167710/competitors/3623?lang=en",
+        "id": "3623",
+        "uid": "s:850~l:851~a:3623",
+        "type": "athlete",
+        "order": 2,
+        "winner": true,
+        "athlete": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3623?lang=en"
+        },
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2025/competitions/167710/competitors/3623/linescores?lang=en"
+        }
+      },
+      "competitionType": {
+        "id": "1",
+        "text": "Men's Singles"
+      }
+    },
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2025/competitions/167713/competitors/3540-10685?lang=en",
+        "id": "3540-10685",
+        "uid": "s:850~l:851~t:3540-10685",
+        "type": "team",
+        "order": 1,
+        "winner": true,
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2025/competitions/167713/competitors/3540-10685/linescores?lang=en"
+        },
+        "roster": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/339-2025/competitions/167713/competitors/3540-10685/roster?lang=en"
+        }
+      },
+      "competitionType": {
+        "id": "3",
+        "text": "Men's Doubles"
+      }
+    }
+  ]
+}

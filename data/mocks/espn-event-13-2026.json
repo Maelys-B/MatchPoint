@@ -1,0 +1,356 @@
+{
+  "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026?lang=en",
+  "id": "13-2026",
+  "guid": "c51e7a36-6312-3dab-bdf8-fea442bbe25f",
+  "uid": "s:850~l:851~e:13-2026",
+  "date": "2026-10-31T04:00Z",
+  "endDate": "2026-11-09T04:59Z",
+  "name": "Rolex Paris Masters",
+  "shortName": "Rolex Paris Masters",
+  "season": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/seasons/2026?lang=en"
+  },
+  "seasonType": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/seasons/2026/types/2?lang=en"
+  },
+  "competitions": [
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186478?lang=en",
+      "id": "186478",
+      "guid": "60d1d6f5-4096-35d3-a4bc-5950d857960b",
+      "uid": "s:850~l:851~e:13-2026~c:186478",
+      "date": "2026-11-04T12:40Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Paris, France"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186478/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 1,
+          "name": "Alexander Zverev",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186478/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 1
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186478/competitors/3764?lang=en",
+          "id": "3764",
+          "uid": "s:850~l:851~a:3764",
+          "type": "athlete",
+          "order": 2,
+          "name": "Lorenzo Musetti",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3764?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186478/competitors/3764/linescores?lang=en"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "type": "Round 2 - Court Central",
+          "text": "Lorenzo Musetti (ITA) bt (1) Alexander Zverev (GER) 7-6 (7-5) 6-2"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186478/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186478/odds?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/13-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/13/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 13,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 2,
+        "description": "Round 2",
+        "abbreviation": "2ND"
+      },
+      "court": {
+        "description": "Court Central"
+      }
+    }
+  ],
+  "links": [
+    {
+      "language": "en",
+      "rel": [
+        "summary",
+        "desktop",
+        "event"
+      ],
+      "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/13-2026/competitionType/1",
+      "text": "Summary",
+      "shortText": "Summary",
+      "isExternal": false,
+      "isPremium": false
+    },
+    {
+      "language": "en",
+      "rel": [
+        "summary",
+        "sportscenter",
+        "app",
+        "event"
+      ],
+      "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+      "text": "Summary",
+      "shortText": "Summary",
+      "isExternal": false,
+      "isPremium": false
+    },
+    {
+      "language": "en",
+      "rel": [
+        "bracket",
+        "desktop",
+        "event"
+      ],
+      "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/13/type/1",
+      "text": "Bracket",
+      "shortText": "Bracket",
+      "isExternal": false,
+      "isPremium": false
+    },
+    {
+      "language": "en",
+      "rel": [
+        "bracket",
+        "sportscenter",
+        "app",
+        "event"
+      ],
+      "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+      "text": "Bracket",
+      "shortText": "Bracket",
+      "isExternal": false,
+      "isPremium": false
+    }
+  ],
+  "venues": [
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/faux?name=Paris%252C+France&lang=en"
+    }
+  ],
+  "league": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp?lang=en"
+  },
+  "tournament": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/tournaments/13/seasons/2026?lang=en"
+  },
+  "status": {
+    "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final"
+    }
+  },
+  "purse": 0,
+  "location": {
+    "city": "Paris",
+    "country": " France"
+  },
+  "winners": [
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186517/competitors/2362-1613?lang=en",
+        "id": "2362-1613",
+        "uid": "s:850~l:851~t:2362-1613",
+        "type": "team",
+        "order": 1,
+        "name": "Quentin Halys/Pierre-Hugues Herbert",
+        "winner": true,
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186517/competitors/2362-1613/linescores?lang=en"
+        },
+        "roster": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186517/competitors/2362-1613/roster?lang=en"
+        }
+      },
+      "competitionType": {
+        "id": "3",
+        "text": "Men's Doubles",
+        "slug": "mens-doubles",
+        "type": "doubles"
+      }
+    },
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186507/competitors/3782?lang=en",
+        "id": "3782",
+        "uid": "s:850~l:851~a:3782",
+        "type": "athlete",
+        "order": 2,
+        "name": "Carlos Alcaraz",
+        "winner": true,
+        "athlete": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3782?lang=en"
+        },
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2026/competitions/186507/competitors/3782/linescores?lang=en"
+        },
+        "tournamentSeed": 2
+      },
+      "competitionType": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      }
+    }
+  ],
+  "defendingChampions": [
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2025/competitions/165245/competitors/3540-10685?lang=en",
+        "id": "3540-10685",
+        "uid": "s:850~l:851~t:3540-10685",
+        "type": "team",
+        "order": 1,
+        "winner": true,
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2025/competitions/165245/competitors/3540-10685/linescores?lang=en"
+        },
+        "roster": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2025/competitions/165245/competitors/3540-10685/roster?lang=en"
+        }
+      },
+      "competitionType": {
+        "id": "3",
+        "text": "Men's Doubles"
+      }
+    },
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2025/competitions/164482/competitors/3623?lang=en",
+        "id": "3623",
+        "uid": "s:850~l:851~a:3623",
+        "type": "athlete",
+        "order": 2,
+        "winner": true,
+        "athlete": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3623?lang=en"
+        },
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/13-2025/competitions/164482/competitors/3623/linescores?lang=en"
+        }
+      },
+      "competitionType": {
+        "id": "1",
+        "text": "Men's Singles"
+      }
+    }
+  ]
+}

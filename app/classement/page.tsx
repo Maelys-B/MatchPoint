@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { getRankings, searchPlayers } from "@/lib/espn";
 import Loading from "@/components/Loading";
-import { PLAYERS_PER_PAGE, toCountry, toPage, toQuery, toTour } from "./_lib/params";
+import { toTour, toQuery } from "@/lib/params";
+import { PLAYERS_PER_PAGE, toCountry, toPage } from "./_lib/params";
 import TourTabs from "./_components/TourTabs";
 import Podium from "./_components/Podium";
 import RaceToTheTop from "./_components/RaceToTheTop";
@@ -76,23 +77,23 @@ async function Rankings({ searchParams }: { searchParams: SearchParams }) {
 
                 <TourTabs tour={tour} />
 
-                <Podium players={players.slice(0, 3)} />
+                <Podium players={players.slice(0, 3)} tour={tour} />
             </div>
-            <RaceToTheTop players={players.slice(0, 5)} tourName={ranking.name} />
+            <RaceToTheTop players={players.slice(0, 5)} tourName={ranking.name} tour={tour} />
 
             <div className="flex flex-col gap-6 md:gap-8">
                 <p className="text-[13px] text-muted">Classement mondial · {updatedOn}</p>
 
                 <RankingFilters tour={tour} query={query} country={country} countries={countries} />
 
-                {query && <SearchResults rankedPlayers={searchResults} otherPlayers={otherPlayers} />}
+                {query && <SearchResults rankedPlayers={searchResults} otherPlayers={otherPlayers} tour={tour} />}
 
                 {filteredPlayers.length === 0 ? (
                     <p className="rounded-2xl bg-white p-6 text-center font-display font-bold text-ink">
                         Balle out ! Aucun joueur trouvé
                     </p>
                 ) : (
-                    <RankingTable players={pagePlayers} />
+                    <RankingTable players={pagePlayers} tour={tour} />
                 )}
 
                 {filteredPlayers.length > 0 && (

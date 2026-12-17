@@ -1,0 +1,1292 @@
+{
+  "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026?lang=en",
+  "id": "154-2026",
+  "guid": "bfdd3aa8-0ab1-329a-a161-7934892dcd9b",
+  "uid": "s:850~l:851~e:154-2026",
+  "date": "2026-01-11T05:00Z",
+  "endDate": "2026-02-02T04:59Z",
+  "name": "Australian Open",
+  "shortName": "Australian Open",
+  "season": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/seasons/2026?lang=en"
+  },
+  "seasonType": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/seasons/2026/types/2?lang=en"
+  },
+  "competitions": [
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168496?lang=en",
+      "id": "168496",
+      "guid": "2e5a7672-8f74-3289-a2f9-58ec9655e471",
+      "uid": "s:850~l:851~e:154-2026~c:168496",
+      "date": "2026-01-18T02:20Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Melbourne, Australia"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168496/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 1,
+          "name": "Alexander Zverev",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168496/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 3
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168496/competitors/3885?lang=en",
+          "id": "3885",
+          "uid": "s:850~l:851~a:3885",
+          "type": "athlete",
+          "order": 2,
+          "name": "Gabriel Diallo",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3885?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168496/competitors/3885/linescores?lang=en"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "type": "Round 1 - Rod Laver Arena",
+          "text": "(3) Alexander Zverev (GER) bt Gabriel Diallo (CAN) 6-7 (1-7) 6-1 6-4 6-2"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168496/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168496/odds?lang=en"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168496/broadcasts?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/154-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/154/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 154,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 1,
+        "description": "Round 1",
+        "abbreviation": "1ST"
+      },
+      "court": {
+        "description": "Rod Laver Arena"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168578?lang=en",
+      "id": "168578",
+      "guid": "1d813741-3f9a-3de1-aea9-51fdf5440f25",
+      "uid": "s:850~l:851~e:154-2026~c:168578",
+      "date": "2026-01-21T08:05Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Melbourne, Australia"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168578/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 1,
+          "name": "Alexander Zverev",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168578/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 3
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168578/competitors/3308?lang=en",
+          "id": "3308",
+          "uid": "s:850~l:851~a:3308",
+          "type": "athlete",
+          "order": 2,
+          "name": "Alexandre Muller",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3308?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168578/competitors/3308/linescores?lang=en"
+          }
+        }
+      ],
+      "notes": [
+        {
+          "type": "Round 2 - John Cain Arena",
+          "text": "(3) Alexander Zverev (GER) bt Alexandre Muller (FRA) 6-3 4-6 6-3 6-4"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168578/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168578/odds?lang=en"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168578/broadcasts?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/154-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/154/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 154,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 2,
+        "description": "Round 2",
+        "abbreviation": "2ND"
+      },
+      "court": {
+        "description": "John Cain Arena"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168592?lang=en",
+      "id": "168592",
+      "guid": "cde37395-fba7-3856-b9c1-f2bbdaf538b5",
+      "uid": "s:850~l:851~e:154-2026~c:168592",
+      "date": "2026-01-23T08:20Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Melbourne, Australia"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168592/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 1,
+          "name": "Alexander Zverev",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168592/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 3
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168592/competitors/2366?lang=en",
+          "id": "2366",
+          "uid": "s:850~l:851~a:2366",
+          "type": "athlete",
+          "order": 2,
+          "name": "Cameron Norrie",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2366?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168592/competitors/2366/linescores?lang=en"
+          },
+          "tournamentSeed": 26
+        }
+      ],
+      "notes": [
+        {
+          "type": "Round 3 - John Cain Arena",
+          "text": "(3) Alexander Zverev (GER) bt (26) Cameron Norrie (GBR) 7-5 4-6 6-3 6-1"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168592/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168592/odds?lang=en"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168592/broadcasts?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/154-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/154/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 154,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 3,
+        "description": "Round 3",
+        "abbreviation": "3RD"
+      },
+      "court": {
+        "description": "John Cain Arena"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168567?lang=en",
+      "id": "168567",
+      "guid": "37678fe3-5a2e-365c-913c-a7169791dede",
+      "uid": "s:850~l:851~e:154-2026~c:168567",
+      "date": "2026-01-25T06:15Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Melbourne, Australia"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168567/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 1,
+          "name": "Alexander Zverev",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168567/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 3
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168567/competitors/3700?lang=en",
+          "id": "3700",
+          "uid": "s:850~l:851~a:3700",
+          "type": "athlete",
+          "order": 2,
+          "name": "Francisco Cerundolo",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3700?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168567/competitors/3700/linescores?lang=en"
+          },
+          "tournamentSeed": 18
+        }
+      ],
+      "notes": [
+        {
+          "type": "Round 4 - John Cain Arena",
+          "text": "(3) Alexander Zverev (GER) bt (18) Francisco Cerundolo (ARG) 6-2 6-4 6-4"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168567/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168567/odds?lang=en"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168567/broadcasts?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/154-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/154/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 154,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 4,
+        "description": "Round 4",
+        "abbreviation": "4TH"
+      },
+      "court": {
+        "description": "John Cain Arena"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168602?lang=en",
+      "id": "168602",
+      "guid": "a742a1a0-60df-3209-b06f-980e5253a3cd",
+      "uid": "s:850~l:851~e:154-2026~c:168602",
+      "date": "2026-01-27T02:45Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Melbourne, Australia"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168602/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 1,
+          "name": "Alexander Zverev",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168602/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 3
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168602/competitors/10386?lang=en",
+          "id": "10386",
+          "uid": "s:850~l:851~a:10386",
+          "type": "athlete",
+          "order": 2,
+          "name": "Learner Tien",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/10386?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168602/competitors/10386/linescores?lang=en"
+          },
+          "tournamentSeed": 25
+        }
+      ],
+      "notes": [
+        {
+          "type": "Quarterfinal - Rod Laver Arena",
+          "text": "(3) Alexander Zverev (GER) bt (25) Learner Tien (USA) 6-3 6-7 (5-7) 6-1 7-6 (7-3)"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168602/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168602/odds?lang=en"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168602/broadcasts?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/154-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/154/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 154,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 5,
+        "description": "Quarterfinal",
+        "abbreviation": "QF"
+      },
+      "court": {
+        "description": "Rod Laver Arena"
+      }
+    },
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168573?lang=en",
+      "id": "168573",
+      "guid": "c5d6da67-ffc5-3af6-ab1b-3db022c84976",
+      "uid": "s:850~l:851~e:154-2026~c:168573",
+      "date": "2026-01-30T03:45Z",
+      "type": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      },
+      "timeValid": true,
+      "neutralSite": false,
+      "previewAvailable": false,
+      "recapAvailable": false,
+      "conversationAvailable": true,
+      "commentaryAvailable": false,
+      "pickcenterAvailable": true,
+      "summaryAvailable": true,
+      "liveAvailable": false,
+      "ticketsAvailable": false,
+      "onWatchESPN": false,
+      "recent": false,
+      "bracketAvailable": true,
+      "highlightsAvailable": false,
+      "marquee": false,
+      "gameSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "linescoreSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "statsSource": {
+        "id": "0",
+        "description": "none",
+        "state": "none"
+      },
+      "venue": {
+        "address": {
+          "summary": "Melbourne, Australia"
+        },
+        "indoor": false
+      },
+      "competitors": [
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168573/competitors/3782?lang=en",
+          "id": "3782",
+          "uid": "s:850~l:851~a:3782",
+          "type": "athlete",
+          "order": 1,
+          "name": "Carlos Alcaraz",
+          "winner": true,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3782?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168573/competitors/3782/linescores?lang=en"
+          },
+          "tournamentSeed": 1
+        },
+        {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168573/competitors/2375?lang=en",
+          "id": "2375",
+          "uid": "s:850~l:851~a:2375",
+          "type": "athlete",
+          "order": 2,
+          "name": "Alexander Zverev",
+          "winner": false,
+          "athlete": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/2375?lang=en"
+          },
+          "linescores": {
+            "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168573/competitors/2375/linescores?lang=en"
+          },
+          "tournamentSeed": 3
+        }
+      ],
+      "notes": [
+        {
+          "type": "Semifinal - Rod Laver Arena",
+          "text": "(1) Carlos Alcaraz (ESP) bt (3) Alexander Zverev (GER) 6-4 7-6 (7-5) 6-7 (3-7) 6-7 (4-7) 7-5"
+        }
+      ],
+      "status": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168573/status?lang=en"
+      },
+      "odds": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168573/odds?lang=en"
+      },
+      "broadcasts": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168573/broadcasts?lang=en"
+      },
+      "links": [
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/154-2026/competitionType/1",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "summary",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Summary",
+          "shortText": "Summary",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "desktop",
+            "event"
+          ],
+          "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/154/type/1",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        },
+        {
+          "language": "en",
+          "rel": [
+            "bracket",
+            "sportscenter",
+            "app",
+            "event"
+          ],
+          "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+          "text": "Bracket",
+          "shortText": "Bracket",
+          "isExternal": false,
+          "isPremium": false
+        }
+      ],
+      "tournamentId": 154,
+      "format": {
+        "regulation": {
+          "periods": 5,
+          "displayName": "Set",
+          "slug": "set"
+        }
+      },
+      "round": {
+        "roundType": 6,
+        "description": "Semifinal",
+        "abbreviation": "SF"
+      },
+      "court": {
+        "description": "Rod Laver Arena"
+      }
+    }
+  ],
+  "links": [
+    {
+      "language": "en",
+      "rel": [
+        "summary",
+        "desktop",
+        "event"
+      ],
+      "href": "https://www.espn.com/tennis/scoreboard/tournament/_/eventId/154-2026/competitionType/1",
+      "text": "Summary",
+      "shortText": "Summary",
+      "isExternal": false,
+      "isPremium": false
+    },
+    {
+      "language": "en",
+      "rel": [
+        "summary",
+        "sportscenter",
+        "app",
+        "event"
+      ],
+      "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+      "text": "Summary",
+      "shortText": "Summary",
+      "isExternal": false,
+      "isPremium": false
+    },
+    {
+      "language": "en",
+      "rel": [
+        "bracket",
+        "desktop",
+        "event"
+      ],
+      "href": "https://www.espn.com/tennis/bracket/_/year/2026/tournamentId/154/type/1",
+      "text": "Bracket",
+      "shortText": "Bracket",
+      "isExternal": false,
+      "isPremium": false
+    },
+    {
+      "language": "en",
+      "rel": [
+        "bracket",
+        "sportscenter",
+        "app",
+        "event"
+      ],
+      "href": "sportscenter://x-callback-url/showClubhouse?uid=s:850~l:851&section=draws",
+      "text": "Bracket",
+      "shortText": "Bracket",
+      "isExternal": false,
+      "isPremium": false
+    }
+  ],
+  "venues": [
+    {
+      "$ref": "http://sports.core.api.espn.com/v2/faux?name=Melbourne%252C+Australia&lang=en"
+    }
+  ],
+  "league": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp?lang=en"
+  },
+  "tournament": {
+    "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/tournaments/154/seasons/2026?lang=en"
+  },
+  "status": {
+    "type": {
+      "id": "3",
+      "name": "STATUS_FINAL",
+      "state": "post",
+      "completed": true,
+      "description": "Final"
+    }
+  },
+  "purse": 0,
+  "location": {
+    "city": "Melbourne",
+    "country": " Australia"
+  },
+  "winners": [
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168697/competitors/8104-2319?lang=en",
+        "id": "8104-2319",
+        "uid": "s:850~l:851~t:8104-2319",
+        "type": "team",
+        "order": 1,
+        "name": "Olivia Gadecki/John Peers",
+        "winner": true,
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168697/competitors/8104-2319/linescores?lang=en"
+        },
+        "roster": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168697/competitors/8104-2319/roster?lang=en"
+        }
+      },
+      "competitionType": {
+        "id": "6",
+        "text": "Mixed Doubles",
+        "slug": "mixed-doubles",
+        "type": "doubles"
+      }
+    },
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168678/competitors/2293-2699?lang=en",
+        "id": "2293-2699",
+        "uid": "s:850~l:851~t:2293-2699",
+        "type": "team",
+        "order": 2,
+        "name": "Christian Harrison/Neal Skupski",
+        "winner": true,
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168678/competitors/2293-2699/linescores?lang=en"
+        },
+        "roster": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168678/competitors/2293-2699/roster?lang=en"
+        },
+        "tournamentSeed": 6
+      },
+      "competitionType": {
+        "id": "3",
+        "text": "Men's Doubles",
+        "slug": "mens-doubles",
+        "type": "doubles"
+      }
+    },
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168571/competitors/3782?lang=en",
+        "id": "3782",
+        "uid": "s:850~l:851~a:3782",
+        "type": "athlete",
+        "order": 1,
+        "name": "Carlos Alcaraz",
+        "winner": true,
+        "athlete": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3782?lang=en"
+        },
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2026/competitions/168571/competitors/3782/linescores?lang=en"
+        },
+        "tournamentSeed": 1
+      },
+      "competitionType": {
+        "id": "1",
+        "text": "Men's Singles",
+        "slug": "mens-singles",
+        "type": "singles"
+      }
+    }
+  ],
+  "defendingChampions": [
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153336/competitors/8104-2319?lang=en",
+        "id": "8104-2319",
+        "uid": "s:850~l:851~t:8104-2319",
+        "type": "team",
+        "order": 2,
+        "winner": true,
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153336/competitors/8104-2319/linescores?lang=en"
+        },
+        "roster": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153336/competitors/8104-2319/roster?lang=en"
+        }
+      },
+      "competitionType": {
+        "id": "6",
+        "text": "Mixed Doubles"
+      }
+    },
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153116/competitors/3623?lang=en",
+        "id": "3623",
+        "uid": "s:850~l:851~a:3623",
+        "type": "athlete",
+        "order": 1,
+        "winner": true,
+        "athlete": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/3623?lang=en"
+        },
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153116/competitors/3623/linescores?lang=en"
+        }
+      },
+      "competitionType": {
+        "id": "1",
+        "text": "Men's Singles"
+      }
+    },
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153014/competitors/1556?lang=en",
+        "id": "1556",
+        "uid": "s:850~l:851~a:1556",
+        "type": "athlete",
+        "order": 2,
+        "winner": true,
+        "athlete": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/athletes/1556?lang=en"
+        },
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153014/competitors/1556/linescores?lang=en"
+        }
+      },
+      "competitionType": {
+        "id": "2",
+        "text": "Women's Singles"
+      }
+    },
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153331/competitors/3540-10685?lang=en",
+        "id": "3540-10685",
+        "uid": "s:850~l:851~t:3540-10685",
+        "type": "team",
+        "order": 2,
+        "winner": true,
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153331/competitors/3540-10685/linescores?lang=en"
+        },
+        "roster": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153331/competitors/3540-10685/roster?lang=en"
+        }
+      },
+      "competitionType": {
+        "id": "3",
+        "text": "Men's Doubles"
+      }
+    },
+    {
+      "competitor": {
+        "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153297/competitors/2248-2114?lang=en",
+        "id": "2248-2114",
+        "uid": "s:850~l:851~t:2248-2114",
+        "type": "team",
+        "order": 1,
+        "winner": true,
+        "linescores": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153297/competitors/2248-2114/linescores?lang=en"
+        },
+        "roster": {
+          "$ref": "http://sports.core.api.espn.com/v2/sports/tennis/leagues/atp/events/154-2025/competitions/153297/competitors/2248-2114/roster?lang=en"
+        }
+      },
+      "competitionType": {
+        "id": "4",
+        "text": "Women's Doubles"
+      }
+    }
+  ]
+}

@@ -1,10 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
+import type { Tour } from "@/lib/espn";
 import type { EspnRank } from "@/lib/types/espn";
 import Portrait from "@/components/Portrait";
 import { trend } from "../_lib/params";
 import RankChange from "./RankChange";
 
-export default function RankingTable({ players }: { players: EspnRank[] }) {
+export default function RankingTable({ players, tour }: { players: EspnRank[]; tour: Tour }) {
     return (
         <div className="rounded-2xl bg-white p-4 md:p-6">
             <table className="w-full table-fixed border-collapse text-left">
@@ -22,7 +24,7 @@ export default function RankingTable({ players }: { players: EspnRank[] }) {
                 </thead>
                 <tbody>
                     {players.map((rank) => (
-                        <tr key={rank.athlete.id} className="border-t border-ink/10">
+                        <tr key={rank.athlete.id} className="relative border-t border-ink/10 hover:bg-brand-soft/40">
                             <td className="py-3.5 font-display text-xs font-bold text-ink md:py-4 md:text-base">
                                 {String(rank.current).padStart(2, "0")}
                             </td>
@@ -32,9 +34,12 @@ export default function RankingTable({ players }: { players: EspnRank[] }) {
                                         <Portrait src={rank.athlete.headshot} size={44} />
                                     </span>
                                     <span className="flex min-w-0 flex-col gap-0.5">
-                                        <span className="truncate font-display text-[13px] font-bold text-ink md:text-base">
+                                        <Link
+                                            href={`/joueurs/${rank.athlete.id}?circuit=${tour}`}
+                                            className="truncate font-display text-[13px] font-bold text-ink after:absolute after:inset-0 after:content-[''] hover:underline md:text-base"
+                                        >
                                             {rank.athlete.displayName}
-                                        </span>
+                                        </Link>
                                         <span className="flex items-center gap-1.5 text-[11px] text-muted">
                                             <Image
                                                 src={rank.athlete.flag}

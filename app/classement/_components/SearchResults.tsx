@@ -1,13 +1,18 @@
 import Image from "next/image";
+import Link from "next/link";
+import type { Tour } from "@/lib/espn";
 import type { EspnRank, EspnSearchPlayer } from "@/lib/types/espn";
 import Portrait from "@/components/Portrait";
+import PlayerResult from "@/components/PlayerResult";
 
 export default function SearchResults({
     rankedPlayers,
     otherPlayers,
+    tour,
 }: {
     rankedPlayers: EspnRank[];
     otherPlayers: EspnSearchPlayer[];
+    tour: Tour;
 }) {
     return (
         <section aria-labelledby="search-title" className="rounded-2xl bg-white p-4 md:p-6">
@@ -23,16 +28,19 @@ export default function SearchResults({
                             </h3>
                             <ol>
                                 {rankedPlayers.map((rank) => (
-                                    <li key={rank.athlete.id} className="flex items-center gap-3 border-t border-ink/10 py-3 md:gap-6">
+                                    <li key={rank.athlete.id} className="relative flex items-center gap-3 border-t border-ink/10 py-3 md:gap-6">
                                         <span className="w-6 font-display text-xs font-bold text-ink md:w-8 md:text-base">
                                             {String(rank.current).padStart(2, "0")}
                                         </span>
                                         <span className="size-8 shrink-0 overflow-hidden rounded-full bg-brand-soft md:size-11 [&>img]:size-full [&>img]:object-cover">
                                             <Portrait src={rank.athlete.headshot} size={44} />
                                         </span>
-                                        <span className="min-w-0 flex-1 truncate font-display text-[13px] font-bold text-ink md:text-base">
+                                        <Link
+                                            href={`/joueurs/${rank.athlete.id}?circuit=${tour}`}
+                                            className="min-w-0 flex-1 truncate font-display text-[13px] font-bold text-ink after:absolute after:inset-0 after:content-[''] hover:underline md:text-base"
+                                        >
                                             {rank.athlete.displayName}
-                                        </span>
+                                        </Link>
                                         <Image
                                             src={rank.athlete.flag}
                                             alt={rank.athlete.flagAltText}
@@ -52,24 +60,9 @@ export default function SearchResults({
                             </h3>
                             <ul>
                                 {otherPlayers.map((player) => (
-                                    <li key={player.id} className="flex items-center gap-3 border-t border-ink/10 py-3 md:gap-6">
-                                        <span className="size-8 shrink-0 overflow-hidden rounded-full bg-brand-soft md:size-11 [&>img]:size-full [&>img]:object-cover">
-                                            <Portrait size={44} />
-                                        </span>
-                                        <span className="min-w-0 flex-1 truncate font-display text-[13px] font-bold text-ink md:text-base">
-                                            {player.displayName}
-                                        </span>
-                                        {player.flag && (
-                                            <Image
-                                                src={player.flag.href}
-                                                alt={player.flag.alt}
-                                                width={15}
-                                                height={9}
-                                                className="h-2.25 w-3.75 object-cover"
-                                            />
-                                        )}
-                                        <span className="shrink-0 text-[11px] text-muted">Hors top 150</span>
-                                    </li>
+                                    <PlayerResult key={player.id} id={player.id} name={player.displayName} tour={tour} flag={player.flag}>
+                                        Hors top 150
+                                    </PlayerResult>
                                 ))}
                             </ul>
                         </div>

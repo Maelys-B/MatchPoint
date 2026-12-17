@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter} from "next/font/google";
 import "./globals.css";
@@ -39,7 +40,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Header />
-        <TennisNav />
+        <Suspense fallback={<div aria-hidden="true" className="h-24" />}>
+          <TennisNav />
+        </Suspense>
         <main id="contenu" className="flex-1">
           {children}
         </main>
