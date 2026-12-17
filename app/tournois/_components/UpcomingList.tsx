@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { findSlam } from "@/lib/slams";
 import { SURFACE_LABELS, tournamentSurface } from "@/lib/data/tournaments";
-import { categoryLabel, isOngoing, shortDates, type CalendarEntry } from "../_lib/calendar";
+import { categoryLabel, shortDates, type CalendarEntry } from "../_lib/calendar";
 import { drawHref } from "../[id]/_lib/href";
 
 const SURFACE_PILLS = {
@@ -14,20 +14,24 @@ const buttonClass =
     "flex min-h-11 items-center justify-center rounded-full border border-brand-deep px-8 text-xs font-bold text-brand-deep transition-colors hover:bg-brand-deep hover:text-white";
 
 export default function UpcomingList({
+    id,
+    title,
     entries,
-    today,
+    live = [],
     moreHref,
     lessHref,
 }: {
+    id: string;
+    title: string;
     entries: CalendarEntry[];
-    today: string;
+    live?: string[];
     moreHref?: string;
     lessHref?: string;
 }) {
     return (
-        <section aria-labelledby="upcoming-title" className="flex flex-col gap-4 md:gap-6">
-            <h2 id="upcoming-title" className="font-display text-2xl font-bold text-ink md:text-4xl">
-                À venir
+        <section aria-labelledby={id} className="flex flex-col gap-4 md:gap-6">
+            <h2 id={id} className="font-display text-2xl font-bold text-ink md:text-4xl">
+                {title}
             </h2>
 
             {entries.length === 0 ? (
@@ -46,8 +50,8 @@ export default function UpcomingList({
                             >
                                 <p className="flex items-center gap-2 font-display text-[13px] font-bold text-brand-deep">
                                     {shortDates(entry)}
-                                    {isOngoing(entry, today) && (
-                                        <span className="rounded-full bg-live px-2 py-0.5 font-sans text-[11px] font-normal text-white">En cours</span>
+                                    {live.includes(entry.id) && (
+                                        <span className="rounded-full bg-live px-2 py-0.5 font-sans text-[11px] font-bold text-white uppercase">En direct</span>
                                     )}
                                 </p>
                                 <div className="flex min-w-0 flex-col gap-1">

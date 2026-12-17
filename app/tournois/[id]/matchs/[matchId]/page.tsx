@@ -80,6 +80,7 @@ async function Match({ params, searchParams }: MatchProps) {
     const details = [categoryLabel(entry), roundName(round), matchDate(match)].filter(Boolean);
     const result = status === "finished" ? resultLine(match) : undefined;
     const players = match.players.filter((player): player is DrawPlayer => player !== null);
+    const server = status === "live" ? players.find((player) => player.serving) : undefined;
 
     return (
         <>
@@ -126,6 +127,7 @@ async function Match({ params, searchParams }: MatchProps) {
             <div className="-mt-6 flex flex-col gap-4 md:-mt-8">
                 <Scoreboard match={match} status={status} tour={tour} />
                 {result && <p className="text-[13px] text-brand-deep">{result}</p>}
+                {server && <p className="text-[13px] text-brand-deep">Balle jaune : {server.name} au service.</p>}
                 {status === "upcoming" && <p className="text-[13px] text-muted">Le score s&apos;affichera dès le début du match.</p>}
             </div>
 

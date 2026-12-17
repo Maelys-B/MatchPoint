@@ -27,6 +27,10 @@ function Silhouette() {
     );
 }
 
+function Ball({ visible }: { visible: boolean }) {
+    return <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full ${visible ? "bg-ball" : ""}`} />;
+}
+
 function playerHref(player: DrawPlayer, tour: Tour) {
     return `/joueurs/${player.id}?circuit=${tour}`;
 }
@@ -57,6 +61,8 @@ function Player({ player, tour }: { player: DrawPlayer | null; tour: Tour }) {
 export default function Scoreboard({ match, status, tour }: ScoreboardProps) {
     const sets = setScores(match);
     const [first, second] = match.players;
+    const live = status === "live";
+    const points = live && first?.points && second?.points ? [first.points, second.points] : null;
 
     return (
         <section aria-labelledby="score-title" className="rounded-2xl bg-brand-deep text-white">
@@ -85,6 +91,17 @@ export default function Scoreboard({ match, status, tour }: ScoreboardProps) {
                             ))}
                         </ol>
                     )}
+                    {points && (
+                        <div className="flex flex-col items-center gap-1 text-ball">
+                            <p className="flex items-center gap-3 font-display text-3xl font-bold">
+                                <Ball visible={first?.serving === true} />
+                                <span className="sr-only">Points du jeu : </span>
+                                {points[0]} – {points[1]}
+                                <Ball visible={second?.serving === true} />
+                            </p>
+                            <p className="text-[10px] text-white uppercase">Points du jeu</p>
+                        </div>
+                    )}
                 </div>
                 <Player player={second} tour={tour} />
             </div>
@@ -101,6 +118,11 @@ export default function Scoreboard({ match, status, tour }: ScoreboardProps) {
                                 S{index + 1}
                             </th>
                         ))}
+                        {points && (
+                            <th scope="col" className="w-12 pt-4 font-normal">
+                                <abbr title="Points du jeu" className="no-underline">PTS</abbr>
+                            </th>
+                        )}
                         <th aria-hidden="true" className="w-4" />
                     </tr>
                 </thead>
@@ -119,12 +141,16 @@ export default function Scoreboard({ match, status, tour }: ScoreboardProps) {
                                 </span>
                             </th>
                             {sets.map((set, index) => (
-                                <td key={index} className="text-center">
+                                <td key={index} className="relative text-center">
+                                    {index === 0 && live && player?.serving && (
+                                        <span aria-hidden="true" className="absolute top-1/2 -left-2 size-2 -translate-y-1/2 rounded-full bg-ball" />
+                                    )}
                                     <span className={`inline-flex h-10 w-7 items-center justify-center rounded font-display text-xl font-bold ${set.current ? "bg-white/10 text-ball" : ""}`}>
                                         {row === 0 ? set.first : set.second}
                                     </span>
                                 </td>
                             ))}
+                            {points && <td className="text-center font-display text-xl font-bold text-ball">{points[row]}</td>}
                             <td />
                         </tr>
                     ))}

@@ -1,10 +1,10 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { getCalendar, type Tour } from "@/lib/espn";
+import { getCalendar, getDraw, type Tour } from "@/lib/espn";
 import Loading from "@/components/Loading";
 import { toDayKey } from "@/lib/slams";
 import { PAGE_SIZE, archiveYears, calendarHref, toCircuit, toCount, toOrder, toView, toYear } from "./_lib/params";
-import { endDay, isUpcoming, mergeCalendars } from "./_lib/calendar";
+import { endDay, isOngoing, isUpcoming, mergeCalendars, type CalendarEntry } from "./_lib/calendar";
 import CalendarFilters from "./_components/CalendarFilters";
 import SlamHero from "./_components/SlamHero";
 import UpcomingList from "./_components/UpcomingList";
@@ -27,6 +27,11 @@ export default function TournamentsPage({ searchParams }: PageProps<"/tournois">
     );
 }
 
+async function hasLiveMatch(entry: CalendarEntry) {
+    const draws = await Promise.all(entry.tours.map((tour) => getDraw(tour, entry.id, entry.start, entry.end).catch(() => [])));
+    return draws.flat().some((match) => match.state === "in");
+}
+
 async function Calendar({ searchParams }: { searchParams: SearchParams }) {
     await connection();
     const search = await searchParams;
@@ -45,8 +50,11 @@ async function Calendar({ searchParams }: { searchParams: SearchParams }) {
     );
     const entries = mergeCalendars(calendars);
 
-    const upcoming = entries.filter((entry) => isUpcoming(entry, today));
-    const nextSlam = upcoming.find((entry) => entry.major);
+    const ongoing = entries.filter((entry) => isOngoing(entry, today));
+    const upcoming = entries.filter((entry) => isUpcoming(entry, today) && !isOngoing(entry, today));
+    const nextSlam = [...ongoing, ...upcoming].find((entry) => entry.major);
+    const liveChecks = await Promise.all(ongoing.map(hasLiveMatch));
+    const live = ongoing.filter((_, index) => liveChecks[index]).map((entry) => entry.id);
     const finished = entries.filter((entry) => endDay(entry) < today);
     const past = order === "recent" ? finished.toReversed() : finished;
     const [titleStart, titleEnd] = TITLES[view];
@@ -69,9 +77,11 @@ async function Calendar({ searchParams }: { searchParams: SearchParams }) {
             {view === "a-venir" ? (
                 <>
                     {nextSlam && <SlamHero entry={nextSlam} today={today} />}
+                    {ongoing.length > 0 && <UpcomingList id="ongoing-title" title="En cours" entries={ongoing} live={live} />}
                     <UpcomingList
+                        id="upcoming-title"
+                        title="À venir"
                         entries={upcoming.slice(0, count)}
-                        today={today}
                         moreHref={upcoming.length > count ? calendarHref({ circuit, view, count: count + PAGE_SIZE }) : undefined}
                         lessHref={count > PAGE_SIZE ? calendarHref({ circuit, view, count: count - PAGE_SIZE }) : undefined}
                     />

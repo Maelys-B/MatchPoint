@@ -164,11 +164,18 @@ export async function getCalendar(tour: Tour, year: number): Promise<CalendarTou
   "use cache";
   cacheLife("days");
 
-  const scoreboard = USE_MOCKS
-    ? await readMock<EspnScoreboardResponse>(`espn-calendar-${tour}-${year}.json`)
-    : await fetchEspn<EspnScoreboardResponse>(`${ESPN_BASE}/${tour}/scoreboard?dates=${year}`);
+  if (USE_MOCKS) {
+    const scoreboard = await readMock<EspnScoreboardResponse>(`espn-calendar-${tour}-${year}.json`);
+    return scoreboard.events.map((event) => toCalendarTournament(tour, event));
+  }
 
-  return scoreboard.events.map((event) => toCalendarTournament(tour, event));
+  const halves = [`${year}0101-${year}0630`, `${year}0701-${year}1231`];
+  const scoreboards = await Promise.all(
+    halves.map((range) => fetchEspn<EspnScoreboardResponse>(`${ESPN_BASE}/${tour}/scoreboard?dates=${range}`)),
+  );
+  const events = new Map(scoreboards.flatMap((scoreboard) => scoreboard.events).map((event) => [event.id, event]));
+
+  return [...events.values()].map((event) => toCalendarTournament(tour, event));
 }
 
 export async function getScoreboardRange(tour: Tour, start: string, end: string): Promise<EspnScoreboardResponse> {
@@ -188,6 +195,8 @@ export type DrawPlayer = {
   country?: string;
   winner: boolean;
   sets: number[];
+  serving: boolean;
+  points?: string;
 };
 
 export type DrawMatch = {
@@ -215,6 +224,8 @@ function toDrawPlayer(competitor?: EspnCompetitor): DrawPlayer | null {
     country: competitor.athlete.flag?.alt,
     winner: competitor.winner === true,
     sets: competitor.linescores?.map((set) => set.value) ?? [],
+    serving: competitor.possession === true,
+    points: competitor.score || undefined,
   };
 }
 
@@ -241,7 +252,7 @@ function toEspnDay(date: string) {
 
 export async function getDraw(tour: Tour, eventId: string, start: string, end: string): Promise<DrawMatch[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("minutes");
 
   const scoreboard = USE_MOCKS
     ? await readMock<EspnScoreboardResponse>(`espn-draw-${tour}-${eventId}.json`)

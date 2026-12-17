@@ -85,6 +85,8 @@ export type EspnCompetitor = {
     links: EspnLink[];
   };
   linescores?: EspnLinescore[];
+  possession?: boolean;
+  score?: string;
 };
 
 export type EspnCompetition = {

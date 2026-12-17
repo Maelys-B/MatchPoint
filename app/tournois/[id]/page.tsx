@@ -53,8 +53,6 @@ async function Tournament({ params, searchParams }: TournamentProps) {
                     <p className="text-[11px] text-muted uppercase">{live ? "Le tableau en direct" : "Le tableau"}</p>
                     <h1 className="font-display text-[44px] leading-[1.05] font-bold wrap-break-word text-ink md:text-[64px]">
                         {city}.
-                        <br />
-                        Point par point.
                     </h1>
                     <p className="text-[13px] text-muted">{details.join(" · ")}</p>
                     {city !== entry.name && <p className="text-[11px] text-muted">{entry.name}</p>}
