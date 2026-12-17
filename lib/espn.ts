@@ -185,6 +185,7 @@ export type DrawPlayer = {
   id: string;
   name: string;
   fullName: string;
+  country?: string;
   winner: boolean;
   sets: number[];
 };
@@ -211,6 +212,7 @@ function toDrawPlayer(competitor?: EspnCompetitor): DrawPlayer | null {
     id: competitor.id,
     name: competitor.athlete.shortName ?? name,
     fullName: name,
+    country: competitor.athlete.flag?.alt,
     winner: competitor.winner === true,
     sets: competitor.linescores?.map((set) => set.value) ?? [],
   };

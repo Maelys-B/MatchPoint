@@ -2,20 +2,18 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
-import { getCalendar, getDraw, type Tour } from "@/lib/espn";
 import Loading from "@/components/Loading";
 import { toTour } from "@/lib/params";
 import { findSlam, toDayKey } from "@/lib/slams";
 import { SURFACE_LABELS, tournamentSurface } from "@/lib/data/tournaments";
-import { categoryLabel, isOngoing, longDates, mergeCalendars } from "../_lib/calendar";
-import { buildRounds, toRoundIndex } from "./_lib/draw";
+import { categoryLabel, isOngoing, longDates } from "../_lib/calendar";
+import { toRoundIndex } from "./_lib/draw";
+import { getTournament } from "./_lib/tournament";
 import { drawHref } from "./_lib/href";
 import Bracket from "./_components/Bracket";
 import NextUp from "./_components/NextUp";
 
 type TournamentProps = Pick<PageProps<"/tournois/[id]">, "params" | "searchParams">;
-
-const TOURS: Tour[] = ["atp", "wta"];
 
 const pillClass =
     "flex min-h-11 items-center justify-center rounded-full bg-white px-4 text-[13px] text-ink transition-colors hover:text-brand-deep aria-[current=page]:bg-brand-deep aria-[current=page]:text-white";
@@ -35,20 +33,12 @@ async function Tournament({ params, searchParams }: TournamentProps) {
     const { id } = await params;
     const search = await searchParams;
 
-    const year = Number(id.split("-")[1]);
-    if (!Number.isInteger(year)) {
+    const tournament = await getTournament(id, toTour(search.circuit));
+    if (!tournament) {
         notFound();
     }
 
-    const calendars = await Promise.all(TOURS.map((tour) => getCalendar(tour, year).catch(() => [])));
-    const entry = mergeCalendars(calendars).find((candidate) => candidate.id === id);
-    if (!entry) {
-        notFound();
-    }
-
-    const requested = toTour(search.circuit);
-    const tour = entry.tours.includes(requested) ? requested : entry.tours[0];
-    const rounds = buildRounds(await getDraw(tour, id, entry.start, entry.end));
+    const { entry, tour, rounds } = tournament;
     const selected = toRoundIndex(search.tour, rounds);
 
     const live = isOngoing(entry, toDayKey(new Date(), "Europe/Paris"));

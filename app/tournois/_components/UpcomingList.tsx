@@ -2,6 +2,7 @@ import Link from "next/link";
 import { findSlam } from "@/lib/slams";
 import { SURFACE_LABELS, tournamentSurface } from "@/lib/data/tournaments";
 import { categoryLabel, isOngoing, shortDates, type CalendarEntry } from "../_lib/calendar";
+import { drawHref } from "../[id]/_lib/href";
 
 const SURFACE_PILLS = {
     hard: "bg-hard/10",
@@ -41,7 +42,7 @@ export default function UpcomingList({
                         return (
                             <li
                                 key={entry.id}
-                                className="grid items-center gap-x-4 gap-y-3 rounded-2xl bg-white p-5 md:grid-cols-[180px_1fr_auto] md:px-6 md:py-7"
+                                className="relative grid items-center gap-x-4 gap-y-3 rounded-2xl bg-white p-5 transition-shadow hover:ring-2 hover:ring-brand has-focus-visible:ring-2 has-focus-visible:ring-brand md:grid-cols-[180px_1fr_auto] md:px-6 md:py-7"
                             >
                                 <p className="flex items-center gap-2 font-display text-[13px] font-bold text-brand-deep">
                                     {shortDates(entry)}
@@ -53,7 +54,12 @@ export default function UpcomingList({
                                     <h3
                                         className={`font-display font-bold text-ink ${entry.major ? "text-2xl md:text-[28px]" : "text-lg md:text-[22px]"}`}
                                     >
-                                        {slam?.name ?? entry.name}
+                                        <Link
+                                            href={drawHref(entry.id, entry.tours[0])}
+                                            className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none"
+                                        >
+                                            {slam?.name ?? entry.name}
+                                        </Link>
                                     </h3>
                                     {city && <p className="text-[11px] text-muted">{city}</p>}
                                     <p className="text-[10px] text-muted uppercase">{categoryLabel(entry)}</p>
