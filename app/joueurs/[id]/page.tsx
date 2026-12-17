@@ -1,7 +1,5 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import Image from "next/image";
 import { getAthlete, getRankings } from "@/lib/espn";
 import Portrait from "@/components/Portrait";
 import Loading from "@/components/Loading";
@@ -60,53 +58,31 @@ async function Player({ params, searchParams }: PlayerProps) {
                 </Suspense>
             )}
 
-            <nav aria-label="Fil d'Ariane" className="text-[11px] text-muted uppercase">
-                <ol className="flex flex-wrap gap-1.5">
-                    <li>
-                        <Link href={`/classement?circuit=${tour}`} className="hover:text-brand-deep">
-                            Classement
-                        </Link>
-                    </li>
-                    <li aria-hidden="true">/</li>
-                    <li aria-current="page" className="text-ink">
-                        {athlete.displayName}
-                    </li>
-                </ol>
-            </nav>
-
-            <article className="flex flex-col gap-6 md:flex-row md:items-center md:gap-12">
-                <span className="mx-auto size-48 shrink-0 overflow-hidden rounded-2xl bg-white md:mx-0 md:size-80 [&>img]:size-full [&>img]:object-contain">
-                    <Portrait src={rank?.athlete.headshot} size={320} />
+            <article className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10 lg:gap-16">
+                <span className="relative aspect-16/15 w-full shrink-0 overflow-hidden rounded-2xl bg-brand md:w-80 lg:w-120 [&>img]:size-full [&>img]:object-cover [&>img]:object-bottom">
+                    <Portrait src={rank?.athlete.headshot} size={480} />
+                    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-brand to-transparent" />
                 </span>
 
-                <div className="flex flex-col gap-4 md:gap-6">
-                    <p className="flex items-center gap-2 text-[11px] text-muted uppercase md:text-[13px]">
+                <div className="flex min-w-0 flex-1 flex-col gap-5 md:gap-6">
+                    <p className="font-display text-[11px] font-bold text-brand-deep uppercase md:text-xs">
                         {rank ? (
                             <>
-                                <span className="font-display font-bold text-brand-deep">
-                                    n° {String(rank.current).padStart(2, "0")} {tour.toUpperCase()}
-                                </span>
-                                <span aria-hidden="true">·</span>
-                                <Image
-                                    src={rank.athlete.flag}
-                                    alt=""
-                                    width={20}
-                                    height={12}
-                                    className="h-3 w-5 object-cover"
-                                />
-                                <span>{rank.athlete.flagAltText}</span>
+                                <span className="sr-only">{tour.toUpperCase()} n° </span>
+                                {String(rank.current).padStart(2, "0")} · {rank.athlete.flagAltText}
                             </>
                         ) : (
-                            <span>Hors top 150 · {tour.toUpperCase()}</span>
+                            `Hors top 150 · ${tour.toUpperCase()}`
                         )}
                     </p>
 
-                    <h1 className="flex flex-col font-display leading-[1.05] font-bold text-ink">
-                        <span className="text-3xl md:text-5xl">{athlete.firstName}</span>
-                        <span className="text-4xl md:text-6xl">{athlete.lastName}</span>
+                    <h1 className="font-display text-5xl leading-[1.05] font-bold wrap-break-word text-ink md:text-6xl lg:text-[88px] lg:leading-none">
+                        {athlete.firstName}
+                        <br />
+                        {athlete.lastName}
                     </h1>
 
-                    <dl className="flex gap-8 md:gap-12">
+                    <dl className="grid grid-cols-3 gap-4">
                         {details.map((detail) => (
                             <div key={detail.label} className="flex flex-col gap-1">
                                 <dt className="text-[11px] text-muted uppercase">{detail.label}</dt>
@@ -115,8 +91,12 @@ async function Player({ params, searchParams }: PlayerProps) {
                         ))}
                     </dl>
 
-                    {athlete.debutYear && (
-                        <p className="text-[13px] text-muted">Professionnel depuis {athlete.debutYear}</p>
+                    {(rank || athlete.debutYear) && (
+                        <p className="text-[13px] text-muted">
+                            {[rank?.athlete.flagAltText, athlete.debutYear && `Professionnel depuis ${athlete.debutYear}`]
+                                .filter(Boolean)
+                                .join(" · ")}
+                        </p>
                     )}
 
                     <Suspense fallback={null}>

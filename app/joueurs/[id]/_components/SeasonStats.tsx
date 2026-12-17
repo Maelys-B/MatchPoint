@@ -33,27 +33,30 @@ export default async function SeasonStats({ tour, id, position }: { tour: Tour; 
     const prize = statValue(season?.stats, "prize");
 
     const tiles = [
-        { label: "Victoires", value: won },
-        { label: "Défaites", value: lost },
-        { label: "Réussite", value: played > 0 ? `${Math.round(((won ?? 0) / played) * 100)} %` : undefined },
-        { label: "Titres en simple", value: statValue(season?.stats, "singlesTitles") },
-        { label: "Titres en double", value: statValue(season?.stats, "doublesTitles") },
-        { label: "Gains de l'année", value: prize !== undefined ? `${prize.toLocaleString("fr-FR")} $` : undefined },
+        { label: "Victoires", value: won, span: "col-span-2" },
+        { label: "Défaites", value: lost, span: "col-span-2" },
+        { label: "Réussite", value: played > 0 ? `${Math.round(((won ?? 0) / played) * 100)} %` : undefined, span: "col-span-2" },
+        { label: "Titres en simple", value: statValue(season?.stats, "singlesTitles"), span: "col-span-3" },
+        { label: "Titres en double", value: statValue(season?.stats, "doublesTitles"), span: "col-span-3" },
+        { label: "Gains de l'année", value: prize !== undefined ? `${prize.toLocaleString("fr-FR")} $` : undefined, span: "col-span-6" },
     ];
 
     return (
         <>
             <section aria-labelledby="season-title" className="flex flex-col gap-4 md:gap-6">
-                <h2 id="season-title" className="font-display text-xl font-bold text-ink md:text-2xl">
+                <h2 id="season-title" className="font-display text-2xl font-bold text-ink md:text-4xl">
                     {season ? `La saison ${season.year} en chiffres` : "La saison en chiffres"}
                 </h2>
 
                 {season ? (
-                    <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+                    <dl className="grid grid-cols-6 gap-2 md:grid-cols-3 md:gap-6">
                         {tiles.map((tile) => (
-                            <div key={tile.label} className="flex flex-col gap-1 rounded-2xl bg-white p-4 md:p-5">
-                                <dt className="text-[11px] text-muted uppercase">{tile.label}</dt>
-                                <dd className="font-display text-2xl font-bold text-ink md:text-3xl">{tile.value ?? "—"}</dd>
+                            <div
+                                key={tile.label}
+                                className={`flex flex-col-reverse justify-end gap-1 rounded-2xl bg-white p-3 md:col-span-1 md:gap-2 md:p-7 ${tile.span}`}
+                            >
+                                <dt className="text-[11px] text-muted md:text-[13px]">{tile.label}</dt>
+                                <dd className="font-display text-[28px] leading-tight font-bold text-brand-deep md:text-5xl">{tile.value ?? "—"}</dd>
                             </div>
                         ))}
                     </dl>
