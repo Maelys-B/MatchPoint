@@ -101,8 +101,13 @@ export type EspnCompetition = {
     slug: string;
   };
   round: {
+    id?: string;
     displayName: string;
   };
+  timeValid?: boolean;
+  notes?: {
+    text: string;
+  }[];
   competitors: EspnCompetitor[];
 };
 
