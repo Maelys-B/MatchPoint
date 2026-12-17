@@ -83,6 +83,18 @@ export function matchScore(scoreboard: EspnScoreboardResponse | null, matchId: s
     });
 }
 
+export function matchEnding(match: EspnEventCompetition) {
+    const text = match.notes?.map((note) => note.text).join(" ") ?? "";
+
+    if (/\bw\/o\b/i.test(text)) {
+        return "walkover";
+    }
+    if (/\bret\.?$/i.test(text.trim())) {
+        return "retired";
+    }
+    return undefined;
+}
+
 export function shortName(name: string) {
     const [first, ...rest] = name.split(" ");
     return rest.length > 0 ? `${first[0]}. ${rest.join(" ")}` : name;

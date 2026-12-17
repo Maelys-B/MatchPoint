@@ -281,6 +281,10 @@ export type EspnEventCompetition = {
   round: {
     description: string;
   };
+  notes?: {
+    type: string;
+    text: string;
+  }[];
   competitors: EspnEventCompetitor[];
 };
 
