@@ -85,6 +85,8 @@ export type EspnCompetitor = {
     links: EspnLink[];
   };
   linescores?: EspnLinescore[];
+  possession?: boolean;
+  score?: string;
 };
 
 export type EspnCompetition = {
@@ -101,8 +103,13 @@ export type EspnCompetition = {
     slug: string;
   };
   round: {
+    id?: string;
     displayName: string;
   };
+  timeValid?: boolean;
+  notes?: {
+    text: string;
+  }[];
   competitors: EspnCompetitor[];
 };
 
@@ -134,10 +141,10 @@ export type EspnScoreboardEvent = {
   season: {
     year: number;
   };
-  status: EspnStatus;
-  venue: {
+  status?: EspnStatus | null;
+  venue?: {
     displayName: string;
-  };
+  } | null;
   previousWinners?: EspnPreviousWinner[];
   groupings: EspnGrouping[];
 };

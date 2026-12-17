@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { USE_MOCKS, readMock } from "./mocks";
-import type { EspnRankingsResponse, EspnScoreboardResponse, EspnNewsResponse, EspnSearchResponse, EspnAthleteResponse, EspnAthleteStatsResponse, EspnEventsResponse, EspnEventLogResponse, EspnEventResponse } from "./types/espn";
+import type { EspnRankingsResponse, EspnScoreboardResponse, EspnNewsResponse, EspnSearchResponse, EspnAthleteResponse, EspnAthleteStatsResponse, EspnEventsResponse, EspnEventLogResponse, EspnEventResponse, EspnCompetition, EspnCompetitor, EspnScoreboardEvent } from "./types/espn";
 
 const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/tennis";
 const ESPN_CORE_BASE = "https://sports.core.api.espn.com/v2/sports/tennis/leagues";
@@ -112,6 +112,72 @@ export async function getEvent(tour: Tour, eventId: string): Promise<EspnEventRe
   return fetchEspn<EspnEventResponse>(`${ESPN_CORE_BASE}/${tour}/events/${eventId}`);
 }
 
+export type CalendarPlayer = {
+  id: string;
+  name: string;
+};
+
+export type CalendarTournament = {
+  id: string;
+  name: string;
+  start: string;
+  end: string;
+  major: boolean;
+  city?: string;
+  tour: Tour;
+  winner?: CalendarPlayer;
+  finalist?: CalendarPlayer;
+};
+
+function toCalendarPlayer(competitor?: EspnCompetitor): CalendarPlayer | undefined {
+  const name = competitor?.athlete?.displayName;
+  return competitor && name ? { id: competitor.id, name } : undefined;
+}
+
+function toCity(venue?: string) {
+  const parts = venue?.split(",").map((part) => part.trim()).filter(Boolean) ?? [];
+  return parts.length > 2 ? parts.at(-2) : parts[0];
+}
+
+function toCalendarTournament(tour: Tour, event: EspnScoreboardEvent): CalendarTournament {
+  const singles = tour === "atp" ? "mens-singles" : "womens-singles";
+  const final = event.groupings
+    ?.find((group) => group.grouping.slug === singles)
+    ?.competitions.find((competition) => competition.round?.displayName === "Final");
+  const winner = final?.competitors.find((competitor) => competitor.winner === true);
+  const finalist = winner && final?.competitors.find((competitor) => competitor.id !== winner.id);
+
+  return {
+    id: event.id,
+    name: event.name,
+    start: event.date,
+    end: event.endDate,
+    major: event.major === true,
+    city: toCity(event.venue?.displayName),
+    tour,
+    winner: toCalendarPlayer(winner),
+    finalist: toCalendarPlayer(finalist),
+  };
+}
+
+export async function getCalendar(tour: Tour, year: number): Promise<CalendarTournament[]> {
+  "use cache";
+  cacheLife("days");
+
+  if (USE_MOCKS) {
+    const scoreboard = await readMock<EspnScoreboardResponse>(`espn-calendar-${tour}-${year}.json`);
+    return scoreboard.events.map((event) => toCalendarTournament(tour, event));
+  }
+
+  const halves = [`${year}0101-${year}0630`, `${year}0701-${year}1231`];
+  const scoreboards = await Promise.all(
+    halves.map((range) => fetchEspn<EspnScoreboardResponse>(`${ESPN_BASE}/${tour}/scoreboard?dates=${range}`)),
+  );
+  const events = new Map(scoreboards.flatMap((scoreboard) => scoreboard.events).map((event) => [event.id, event]));
+
+  return [...events.values()].map((event) => toCalendarTournament(tour, event));
+}
+
 export async function getScoreboardRange(tour: Tour, start: string, end: string): Promise<EspnScoreboardResponse> {
   "use cache";
   cacheLife("days");
@@ -120,4 +186,83 @@ export async function getScoreboardRange(tour: Tour, start: string, end: string)
     return readMock<EspnScoreboardResponse>(`espn-scoreboard-${start}-${end}.json`);
   }
   return fetchEspn<EspnScoreboardResponse>(`${ESPN_BASE}/${tour}/scoreboard?dates=${start}-${end}`);
+}
+
+export type DrawPlayer = {
+  id: string;
+  name: string;
+  fullName: string;
+  country?: string;
+  winner: boolean;
+  sets: number[];
+  serving: boolean;
+  points?: string;
+};
+
+export type DrawMatch = {
+  id: string;
+  date: string;
+  timeValid: boolean;
+  state: "pre" | "in" | "post";
+  completed: boolean;
+  roundId: number;
+  round: string;
+  court?: string;
+  note?: string;
+  players: (DrawPlayer | null)[];
+};
+
+function toDrawPlayer(competitor?: EspnCompetitor): DrawPlayer | null {
+  const name = competitor?.athlete?.displayName;
+  if (!competitor || !name || competitor.id.startsWith("-") || name === "TBD") {
+    return null;
+  }
+  return {
+    id: competitor.id,
+    name: competitor.athlete.shortName ?? name,
+    fullName: name,
+    country: competitor.athlete.flag?.alt,
+    winner: competitor.winner === true,
+    sets: competitor.linescores?.map((set) => set.value) ?? [],
+    serving: competitor.possession === true,
+    points: competitor.score || undefined,
+  };
+}
+
+function toDrawMatch(competition: EspnCompetition): DrawMatch {
+  const competitors = competition.competitors.toSorted((a, b) => a.order - b.order);
+
+  return {
+    id: competition.id,
+    date: competition.date,
+    timeValid: competition.timeValid === true,
+    state: competition.status.type.state,
+    completed: competition.status.type.completed,
+    roundId: Number(competition.round?.id ?? 0),
+    round: competition.round?.displayName ?? "",
+    court: competition.venue?.court || undefined,
+    note: competition.notes?.map((note) => note.text).join(" ") || undefined,
+    players: [toDrawPlayer(competitors[0]), toDrawPlayer(competitors[1])],
+  };
+}
+
+function toEspnDay(date: string) {
+  return date.slice(0, 10).replaceAll("-", "");
+}
+
+export async function getDraw(tour: Tour, eventId: string, start: string, end: string): Promise<DrawMatch[]> {
+  "use cache";
+  cacheLife("minutes");
+
+  const scoreboard = USE_MOCKS
+    ? await readMock<EspnScoreboardResponse>(`espn-draw-${tour}-${eventId}.json`)
+    : await fetchEspn<EspnScoreboardResponse>(`${ESPN_BASE}/${tour}/scoreboard?dates=${toEspnDay(start)}-${toEspnDay(end)}`);
+
+  const singles = tour === "atp" ? "mens-singles" : "womens-singles";
+  const event = scoreboard.events.find((candidate) => candidate.id === eventId);
+  const competitions = event?.groupings?.find((group) => group.grouping.slug === singles)?.competitions ?? [];
+
+  return competitions
+    .filter((competition) => !competition.round?.displayName.startsWith("Qualifying"))
+    .map(toDrawMatch);
 }
