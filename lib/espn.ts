@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { USE_MOCKS, readMock } from "./mocks";
-import type { EspnRankingsResponse, EspnScoreboardResponse, EspnNewsResponse, EspnSearchResponse, EspnAthleteResponse, EspnAthleteStatsResponse, EspnEventsResponse, EspnEventLogResponse, EspnEventResponse } from "./types/espn";
+import type { EspnRankingsResponse, EspnScoreboardResponse, EspnNewsResponse, EspnSearchResponse, EspnAthleteResponse, EspnAthleteStatsResponse, EspnEventsResponse, EspnEventLogResponse, EspnEventResponse, EspnCompetitor, EspnScoreboardEvent } from "./types/espn";
 
 const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/tennis";
 const ESPN_CORE_BASE = "https://sports.core.api.espn.com/v2/sports/tennis/leagues";
@@ -110,6 +110,60 @@ export async function getEvent(tour: Tour, eventId: string): Promise<EspnEventRe
     return readMock<EspnEventResponse>(`espn-event-${eventId}.json`);
   }
   return fetchEspn<EspnEventResponse>(`${ESPN_CORE_BASE}/${tour}/events/${eventId}`);
+}
+
+export type CalendarPlayer = {
+  id: string;
+  name: string;
+};
+
+export type CalendarTournament = {
+  id: string;
+  name: string;
+  start: string;
+  end: string;
+  major: boolean;
+  city?: string;
+  tour: Tour;
+  winner?: CalendarPlayer;
+  finalist?: CalendarPlayer;
+};
+
+function toCalendarPlayer(competitor?: EspnCompetitor): CalendarPlayer | undefined {
+  const name = competitor?.athlete?.displayName;
+  return competitor && name ? { id: competitor.id, name } : undefined;
+}
+
+function toCalendarTournament(tour: Tour, event: EspnScoreboardEvent): CalendarTournament {
+  const singles = tour === "atp" ? "mens-singles" : "womens-singles";
+  const final = event.groupings
+    ?.find((group) => group.grouping.slug === singles)
+    ?.competitions.find((competition) => competition.round?.displayName === "Final");
+  const winner = final?.competitors.find((competitor) => competitor.winner === true);
+  const finalist = winner && final?.competitors.find((competitor) => competitor.id !== winner.id);
+
+  return {
+    id: event.id,
+    name: event.name,
+    start: event.date,
+    end: event.endDate,
+    major: event.major === true,
+    city: event.venue?.displayName.split(",")[0].trim(),
+    tour,
+    winner: toCalendarPlayer(winner),
+    finalist: toCalendarPlayer(finalist),
+  };
+}
+
+export async function getCalendar(tour: Tour, year: number): Promise<CalendarTournament[]> {
+  "use cache";
+  cacheLife("days");
+
+  const scoreboard = USE_MOCKS
+    ? await readMock<EspnScoreboardResponse>(`espn-calendar-${tour}-${year}.json`)
+    : await fetchEspn<EspnScoreboardResponse>(`${ESPN_BASE}/${tour}/scoreboard?dates=${year}`);
+
+  return scoreboard.events.map((event) => toCalendarTournament(tour, event));
 }
 
 export async function getScoreboardRange(tour: Tour, start: string, end: string): Promise<EspnScoreboardResponse> {

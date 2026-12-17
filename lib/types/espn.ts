@@ -134,10 +134,10 @@ export type EspnScoreboardEvent = {
   season: {
     year: number;
   };
-  status: EspnStatus;
-  venue: {
+  status?: EspnStatus | null;
+  venue?: {
     displayName: string;
-  };
+  } | null;
   previousWinners?: EspnPreviousWinner[];
   groupings: EspnGrouping[];
 };

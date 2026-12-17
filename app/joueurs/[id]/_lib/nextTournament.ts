@@ -26,7 +26,7 @@ export function findNextTournament(scoreboard: EspnScoreboardResponse, id: strin
             continue;
         }
 
-        if (event.status.type.state === "pre") {
+        if (event.status?.type.state === "pre") {
             return { status: "upcoming", tournament: event.name, date: event.date };
         }
         return { status: "between", tournament: event.name, round: roundLabel(next.round.displayName) };
