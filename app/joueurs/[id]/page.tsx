@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getAthlete, getRankings } from "@/lib/espn";
+import { getAthlete, getRankings, headshotUrl } from "@/lib/espn";
 import Portrait from "@/components/Portrait";
+import { countryName } from "@/lib/data/countries";
 import Loading from "@/components/Loading";
 import { toQuery, toTour } from "@/lib/params";
 import SeasonStats from "./_components/SeasonStats";
@@ -41,6 +42,7 @@ async function Player({ params, searchParams }: PlayerProps) {
     const rankings = await getRankings(tour);
     const rank = rankings.rankings[0].ranks.find((entry) => entry.athlete.id === id);
 
+    const country = rank ? countryName(rank.athlete.flagAltText) : undefined;
     const hand = athlete.hand?.displayValue;
     const details = [
         { label: "Âge", value: athlete.age ? `${athlete.age} ans` : undefined },
@@ -60,7 +62,18 @@ async function Player({ params, searchParams }: PlayerProps) {
 
             <article className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10 lg:gap-16">
                 <span className="relative aspect-16/15 w-full shrink-0 overflow-hidden rounded-2xl bg-brand md:w-80 lg:w-120 [&>img]:size-full [&>img]:object-cover [&>img]:object-bottom">
-                    <Portrait src={rank?.athlete.headshot} size={480} />
+                    <Portrait
+                        src={rank?.athlete.headshot ?? headshotUrl(id)}
+                        size={480}
+                        fallback={
+                            <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet" className="absolute inset-x-0 bottom-0 h-[95%] w-full text-brand-deep">
+                                <path
+                                    fill="currentColor"
+                                    d="M50 14c-10 0-17 8-17 19 0 8 4 15 9 18v6c-14 3-28 11-32 25-1 5-2 11-2 18h84c0-7-1-13-2-18-4-14-18-22-32-25v-6c5-3 9-10 9-18 0-11-7-19-17-19z"
+                                />
+                            </svg>
+                        }
+                    />
                     <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-t from-brand to-transparent" />
                 </span>
 
@@ -69,7 +82,7 @@ async function Player({ params, searchParams }: PlayerProps) {
                         {rank ? (
                             <>
                                 <span className="sr-only">{tour.toUpperCase()} n° </span>
-                                {String(rank.current).padStart(2, "0")} · {rank.athlete.flagAltText}
+                                {String(rank.current).padStart(2, "0")} · {country}
                             </>
                         ) : (
                             `Hors top 150 · ${tour.toUpperCase()}`
@@ -93,7 +106,7 @@ async function Player({ params, searchParams }: PlayerProps) {
 
                     {(rank || athlete.debutYear) && (
                         <p className="text-[13px] text-muted">
-                            {[rank?.athlete.flagAltText, athlete.debutYear && `Professionnel depuis ${athlete.debutYear}`]
+                            {[country, athlete.debutYear && `Professionnel depuis ${athlete.debutYear}`]
                                 .filter(Boolean)
                                 .join(" · ")}
                         </p>

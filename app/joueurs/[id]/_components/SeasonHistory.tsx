@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { getEvent, getEventLog, getScoreboardRange, type Tour } from "@/lib/espn";
+import { getEvent, getEventLog, getScoreboardRange, headshotUrl, type Tour } from "@/lib/espn";
 import {
     eventIds,
     formatDates,
     hasWon,
+    isPlayed,
     matchEnding,
     matchScore,
     shortName,
@@ -24,7 +25,6 @@ const surfaceDot: Record<Surface, string> = {
     grass: "bg-grass",
 };
 
-const headshot = (playerId: string) => `https://a.espncdn.com/i/headshots/tennis/players/full/${playerId}.png`;
 
 export default async function SeasonHistory({
     tour,
@@ -117,13 +117,14 @@ export default async function SeasonHistory({
                 <ol className="flex flex-col gap-2">
                     {matches.toReversed().map((match) => {
                         const won = hasWon(match, id);
+                        const played = isPlayed(match);
                         const opponent = match.competitors.find((competitor) => competitor.id !== id);
                         const score = matchScore(scoreboard, match.id, id);
                         const ending = matchEnding(match);
                         const content = (
                             <>
                                 <span className="size-8 shrink-0 overflow-hidden rounded-full bg-white">
-                                    <Portrait src={opponent ? headshot(opponent.id) : undefined} size={32} />
+                                    <Portrait src={opponent ? headshotUrl(opponent.id) : undefined} size={32} />
                                 </span>
                                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                                     <span className="truncate font-display text-[13px] font-bold text-brand-deep md:text-base">
@@ -146,7 +147,9 @@ export default async function SeasonHistory({
                                                   )}
                                               </span>
                                           ))
-                                        : ending !== "walkover" && "—"}
+                                        : played
+                                          ? ending !== "walkover" && "—"
+                                          : <span className="self-center font-sans text-[11px] font-normal text-muted">À venir</span>}
                                     {ending && (
                                         <span className="self-center font-sans text-[11px] font-normal text-muted">
                                             {ending === "walkover" ? "Forfait" : "Abandon"}
@@ -154,8 +157,12 @@ export default async function SeasonHistory({
                                     )}
                                 </span>
                                 <span className={`w-3 shrink-0 text-center text-[11px] font-bold ${won ? "text-grass" : "text-live"}`}>
-                                    <span aria-hidden="true">{won ? "V" : "D"}</span>
-                                    <span className="sr-only">{won ? "Victoire" : "Défaite"}</span>
+                                    {played && (
+                                        <>
+                                            <span aria-hidden="true">{won ? "V" : "D"}</span>
+                                            <span className="sr-only">{won ? "Victoire" : "Défaite"}</span>
+                                        </>
+                                    )}
                                 </span>
                             </>
                         );

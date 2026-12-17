@@ -43,6 +43,10 @@ export function singlesTournaments(events: (EspnEventResponse | null)[], id: str
         .sort((a, b) => a.event.date.localeCompare(b.event.date));
 }
 
+export function isPlayed(match: EspnEventCompetition) {
+    return match.competitors.some((competitor) => competitor.winner === true);
+}
+
 export function hasWon(match: EspnEventCompetition, id: string) {
     return match.competitors.find((competitor) => competitor.id === id)?.winner === true;
 }
@@ -52,6 +56,9 @@ export function tournamentResult({ event, matches }: SeasonTournament, id: strin
     const won = hasWon(last, id);
     const round = last.round.description;
 
+    if (!isPlayed(last)) {
+        return "En lice";
+    }
     if (round === "Final") {
         return won ? (tour === "wta" ? "Vainqueure" : "Vainqueur") : "Finaliste";
     }

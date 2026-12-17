@@ -8,6 +8,10 @@ const ESPN_SEARCH = "https://site.web.api.espn.com/apis/common/v3/search";
 
 export type Tour = "atp" | "wta";
 
+export function headshotUrl(playerId: string) {
+  return `https://a.espncdn.com/i/headshots/tennis/players/full/${playerId}.png`;
+}
+
 async function fetchEspn<T>(url: string): Promise<T> {
   const response = await fetch(url);
   if (!response.ok) {
