@@ -26,6 +26,18 @@ const nextConfig: NextConfig = {
       port: '',
       pathname: '/i/teamlogos/countries/500/**',
     },
+    {
+      protocol: 'https',
+      hostname: 'a.espncdn.com',
+      port: '',
+      pathname: '/photo/**',
+    },
+    {
+      protocol: 'https',
+      hostname: 'espnmedia-cdn.akamaized.net',
+      port: '',
+      pathname: '/espn/media/**',
+    },
   ],
 
 },
