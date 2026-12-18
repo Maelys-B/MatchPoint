@@ -252,7 +252,7 @@ function toEspnDay(date: string) {
 
 export async function getDraw(tour: Tour, eventId: string, start: string, end: string): Promise<DrawMatch[]> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife({ stale: 30, revalidate: 30, expire: 3600 });
 
   const scoreboard = USE_MOCKS
     ? await readMock<EspnScoreboardResponse>(`espn-draw-${tour}-${eventId}.json`)

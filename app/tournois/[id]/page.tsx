@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import Loading from "@/components/Loading";
+import AutoRefresh from "@/components/AutoRefresh";
 import { toTour } from "@/lib/params";
 import { findSlam, toDayKey } from "@/lib/slams";
 import { SURFACE_LABELS, tournamentSurface } from "@/lib/data/tournaments";
@@ -48,6 +49,7 @@ async function Tournament({ params, searchParams }: TournamentProps) {
 
     return (
         <>
+            {live && <AutoRefresh />}
             <header className="flex flex-col gap-6 md:gap-8">
                 <div className="flex flex-col gap-4">
                     <p className="text-[11px] text-muted uppercase">{live ? "Le tableau en direct" : "Le tableau"}</p>

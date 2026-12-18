@@ -79,8 +79,8 @@ export default function Scoreboard({ match, status, tour }: ScoreboardProps) {
                     ) : (
                         <ol className="flex w-full flex-col gap-2">
                             {sets.map((set, index) => (
-                                <li key={index} className={`flex flex-col items-center gap-1 rounded-lg px-4 py-2 ${set.current ? "bg-white/10 text-ball" : ""}`}>
-                                    <span className="text-[10px] uppercase">
+                                <li key={index} className={`flex flex-col items-center rounded-lg px-4 py-2 ${set.current ? "bg-white/10 text-ball" : ""}`}>
+                                    <span className="sr-only">
                                         Set {index + 1}
                                         {set.current && " · En cours"}
                                     </span>
@@ -106,24 +106,19 @@ export default function Scoreboard({ match, status, tour }: ScoreboardProps) {
                 <Player player={second} tour={tour} />
             </div>
 
-            <table className="w-full md:hidden">
+            <table className="my-2 w-full md:hidden">
                 <caption className="sr-only">{STATUS_TITLES[status]}</caption>
-                <thead>
-                    <tr className="text-[11px] text-white/80">
-                        <th scope="col" className="sr-only">
-                            Joueur
-                        </th>
+                <thead className="sr-only">
+                    <tr>
+                        <th scope="col">Joueur</th>
                         {sets.map((set, index) => (
-                            <th key={index} scope="col" className={`w-10 pt-4 font-normal ${set.current ? "text-ball" : ""}`}>
-                                S{index + 1}
+                            <th key={index} scope="col">
+                                Set {index + 1}
+                                {set.current && " en cours"}
                             </th>
                         ))}
-                        {points && (
-                            <th scope="col" className="w-12 pt-4 font-normal">
-                                <abbr title="Points du jeu" className="no-underline">PTS</abbr>
-                            </th>
-                        )}
-                        <th aria-hidden="true" className="w-4" />
+                        {points && <th scope="col">Points du jeu</th>}
+                        <th aria-hidden="true" />
                     </tr>
                 </thead>
                 <tbody>
@@ -141,7 +136,7 @@ export default function Scoreboard({ match, status, tour }: ScoreboardProps) {
                                 </span>
                             </th>
                             {sets.map((set, index) => (
-                                <td key={index} className="relative text-center">
+                                <td key={index} className="relative w-10 text-center">
                                     {index === 0 && live && player?.serving && (
                                         <span aria-hidden="true" className="absolute top-1/2 -left-2 size-2 -translate-y-1/2 rounded-full bg-ball" />
                                     )}
@@ -150,8 +145,8 @@ export default function Scoreboard({ match, status, tour }: ScoreboardProps) {
                                     </span>
                                 </td>
                             ))}
-                            {points && <td className="text-center font-display text-xl font-bold text-ball">{points[row]}</td>}
-                            <td />
+                            {points && <td className="w-12 text-center font-display text-xl font-bold text-ball">{points[row]}</td>}
+                            <td className="w-4" />
                         </tr>
                     ))}
                 </tbody>

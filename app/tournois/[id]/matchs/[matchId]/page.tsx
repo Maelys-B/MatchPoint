@@ -4,11 +4,12 @@ import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import Loading from "@/components/Loading";
+import AutoRefresh from "@/components/AutoRefresh";
 import type { DrawMatch, DrawPlayer } from "@/lib/espn";
 import { toTour } from "@/lib/params";
-import { findSlam } from "@/lib/slams";
+import { findSlam, toDayKey } from "@/lib/slams";
 import { SURFACE_LABELS, tournamentSurface, type Surface } from "@/lib/data/tournaments";
-import { categoryLabel } from "../../../_lib/calendar";
+import { categoryLabel, isOngoing } from "../../../_lib/calendar";
 import { matchEnding } from "../../_lib/draw";
 import { drawHref } from "../../_lib/href";
 import { getTournament } from "../../_lib/tournament";
@@ -81,9 +82,11 @@ async function Match({ params, searchParams }: MatchProps) {
     const result = status === "finished" ? resultLine(match) : undefined;
     const players = match.players.filter((player): player is DrawPlayer => player !== null);
     const server = status === "live" ? players.find((player) => player.serving) : undefined;
+    const followLive = status === "live" || (status === "upcoming" && isOngoing(entry, toDayKey(new Date(), "Europe/Paris")));
 
     return (
         <>
+            {followLive && <AutoRefresh />}
             <header className="flex flex-col gap-5">
                 <Link
                     href={drawHref(id, tour, round.key)}
