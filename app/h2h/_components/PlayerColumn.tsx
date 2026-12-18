@@ -31,16 +31,16 @@ export default function PlayerColumn({ player, tour, changeHref, className = "" 
             <span className="relative aspect-square w-48 overflow-hidden md:w-full md:max-w-60 [&>img]:size-full [&>img]:object-contain [&>img]:object-bottom">
                 {player ? <Portrait src={player.headshot} size={240} fallback={<Silhouette />} /> : <Silhouette />}
             </span>
-            <h2 className="font-display text-[28px] leading-tight font-bold text-white md:text-[32px]">{player?.name ?? "Joueur introuvable"}</h2>
-            <div className="flex w-full max-w-60 flex-col gap-3">
-                {player && (
-                    <Link
-                        href={`/joueurs/${player.id}?circuit=${tour}`}
-                        className="flex min-h-11 items-center rounded-full bg-brand px-4 font-display text-sm font-bold text-white transition-colors hover:bg-white hover:text-brand-deep"
-                    >
-                        Voir sa fiche
+            <h2 className="font-display text-[28px] leading-tight font-bold text-white md:text-[32px]">
+                {player ? (
+                    <Link href={`/joueurs/${player.id}?circuit=${tour}`} className="underline-offset-4 transition-colors hover:text-ball hover:underline">
+                        {player.name}
                     </Link>
+                ) : (
+                    "Joueur introuvable"
                 )}
+            </h2>
+            <div className="flex w-full max-w-60 flex-col gap-3">
                 <Link
                     href={changeHref}
                     scroll={false}

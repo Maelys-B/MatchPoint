@@ -11,7 +11,12 @@ type LastDuelsProps = {
     first: H2hPlayer;
     second: H2hPlayer;
     tour: Tour;
+    all: boolean;
+    moreHref: string;
+    lessHref: string;
 };
+
+const PREVIEW = 5;
 
 const SURFACE_DOTS: Record<Surface, string> = {
     hard: "bg-hard",
@@ -39,17 +44,18 @@ function score(match: AcesHeadToHeadMatch) {
     return [formatScore(match.score), ending].filter(Boolean).join(" ");
 }
 
-export default function LastDuels({ matches, first, second, tour }: LastDuelsProps) {
-    const duels = matches;
+export default function LastDuels({ matches, first, second, tour, all, moreHref, lessHref }: LastDuelsProps) {
+    const duels = all ? matches : matches.slice(0, PREVIEW);
+    const hasMore = matches.length > PREVIEW;
     const winnerName = (match: AcesHeadToHeadMatch) => (match.winner_id === first.id ? first.name : second.name);
     const tournamentHref = (match: AcesHeadToHeadMatch) => `/tournois/${match.tournament_id}?circuit=${tour}`;
 
     return (
         <section aria-labelledby="duels-title" className="flex flex-col gap-4 md:gap-6">
             <div className="flex flex-col gap-3">
-                <p className="text-[11px] text-white/80 uppercase">03 / Toutes les confrontations</p>
+                <p className="text-[11px] text-white/80 uppercase">01 / Toutes les confrontations</p>
                 <h2 id="duels-title" className="font-display text-[32px] leading-[1.1] font-bold text-white md:text-[40px]">
-                    {duels.length > 1 ? `Leurs ${duels.length} duels.` : "Leur seul duel."}
+                    {matches.length > 1 ? `Leurs ${matches.length} duels.` : "Leur seul duel."}
                 </h2>
                 <p className="text-[12px] text-white/80">Circuit principal · Score donné du point de vue du vainqueur.</p>
             </div>
@@ -123,6 +129,16 @@ export default function LastDuels({ matches, first, second, tour }: LastDuelsPro
                     </li>
                 ))}
             </ul>
+
+            {hasMore && (
+                <Link
+                    href={all ? lessHref : moreHref}
+                    scroll={all}
+                    className="flex min-h-11 items-center self-center rounded-full border border-white px-6 font-display text-sm font-bold text-white transition-colors hover:bg-white hover:text-brand-deep"
+                >
+                    {all ? "Voir moins" : `Voir plus (${matches.length - PREVIEW})`}
+                </Link>
+            )}
         </section>
     );
 }

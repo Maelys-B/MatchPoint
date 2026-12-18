@@ -35,10 +35,7 @@ export function H2hScore({ h2h, first, second }: H2hRecordProps) {
     ];
 
     return (
-        <section aria-labelledby="record-title" className="flex flex-col items-center gap-4 rounded-2xl bg-white/5 p-6 text-center md:bg-transparent md:p-0">
-            <h2 id="record-title" className="text-[11px] text-white/80 uppercase">
-                <span className="hidden md:inline">01 / </span>Bilan des confrontations
-            </h2>
+        <section aria-label="Bilan des confrontations" className="flex flex-col items-center gap-4 rounded-2xl bg-white/5 p-6 text-center md:bg-transparent md:p-0">
             <p className="font-display text-5xl font-bold text-ball md:hidden">
                 {firstWins} – {secondWins}
             </p>
@@ -68,21 +65,15 @@ export function H2hSurfaces({ h2h, first, second }: H2hRecordProps) {
     const max = Math.max(1, ...rows.flatMap((row) => [row.first, row.second]));
 
     return (
-        <section aria-labelledby="surfaces-title" className="flex flex-col gap-5 rounded-2xl bg-white/10 p-6 md:p-8">
-            <div className="flex flex-col items-center gap-2 text-center">
-                <p className="text-[11px] text-white/80 uppercase">02 / Face-à-face par surface</p>
-                <h2 id="surfaces-title" className="font-display text-2xl font-bold text-white md:text-[28px]">
-                    À chacun son terrain.
-                </h2>
-            </div>
-            <table className="w-full text-white">
+        <section aria-label="Face-à-face par surface" className="flex flex-col gap-5 rounded-2xl bg-white/10 p-6 md:p-8">
+            <table className="w-full table-fixed text-white">
                 <caption className="sr-only">Victoires de chaque joueur par surface</caption>
                 <thead>
                     <tr className="text-[12px]">
                         <th scope="col" className="pb-3 text-left font-normal">
                             {first.name}
                         </th>
-                        <th scope="col" className="pb-3 font-normal">
+                        <th scope="col" className="w-24 pb-3 font-normal md:w-28">
                             <span className="sr-only">Surface</span>
                         </th>
                         <th scope="col" className="pb-3 text-right font-normal">
@@ -99,7 +90,7 @@ export function H2hSurfaces({ h2h, first, second }: H2hRecordProps) {
                                     <Bar wins={row.first} max={max} surface={row.surface} side="left" />
                                 </span>
                             </td>
-                            <th scope="row" className="w-24 px-2 py-2.5 text-center text-[12px] font-normal md:w-28">
+                            <th scope="row" className="px-2 py-2.5 text-center text-[12px] font-normal md:w-28">
                                 {SURFACE_LABELS[row.surface]}
                             </th>
                             <td className="py-2.5">

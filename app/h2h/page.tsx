@@ -44,6 +44,7 @@ async function H2h({ searchParams }: H2hProps) {
     const second = toPlayerId(search.joueur2) ?? ranks.find((rank) => rank.athlete.id !== first)?.athlete.id;
     const slot = toSlot(search.remplacer);
     const query = toQuery(search.q);
+    const allDuels = search.duels === "tous";
     const year = Number(toDayKey(new Date(), "Europe/Paris").slice(0, 4));
 
     const [firstPlayer, secondPlayer] = await Promise.all([
@@ -153,7 +154,17 @@ async function H2h({ searchParams }: H2hProps) {
                 )}
             </div>
 
-            {hasDuels && <LastDuels matches={h2h.matches} first={firstPlayer} second={secondPlayer} tour={tour} />}
+            {hasDuels && (
+                <LastDuels
+                    matches={h2h.matches}
+                    first={firstPlayer}
+                    second={secondPlayer}
+                    tour={tour}
+                    all={allDuels}
+                    moreHref={h2hHref({ tour, first, second, allDuels: true })}
+                    lessHref={`${current}#duels-title`}
+                />
+            )}
 
             {firstPlayer && secondPlayer && !samePlayer && (
                 <Suspense fallback={<Loading />}>
@@ -194,7 +205,7 @@ async function Comparison({ tour, year, first, second }: { tour: Tour; year: num
             <SurfaceForm year={year} first={first} second={second} firstForm={firstForm} secondForm={secondForm} />
             <CompareRows
                 id="profile-title"
-                eyebrow="05 / Profil comparé"
+                eyebrow="03 / Profil comparé"
                 title="Deux profils, en miroir."
                 note={`Classement ${tour.toUpperCase()} actuel et profils fournis par ESPN.`}
                 firstName={first.name}
@@ -203,7 +214,7 @@ async function Comparison({ tour, year, first, second }: { tour: Tour; year: num
             />
             <CompareRows
                 id="season-title"
-                eyebrow="06 / Saison en cours"
+                eyebrow="04 / Saison en cours"
                 title="La saison en chiffres."
                 note={`Saison ${year} · Simple · Données ESPN.`}
                 firstName={first.name}

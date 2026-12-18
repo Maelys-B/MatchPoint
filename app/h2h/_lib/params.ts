@@ -18,9 +18,10 @@ type H2hLink = {
     first?: string;
     second?: string;
     replace?: Slot;
+    allDuels?: boolean;
 };
 
-export function h2hHref({ tour, first, second, replace }: H2hLink) {
+export function h2hHref({ tour, first, second, replace, allDuels }: H2hLink) {
     const params = new URLSearchParams({ circuit: tour });
     if (first) {
         params.set("joueur1", first);
@@ -30,6 +31,9 @@ export function h2hHref({ tour, first, second, replace }: H2hLink) {
     }
     if (replace) {
         params.set("remplacer", String(replace));
+    }
+    if (allDuels) {
+        params.set("duels", "tous");
     }
     return `/h2h?${params}`;
 }

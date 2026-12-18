@@ -37,7 +37,7 @@ export default function SurfaceForm({ year, first, second, firstForm, secondForm
     return (
         <section aria-labelledby="form-title" className="flex flex-col gap-4 md:gap-6">
             <div className="flex flex-col gap-3">
-                <p className="text-[11px] text-white/80 uppercase">04 / Forme sur chaque surface</p>
+                <p className="text-[11px] text-white/80 uppercase">02 / Forme sur chaque surface</p>
                 <h2 id="form-title" className="font-display text-[32px] leading-[1.1] font-bold text-white md:text-[40px]">
                     La forme, au-delà du duel.
                 </h2>
