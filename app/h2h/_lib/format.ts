@@ -6,6 +6,10 @@ const ROUNDS: Record<string, string> = {
     Quarterfinals: "Quart",
     "Round of 16": "8e de finale",
     "Round Robin": "Poules",
+    "Group Stage": "Poules",
+    "Round of 32": "16e de finale",
+    "Round of 64": "32e de finale",
+    "Round of 128": "64e de finale",
 };
 
 export function roundLabel(round: string) {

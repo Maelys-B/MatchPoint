@@ -40,16 +40,16 @@ function score(match: AcesHeadToHeadMatch) {
 }
 
 export default function LastDuels({ matches, first, second, tour }: LastDuelsProps) {
-    const duels = matches.slice(0, 5);
+    const duels = matches;
     const winnerName = (match: AcesHeadToHeadMatch) => (match.winner_id === first.id ? first.name : second.name);
     const tournamentHref = (match: AcesHeadToHeadMatch) => `/tournois/${match.tournament_id}?circuit=${tour}`;
 
     return (
         <section aria-labelledby="duels-title" className="flex flex-col gap-4 md:gap-6">
             <div className="flex flex-col gap-3">
-                <p className="text-[11px] text-white/80 uppercase">03 / Dernières confrontations</p>
+                <p className="text-[11px] text-white/80 uppercase">03 / Toutes les confrontations</p>
                 <h2 id="duels-title" className="font-display text-[32px] leading-[1.1] font-bold text-white md:text-[40px]">
-                    {duels.length > 1 ? `Les ${duels.length === 5 ? "cinq" : duels.length} derniers duels.` : "Le dernier duel."}
+                    {duels.length > 1 ? `Leurs ${duels.length} duels.` : "Leur seul duel."}
                 </h2>
                 <p className="text-[12px] text-white/80">Circuit principal · Score donné du point de vue du vainqueur.</p>
             </div>
