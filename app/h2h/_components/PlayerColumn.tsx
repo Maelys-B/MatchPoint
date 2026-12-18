@@ -6,6 +6,7 @@ import { formatNumber } from "../_lib/format";
 
 type PlayerColumnProps = {
     player: H2hPlayer | null;
+    pending?: boolean;
     tour: Tour;
     changeHref: string;
     className?: string;
@@ -22,7 +23,7 @@ function Silhouette() {
     );
 }
 
-export default function PlayerColumn({ player, tour, changeHref, className = "" }: PlayerColumnProps) {
+export default function PlayerColumn({ player, pending = false, tour, changeHref, className = "" }: PlayerColumnProps) {
     const ranking = [player?.rank && `Rang ${player.rank}`, player?.points && `${formatNumber(player.points)} pts`].filter(Boolean);
     const body = [player?.age && `${player.age} ans`, player?.height && `${player.height} cm`].filter(Boolean);
 
@@ -36,6 +37,8 @@ export default function PlayerColumn({ player, tour, changeHref, className = "" 
                     <Link href={`/joueurs/${player.id}?circuit=${tour}`} className="underline-offset-4 transition-colors hover:text-ball hover:underline">
                         {player.name}
                     </Link>
+                ) : pending ? (
+                    "À choisir"
                 ) : (
                     "Joueur introuvable"
                 )}
@@ -46,7 +49,7 @@ export default function PlayerColumn({ player, tour, changeHref, className = "" 
                     scroll={false}
                     className="flex min-h-13 items-center rounded-full border border-white px-4 font-display text-lg font-bold text-white transition-colors hover:bg-white hover:text-brand-deep"
                 >
-                    Changer de joueur
+                    {pending ? "Choisir un joueur" : "Changer de joueur"}
                 </Link>
             </div>
             {player && (
