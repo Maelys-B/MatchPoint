@@ -1,0 +1,287 @@
+{
+  "data": {
+    "tour": "ATP",
+    "players": [
+      {
+        "player_id": "3623",
+        "name": "Jannik Sinner"
+      },
+      {
+        "player_id": "3782",
+        "name": "Carlos Alcaraz"
+      }
+    ],
+    "summary": {
+      "matches": 17,
+      "wins": {
+        "3623": 7,
+        "3782": 10
+      },
+      "sets_won": {
+        "3623": 25,
+        "3782": 26
+      },
+      "by_surface": {
+        "clay": {
+          "3623": 2,
+          "3782": 3
+        },
+        "hard": {
+          "3623": 3,
+          "3782": 7
+        },
+        "grass": {
+          "3623": 2,
+          "3782": 0
+        }
+      },
+      "in_finals": {
+        "3623": 4,
+        "3782": 5
+      },
+      "walkovers": 0
+    },
+    "matches": [
+      {
+        "match_id": "173907",
+        "tournament_id": "42-2026",
+        "tournament": "Rolex Monte-Carlo Masters",
+        "season": 2026,
+        "surface": "clay",
+        "match_date": "2026-04-12",
+        "round": "Final",
+        "player1_id": "3782",
+        "player2_id": "3623",
+        "winner_id": "3623",
+        "outcome": "completed",
+        "score": "7-6(5) 6-3",
+        "sets": [
+          {
+            "set_no": 1,
+            "games1": 6,
+            "games2": 7,
+            "tiebreak1": 5,
+            "tiebreak2": 7,
+            "winner": 2
+          },
+          {
+            "set_no": 2,
+            "games1": 3,
+            "games2": 6,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 2
+          }
+        ]
+      },
+      {
+        "match_id": "167710",
+        "tournament_id": "339-2025",
+        "tournament": "Nitto ATP Finals",
+        "season": 2025,
+        "surface": "hard",
+        "match_date": "2025-11-16",
+        "round": "Final",
+        "player1_id": "3782",
+        "player2_id": "3623",
+        "winner_id": "3623",
+        "outcome": "completed",
+        "score": "7-6(4) 7-5",
+        "sets": [
+          {
+            "set_no": 1,
+            "games1": 6,
+            "games2": 7,
+            "tiebreak1": 4,
+            "tiebreak2": 7,
+            "winner": 2
+          },
+          {
+            "set_no": 2,
+            "games1": 5,
+            "games2": 7,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 2
+          }
+        ]
+      },
+      {
+        "match_id": "161412",
+        "tournament_id": "189-2025",
+        "tournament": "US Open",
+        "season": 2025,
+        "surface": "hard",
+        "match_date": "2025-09-07",
+        "round": "Final",
+        "player1_id": "3623",
+        "player2_id": "3782",
+        "winner_id": "3782",
+        "outcome": "completed",
+        "score": "6-2 3-6 6-1 6-4",
+        "sets": [
+          {
+            "set_no": 1,
+            "games1": 2,
+            "games2": 6,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 2
+          },
+          {
+            "set_no": 2,
+            "games1": 6,
+            "games2": 3,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 1
+          },
+          {
+            "set_no": 3,
+            "games1": 1,
+            "games2": 6,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 2
+          },
+          {
+            "set_no": 4,
+            "games1": 4,
+            "games2": 6,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 2
+          }
+        ]
+      },
+      {
+        "match_id": "160987",
+        "tournament_id": "718-2025",
+        "tournament": "Cincinnati Open",
+        "season": 2025,
+        "surface": "hard",
+        "match_date": "2025-08-18",
+        "round": "Final",
+        "player1_id": "3623",
+        "player2_id": "3782",
+        "winner_id": "3782",
+        "outcome": "retired",
+        "score": "5-0 ret.",
+        "sets": [
+          {
+            "set_no": 1,
+            "games1": 0,
+            "games2": 5,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": null
+          }
+        ]
+      },
+      {
+        "match_id": "157774",
+        "tournament_id": "188-2025",
+        "tournament": "Wimbledon",
+        "season": 2025,
+        "surface": "grass",
+        "match_date": "2025-07-13",
+        "round": "Final",
+        "player1_id": "3623",
+        "player2_id": "3782",
+        "winner_id": "3623",
+        "outcome": "completed",
+        "score": "4-6 6-4 6-4 6-4",
+        "sets": [
+          {
+            "set_no": 1,
+            "games1": 4,
+            "games2": 6,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 2
+          },
+          {
+            "set_no": 2,
+            "games1": 6,
+            "games2": 4,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 1
+          },
+          {
+            "set_no": 3,
+            "games1": 6,
+            "games2": 4,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 1
+          },
+          {
+            "set_no": 4,
+            "games1": 6,
+            "games2": 4,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 1
+          }
+        ]
+      },
+      {
+        "match_id": "156766",
+        "tournament_id": "172-2025",
+        "tournament": "Roland Garros",
+        "season": 2025,
+        "surface": "clay",
+        "match_date": "2025-06-08",
+        "round": "Final",
+        "player1_id": "3623",
+        "player2_id": "3782",
+        "winner_id": "3782",
+        "outcome": "completed",
+        "score": "4-6 6-7(4) 6-4 7-6(3) 7-6(2)",
+        "sets": [
+          {
+            "set_no": 1,
+            "games1": 6,
+            "games2": 4,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 1
+          },
+          {
+            "set_no": 2,
+            "games1": 7,
+            "games2": 6,
+            "tiebreak1": 7,
+            "tiebreak2": 4,
+            "winner": 1
+          },
+          {
+            "set_no": 3,
+            "games1": 4,
+            "games2": 6,
+            "tiebreak1": null,
+            "tiebreak2": null,
+            "winner": 2
+          },
+          {
+            "set_no": 4,
+            "games1": 6,
+            "games2": 7,
+            "tiebreak1": 3,
+            "tiebreak2": 7,
+            "winner": 2
+          },
+          {
+            "set_no": 5,
+            "games1": 6,
+            "games2": 7,
+            "tiebreak1": 2,
+            "tiebreak2": 10,
+            "winner": 2
+          }
+        ]
+      }
+    ]
+  }
+}
