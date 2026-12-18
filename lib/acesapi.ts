@@ -1,7 +1,7 @@
 import { cacheLife } from "next/cache";
 import { USE_MOCKS, readMock } from "./mocks";
 import type { Tour } from "./espn";
-import type { AcesSurfaceSplitsResponse } from "./types/acesapi";
+import type { AcesHeadToHeadResponse, AcesSurfaceSplitsResponse } from "./types/acesapi";
 
 const ACES_BASE = "https://mcp.acesapi.com/v1";
 
@@ -35,6 +35,22 @@ export async function getSurfaceSplits(tour: Tour, id: string, season: number): 
   return postAces<AcesSurfaceSplitsResponse>("get_surface_splits", {
     player_id: id,
     season,
+    league: tour === "wta" ? "wta" : "tennis",
+  });
+}
+
+export async function getHeadToHead(tour: Tour, id: string, opponentId: string): Promise<AcesHeadToHeadResponse> {
+  "use cache";
+  cacheLife("days");
+
+  if (USE_MOCKS) {
+    const mock = await readMock<{ data: AcesHeadToHeadResponse }>("acesapi-head-to-head.json");
+    const ids = JSON.stringify(mock.data).replaceAll('"3623"', JSON.stringify(id)).replaceAll('"3782"', JSON.stringify(opponentId));
+    return JSON.parse(ids) as AcesHeadToHeadResponse;
+  }
+  return postAces<AcesHeadToHeadResponse>("get_head_to_head", {
+    player_id: id,
+    opponent_id: opponentId,
     league: tour === "wta" ? "wta" : "tennis",
   });
 }
