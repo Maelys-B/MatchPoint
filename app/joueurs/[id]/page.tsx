@@ -1,10 +1,13 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 import { getAthlete, getRankings, headshotUrl } from "@/lib/espn";
 import Portrait from "@/components/Portrait";
 import { countryName } from "@/lib/data/countries";
 import Loading from "@/components/Loading";
 import { toQuery, toTour } from "@/lib/params";
+import { h2hHref } from "@/app/h2h/_lib/params";
 import SeasonStats from "./_components/SeasonStats";
 import NextTournament from "./_components/NextTournament";
 import { toPosition } from "./_lib/history";
@@ -60,7 +63,7 @@ async function Player({ params, searchParams }: PlayerProps) {
                 </Suspense>
             )}
 
-            <article className="flex flex-col gap-6 md:flex-row md:items-start md:gap-10 lg:gap-16">
+            <article className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10 lg:gap-16">
                 <span className="relative aspect-16/15 w-full shrink-0 overflow-hidden rounded-2xl bg-brand md:w-80 lg:w-120 [&>img]:size-full [&>img]:object-cover [&>img]:object-bottom">
                     <Portrait
                         src={rank?.athlete.headshot ?? headshotUrl(id)}
@@ -111,6 +114,14 @@ async function Player({ params, searchParams }: PlayerProps) {
                                 .join(" · ")}
                         </p>
                     )}
+
+                    <Link
+                        href={h2hHref({ tour, first: id, replace: 2 })}
+                        className="flex min-h-11 w-fit items-center gap-2 rounded-full bg-brand-deep px-5 font-display text-[13px] font-semibold text-white transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    >
+                        Comparer avec…
+                        <ArrowUpRight aria-hidden="true" className="size-4" />
+                    </Link>
 
                     <Suspense fallback={null}>
                         <NextTournament tour={tour} id={id} />

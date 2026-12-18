@@ -41,7 +41,7 @@ async function H2h({ searchParams }: H2hProps) {
     const ranks = await getRanks(tour);
 
     const first = toPlayerId(search.joueur1) ?? ranks[0]?.athlete.id;
-    const second = toPlayerId(search.joueur2) ?? ranks.find((rank) => rank.athlete.id !== first)?.athlete.id;
+    const second = toPlayerId(search.joueur2) ?? (search.joueur1 ? undefined : ranks.find((rank) => rank.athlete.id !== first)?.athlete.id);
     const slot = toSlot(search.remplacer);
     const query = toQuery(search.q);
     const allDuels = search.duels === "tous";
@@ -56,7 +56,7 @@ async function H2h({ searchParams }: H2hProps) {
 
     const current = h2hHref({ tour, first, second });
     const replaceHref = (replace: 1 | 2) => h2hHref({ tour, first, second, replace });
-    const missing = !firstPlayer ? 1 : !secondPlayer ? 2 : undefined;
+    const missing = !firstPlayer ? 1 : second && !secondPlayer ? 2 : undefined;
 
     function center() {
         if (missing) {
@@ -67,6 +67,17 @@ async function H2h({ searchParams }: H2hProps) {
                     text={`Le chargement du joueur ${missing} a échoué. Aucun zéro ni pourcentage ne remplace une donnée manquante.`}
                     action="Réessayer"
                     href={current}
+                />
+            );
+        }
+        if (!second) {
+            return (
+                <H2hMessage
+                    eyebrow="Face-à-face"
+                    title="Choisissez un adversaire"
+                    text={`Sélectionnez un deuxième joueur pour afficher son bilan face à ${firstPlayer?.name}.`}
+                    action="Choisir un joueur"
+                    href={replaceHref(2)}
                 />
             );
         }
@@ -149,7 +160,7 @@ async function H2h({ searchParams }: H2hProps) {
                 ) : (
                     <>
                         <div className="md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">{message}</div>
-                        <PlayerColumn player={secondPlayer} tour={tour} changeHref={replaceHref(2)} className="md:col-start-3 md:row-span-2 md:row-start-1" />
+                        <PlayerColumn player={secondPlayer} pending={!second} tour={tour} changeHref={replaceHref(2)} className="md:col-start-3 md:row-span-2 md:row-start-1" />
                     </>
                 )}
             </div>

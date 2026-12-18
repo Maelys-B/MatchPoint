@@ -2,9 +2,9 @@ import type { EspnScoreboardResponse } from "@/lib/types/espn";
 import { roundLabel } from "./rounds";
 
 export type NextTournament =
-    | { status: "live"; tournament: string; round: string }
-    | { status: "between"; tournament: string; round: string }
-    | { status: "upcoming"; tournament: string; date: string }
+    | { status: "live"; eventId: string; matchId: string; tournament: string; round: string }
+    | { status: "between"; eventId: string; tournament: string; round: string }
+    | { status: "upcoming"; eventId: string; tournament: string; date: string }
     | { status: "unknown" };
 
 export function findNextTournament(scoreboard: EspnScoreboardResponse, id: string): NextTournament {
@@ -16,7 +16,7 @@ export function findNextTournament(scoreboard: EspnScoreboardResponse, id: strin
 
         const live = matches.find((match) => match.status.type.state === "in");
         if (live) {
-            return { status: "live", tournament: event.name, round: roundLabel(live.round.displayName) };
+            return { status: "live", eventId: event.id, matchId: live.id, tournament: event.name, round: roundLabel(live.round.displayName) };
         }
 
         const next = matches
@@ -27,9 +27,9 @@ export function findNextTournament(scoreboard: EspnScoreboardResponse, id: strin
         }
 
         if (event.status?.type.state === "pre") {
-            return { status: "upcoming", tournament: event.name, date: event.date };
+            return { status: "upcoming", eventId: event.id, tournament: event.name, date: event.date };
         }
-        return { status: "between", tournament: event.name, round: roundLabel(next.round.displayName) };
+        return { status: "between", eventId: event.id, tournament: event.name, round: roundLabel(next.round.displayName) };
     }
 
     return { status: "unknown" };
