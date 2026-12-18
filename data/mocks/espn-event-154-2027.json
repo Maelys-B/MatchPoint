@@ -1,0 +1,21 @@
+{
+  "id": "154-2027",
+  "name": "Australian Open",
+  "shortName": "Australian Open",
+  "date": "2027-01-10T05:00Z",
+  "endDate": "2027-02-01T04:59Z",
+  "location": {
+    "city": "Melbourne",
+    "country": " Australia"
+  },
+  "status": {
+    "type": {
+      "id": "1",
+      "name": "STATUS_SCHEDULED",
+      "state": "pre",
+      "completed": false,
+      "description": "Scheduled"
+    }
+  },
+  "competitions": []
+}

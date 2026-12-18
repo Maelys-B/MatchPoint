@@ -1,10 +1,25 @@
-import Image from "next/image";
+import { Suspense } from "react";
+import Loading from "@/components/Loading";
+import Hero from "./_components/Hero";
+import Featured from "./_components/Featured";
+import TopRankings from "./_components/TopRankings";
+import LatestNews from "./_components/LatestNews";
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center font-sans">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 sm:items-start">
-      </main>
-    </div>
-  );
+    return (
+        <div className="page-container flex flex-col gap-12 pt-6 pb-16 md:gap-16 md:pt-10 md:pb-24">
+            <Suspense fallback={<Loading />}>
+                <Hero />
+            </Suspense>
+            <Suspense fallback={<Loading />}>
+                <Featured />
+            </Suspense>
+            <Suspense fallback={<Loading />}>
+                <TopRankings />
+            </Suspense>
+            <Suspense fallback={<Loading />}>
+                <LatestNews />
+            </Suspense>
+        </div>
+    );
 }
