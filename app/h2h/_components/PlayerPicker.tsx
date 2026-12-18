@@ -42,7 +42,7 @@ export default async function PlayerPicker({ tour, slot, first, second, query, r
                 <h2 id="picker-title" className="font-display text-2xl font-bold">
                     Rechercher un joueur {slot}
                 </h2>
-                <Link href={h2hHref({ tour, first, second })} scroll={false} className="text-[13px] text-white/80 hover:text-white hover:underline">
+                <Link href={h2hHref({ tour, first, second })} scroll={false} className="shrink-0 text-[13px] whitespace-nowrap text-white/80 hover:text-white hover:underline">
                     Fermer <span aria-hidden="true">×</span>
                 </Link>
             </div>

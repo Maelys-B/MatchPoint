@@ -36,12 +36,20 @@ export function H2hScore({ h2h, first, second }: H2hRecordProps) {
 
     return (
         <section aria-label="Bilan des confrontations" className="flex flex-col items-center gap-4 rounded-2xl bg-white/5 p-6 text-center md:bg-transparent md:p-0">
-            <p className="font-display text-5xl font-bold text-ball md:hidden">
-                {firstWins} – {secondWins}
-            </p>
-            <p className="text-[13px] text-white/80 md:hidden">
-                {first.lastName} {percent(firstWins, total)} % · {second.lastName} {percent(secondWins, total)} %
-            </p>
+            <div className="flex flex-col items-center gap-2 md:hidden">
+                <p className="text-[13px] text-white/80">
+                    {first.lastName} · {percent(firstWins, total)} %
+                </p>
+                <p className="flex flex-col items-center font-display text-5xl leading-none font-bold text-ball">
+                    <span>{firstWins}</span>
+                    <span aria-hidden="true">–</span>
+                    <span className="sr-only">à</span>
+                    <span>{secondWins}</span>
+                </p>
+                <p className="text-[13px] text-white/80">
+                    {second.lastName} · {percent(secondWins, total)} %
+                </p>
+            </div>
             <dl className="hidden w-full grid-cols-2 md:grid">
                 {sides.map(({ player, wins }) => (
                     <div key={player.id} className="flex flex-col-reverse items-center gap-1">
