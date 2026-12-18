@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { getNews } from "@/lib/espn";
 import { TOURS } from "../_lib/home";
 
@@ -16,9 +17,18 @@ export default async function LatestNews() {
 
     return (
         <section aria-labelledby="news-title" className="flex flex-col gap-6">
-            <h2 id="news-title" className="font-display text-2xl font-bold text-ink md:text-[32px]">
-                À la une
-            </h2>
+            <div className="flex items-baseline justify-between gap-4">
+                <h2 id="news-title" className="font-display text-2xl font-bold text-ink md:text-[32px]">
+                    À la une
+                </h2>
+                <Link
+                    href="/actualites"
+                    className="flex min-h-11 items-center text-[11px] text-muted uppercase hover:text-brand-deep hover:underline focus-visible:outline-2 focus-visible:outline-brand"
+                >
+                    Toutes les actus
+                    <span aria-hidden="true">&nbsp;↗</span>
+                </Link>
+            </div>
             {articles.length > 0 ? (
                 <ul className="grid gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
                     {articles.map(({ tour, article }) => {

@@ -1,4 +1,4 @@
-import type { Tour } from "@/lib/espn";
+import type { CalendarTournament, Tour } from "@/lib/espn";
 import { daysBetween, type SlamDates } from "@/lib/slams";
 import type { EspnCompetition, EspnRank, EspnScoreboardResponse } from "@/lib/types/espn";
 
@@ -53,6 +53,7 @@ export function headline(today: string, slam: SlamDates | null, ranks: EspnRank[
 
 export type LiveMatch = {
     tour: Tour;
+    eventId: string;
     eventName: string;
     match: EspnCompetition;
 };
@@ -67,8 +68,26 @@ export function findLiveMatch(scoreboards: { tour: Tour; scoreboard: EspnScorebo
             event.groupings
                 .flatMap((group) => group.competitions)
                 .filter((match) => match.status.type.state === "in" && match.type.slug.endsWith("-singles"))
-                .map((match) => ({ tour, eventName: event.name, match })),
+                .map((match) => ({ tour, eventId: event.id, eventName: event.name, match })),
         ),
     );
     return live.toSorted((a, b) => rankSum(a.match) - rankSum(b.match))[0];
+}
+
+export type FeaturedTournament = {
+    tournament: CalendarTournament;
+    state: "in" | "pre";
+};
+
+export function findFeaturedTournament(tournaments: CalendarTournament[], now: number): FeaturedTournament | undefined {
+    const current = tournaments
+        .filter((tournament) => Date.parse(tournament.start) <= now && now < Date.parse(tournament.end))
+        .toSorted((a, b) => Number(b.major) - Number(a.major) || Date.parse(a.end) - Date.parse(b.end))[0];
+    if (current) {
+        return { tournament: current, state: "in" };
+    }
+    const next = tournaments
+        .filter((tournament) => Date.parse(tournament.start) > now)
+        .toSorted((a, b) => Date.parse(a.start) - Date.parse(b.start) || Number(b.major) - Number(a.major))[0];
+    return next ? { tournament: next, state: "pre" } : undefined;
 }

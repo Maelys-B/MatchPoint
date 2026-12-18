@@ -1,24 +1,24 @@
 import Link from "next/link";
-import { getRankings, getScoreboard } from "@/lib/espn";
-import type { EspnCompetitor, EspnScoreboardEvent } from "@/lib/types/espn";
+import { connection } from "next/server";
+import { getCalendar, getRankings, getScoreboard } from "@/lib/espn";
+import type { EspnCompetitor } from "@/lib/types/espn";
 import Portrait from "@/components/Portrait";
 import { h2hHref } from "@/app/h2h/_lib/params";
-import { TOURS, findLiveMatch, type LiveMatch } from "../_lib/home";
+import { drawHref, matchHref } from "@/app/tournois/[id]/_lib/href";
+import { TOURS, findFeaturedTournament, findLiveMatch, type FeaturedTournament, type LiveMatch } from "../_lib/home";
 
 const STATE_LABELS = {
-    pre: "À venir",
     in: "En cours",
-    post: "Terminé",
+    pre: "À venir",
 };
 
 export default async function Featured() {
+    await connection();
     const scoreboards = await Promise.all(
         TOURS.map(async (tour) => ({ tour, scoreboard: await getScoreboard(tour).catch(() => null) })),
     );
     const live = findLiveMatch(scoreboards);
-    const events = scoreboards.flatMap(({ tour, scoreboard }) => (scoreboard?.events ?? []).map((event) => ({ tour, event })));
-    const order = { in: 0, pre: 1, post: 2 };
-    const featuredEvent = events.toSorted((a, b) => order[a.event.status?.type.state ?? "pre"] - order[b.event.status?.type.state ?? "pre"])[0];
+    const featured = live ? undefined : await getFeaturedTournament();
 
     return (
         <section aria-labelledby="featured-title" className="flex flex-col gap-6">
@@ -27,13 +27,26 @@ export default async function Featured() {
             </h2>
             {live ? (
                 <LiveCard live={live} />
-            ) : featuredEvent ? (
-                <EventCard event={featuredEvent.event} tour={featuredEvent.tour} />
+            ) : featured ? (
+                <TournamentCard featured={featured} />
             ) : (
-                <p className="rounded-3xl bg-white p-6 text-sm text-muted">Aucun tournoi en cours pour le moment.</p>
+                <p className="rounded-3xl bg-white p-6 text-sm text-muted">Aucun tournoi à l&apos;affiche pour le moment.</p>
             )}
         </section>
     );
+}
+
+async function getFeaturedTournament() {
+    const now = Date.now();
+    const year = new Date(now).getFullYear();
+    const calendars = await Promise.all(
+        TOURS.flatMap((tour) => [year, year + 1].map((season) => getCalendar(tour, season).catch(() => []))),
+    );
+    return findFeaturedTournament(calendars.flat(), now);
+}
+
+function lastName(competitor: EspnCompetitor) {
+    return competitor.athlete.shortName.replace(/^\S+\.\s/, "");
 }
 
 async function LiveCard({ live }: { live: LiveMatch }) {
@@ -69,37 +82,53 @@ async function LiveCard({ live }: { live: LiveMatch }) {
                     VS
                 </span>
             </div>
-            <p className="text-center font-display text-xl font-bold tabular-nums md:text-2xl">
+            <p className="flex flex-wrap items-baseline justify-center gap-x-3 text-center font-display text-xl font-bold tabular-nums md:text-[32px]">
                 <span className="sr-only">Score : </span>
-                {sets.length > 0 ? sets.join(" ") : "0–0"}
+                <span>{lastName(first)}</span>
+                <span>{sets.length > 0 ? sets.join(" ") : "0–0"}</span>
+                <span>{lastName(second)}</span>
             </p>
-            <Link
-                href={h2hHref({ tour: live.tour, first: first.id, second: second.id })}
-                className="mx-auto flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold hover:bg-white hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-                Voir le face-à-face
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+                <Link
+                    href={h2hHref({ tour: live.tour, first: first.id, second: second.id })}
+                    className="flex min-h-11 items-center rounded-full bg-brand px-5 text-sm font-semibold hover:bg-white hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                    Voir le face-à-face
+                </Link>
+                <Link
+                    href={matchHref(live.eventId, live.tour, live.match.id)}
+                    className="flex min-h-11 items-center gap-1 text-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                    Voir le match <span aria-hidden="true">↗</span>
+                </Link>
+            </div>
         </article>
     );
 }
 
-function EventCard({ event, tour }: { event: EspnScoreboardEvent; tour: string }) {
+function TournamentCard({ featured }: { featured: FeaturedTournament }) {
+    const { tournament, state } = featured;
     const dates = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "America/New_York" }).formatRange(
-        new Date(event.date),
-        new Date(event.endDate),
+        new Date(tournament.start),
+        new Date(tournament.end),
     );
-    const state = event.status?.type.state ?? "pre";
 
     return (
         <article className="flex flex-col gap-3 rounded-3xl bg-brand-deep p-5 text-white md:p-8">
             <p className={`w-fit rounded-full px-2.5 py-1 text-[10px] font-bold uppercase ${state === "in" ? "bg-ball text-ink" : "bg-white/15"}`}>
-                {STATE_LABELS[state]} · {tour.toUpperCase()}
+                {STATE_LABELS[state]} · {tournament.tour.toUpperCase()}
             </p>
-            <h3 className="font-display text-2xl leading-tight font-bold md:text-[32px]">{event.name}</h3>
+            <h3 className="font-display text-2xl leading-tight font-bold md:text-[32px]">{tournament.name}</h3>
             <p className="text-sm text-white/80">
                 {dates}
-                {event.venue?.displayName ? ` · ${event.venue.displayName}` : ""}
+                {tournament.city ? ` · ${tournament.city}` : ""}
             </p>
+            <Link
+                href={drawHref(tournament.id, tournament.tour)}
+                className="mt-2 flex min-h-11 w-fit items-center gap-1 rounded-full bg-brand px-5 text-sm font-semibold hover:bg-white hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+                Voir le tournoi <span aria-hidden="true">↗</span>
+            </Link>
         </article>
     );
 }
