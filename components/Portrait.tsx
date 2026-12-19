@@ -9,9 +9,10 @@ type PortraitProps = {
   src?: string;
   size: number;
   fallback?: ReactNode;
+  eager?: boolean;
 };
 
-export default function Portrait({ src, size, fallback }: PortraitProps) {
+export default function Portrait({ src, size, fallback, eager }: PortraitProps) {
   const [failedSrc, setFailedSrc] = useState<string>();
   const hasPhoto = src !== undefined && src !== failedSrc;
 
@@ -32,6 +33,8 @@ export default function Portrait({ src, size, fallback }: PortraitProps) {
       alt=""
       width={size}
       height={size}
+      loading={eager ? "eager" : undefined}
+      fetchPriority={eager ? "high" : undefined}
       onError={() => setFailedSrc(src)}
     />
   );

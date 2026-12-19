@@ -6,7 +6,7 @@ import type { SlamTheme } from "@/lib/theme";
 export default function Header({ autoTheme }: { autoTheme: SlamTheme }) {
   return (
     <header className="relative bg-brand-deep text-white">
-      <CourtLines className="pointer-events-none absolute top-0 left-[41%] w-25 text-white/15 md:left-[58%] md:w-45" />
+      <CourtLines className="pointer-events-none absolute inset-y-0 left-[41%] h-full w-auto text-white/15 md:left-[58%]" />
 
       <a
         href="#contenu"
