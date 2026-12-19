@@ -4,6 +4,7 @@ import Hero from "./_components/Hero";
 import Featured from "./_components/Featured";
 import TopRankings from "./_components/TopRankings";
 import LatestNews from "./_components/LatestNews";
+import MysteryTeaser from "./_components/MysteryTeaser";
 
 export default function Home() {
     return (
@@ -11,6 +12,7 @@ export default function Home() {
             <Suspense fallback={<Loading />}>
                 <Hero />
             </Suspense>
+            <MysteryTeaser />
             <Suspense fallback={<Loading />}>
                 <Featured />
             </Suspense>
