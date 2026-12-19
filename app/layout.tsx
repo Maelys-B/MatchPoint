@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter} from "next/font/google";
 import "./globals.css";
-import { getSlamTheme } from "@/lib/theme"
+import { THEME_SCRIPT, getSlamTheme } from "@/lib/theme"
 import Header from "@/components/Header"
 import Footer from "@/components/Footer"
 import { cacheLife } from "next/cache";
@@ -36,10 +36,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="fr"
       data-slam={theme}
+      suppressHydrationWarning
       className={`${spaceGrotesk.variable} ${inter.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col">
-        <Header />
+        <Header autoTheme={theme} />
         <Suspense fallback={<div aria-hidden="true" className="h-24" />}>
           <TennisNav />
         </Suspense>
