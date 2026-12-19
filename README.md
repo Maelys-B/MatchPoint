@@ -14,7 +14,7 @@ MatchPoint aide un fan de tennis à comprendre un joueur ou un match avant de le
 
 ### Parcours principal
 
-1. J'arrive sur l'**accueil** : titre du jour, joueur du jour, match ou tournoi à l'affiche, top 3 ATP et WTA.
+1. J'arrive sur l'**accueil** : titre du jour, joueur du jour, défi du joueur mystère, match ou tournoi à l'affiche, top 3 ATP et WTA.
 2. J'ouvre le **classement**, je bascule sur WTA ou je cherche un nom.
 3. J'ouvre la **fiche** d'une joueuse : classement, bilan de la saison, forces par surface, prochain tournoi, et l'historique de la saison où chaque match ouvre sa feuille de match.
 4. Je clique sur **« Comparer avec… »** et je choisis son adversaire.
@@ -57,7 +57,7 @@ Sur Vercel, `ACES_API_KEY` est ajoutée dans **Settings → Environment Variable
 
 ## 4. Architecture
 
-Toute la logique d'API vit dans `lib/`. Les pages appellent des fonctions typées et restent des composants serveur. Les composants client (`"use client"`) sont réservés à ce qui a besoin du navigateur : la barre de navigation (page active), le menu de thème, la recherche, l'actualisation du direct et le bouton du solde des crédits.
+Toute la logique d'API vit dans `lib/`. Les pages appellent des fonctions typées et restent des composants serveur. Les composants client (`"use client"`) sont réservés à ce qui a besoin du navigateur : la barre de navigation (page active), le menu de thème, la recherche, l'actualisation du direct, le bouton du solde des crédits et le jeu du joueur mystère.
 
 ### Routes
 
@@ -72,8 +72,11 @@ Toute la logique d'API vit dans `lib/`. Les pages appellent des fonctions typée
 | `/h2h?circuit=atp&joueur1=…&joueur2=…` | Face-à-face entre deux joueurs |
 | `/actualites?circuit=…` | Actualités ESPN, filtrables par circuit |
 | `/credits` | Crédits AcesAPI : solde de la clé à la demande et coût de chaque appel |
+| `/mystere` | Le joueur mystère : un joueur du top 50 ATP ou WTA à deviner chaque jour, en 10 essais et 10 indices, avec l'historique des joueurs trouvés (gardé dans le navigateur) |
 | `/api/surface` | Route serveur qui appelle AcesAPI sans exposer la clé au navigateur |
 | `/api/credits` | Route serveur qui lit le solde AcesAPI de la clé, sans l'exposer |
+| `/api/mystere` | Route serveur du jeu : reçoit les essais, renvoie les indices débloqués et ne donne la réponse qu'en fin de partie |
+| `/api/mystere/portrait` | Photo du joueur du jour, servie par le serveur pour que son adresse ne trahisse pas la réponse |
 
 Les pages dynamiques ont leurs fichiers `loading.tsx`, `error.tsx` et `not-found.tsx`.
 
