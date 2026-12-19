@@ -50,14 +50,14 @@ Puis ouvrir http://localhost:3000.
 
 | Variable | Rôle |
 | --- | --- |
-| `ACES_API_KEY` | Clé AcesAPI, utilisée pour le face-à-face et les résultats par surface. Créez un compte gratuit sur [acesapi.com](https://acesapi.com) pour obtenir la vôtre. Ne la commitez jamais. |
+| `ACES_API_KEY` | Clé AcesAPI, utilisée pour le face-à-face et les résultats par surface. Créez un compte gratuit sur [acesapi.com](https://acesapi.com) pour obtenir la vôtre (500 crédits gratuits par mois). La page `/credits` affiche son solde à la demande. Ne la commitez jamais. |
 | `USE_MOCKS` | `true` pour lancer **sans compte et sans appel réseau** : toutes les données viennent des fichiers JSON de `data/mocks/`, et aucun crédit AcesAPI n'est consommé. `false` pour utiliser les vraies API. |
 
 Sur Vercel, `ACES_API_KEY` est ajoutée dans **Settings → Environment Variables**.
 
 ## 4. Architecture
 
-Toute la logique d'API vit dans `lib/`. Les pages appellent des fonctions typées et restent des composants serveur. Les composants client (`"use client"`) sont réservés à ce qui a besoin du navigateur : la barre de navigation (page active), le menu de thème, la recherche et l'actualisation du direct.
+Toute la logique d'API vit dans `lib/`. Les pages appellent des fonctions typées et restent des composants serveur. Les composants client (`"use client"`) sont réservés à ce qui a besoin du navigateur : la barre de navigation (page active), le menu de thème, la recherche, l'actualisation du direct et le bouton du solde des crédits.
 
 ### Routes
 
@@ -71,7 +71,9 @@ Toute la logique d'API vit dans `lib/`. Les pages appellent des fonctions typée
 | `/tournois/[id]/matchs/[matchId]` | Feuille de match, avec actualisation du direct |
 | `/h2h?circuit=atp&joueur1=…&joueur2=…` | Face-à-face entre deux joueurs |
 | `/actualites?circuit=…` | Actualités ESPN, filtrables par circuit |
+| `/credits` | Crédits AcesAPI : solde de la clé à la demande et coût de chaque appel |
 | `/api/surface` | Route serveur qui appelle AcesAPI sans exposer la clé au navigateur |
+| `/api/credits` | Route serveur qui lit le solde AcesAPI de la clé, sans l'exposer |
 
 Les pages dynamiques ont leurs fichiers `loading.tsx`, `error.tsx` et `not-found.tsx`.
 
@@ -82,7 +84,7 @@ app/                  routes ; chaque page a ses composants dans _components/ et
 components/           composants partagés : Header, TennisNav, ThemeMenu, Footer, Portrait, AutoRefresh…
 lib/
   espn.ts             appels ESPN typés et mis en cache
-  acesapi.ts          appels AcesAPI (clé lue côté serveur uniquement)
+  acesapi.ts          appels AcesAPI et lecture du solde (clé lue côté serveur uniquement)
   mocks.ts            lecture des données simulées (USE_MOCKS)
   slams.ts            dates des Grands Chelems et compte à rebours
   theme.ts            thèmes et choix automatique selon la date
@@ -110,10 +112,11 @@ ESPN ne donne pas la surface des tournois. `lib/data/tournaments.ts` la retrouve
 | ESPN (recherche) | `site.web.api.espn.com/apis/common/v3/search?type=player&sport=tennis` | Recherche de joueurs |
 | AcesAPI | `POST mcp.acesapi.com/v1/get_head_to_head` | Face-à-face |
 | AcesAPI | `POST mcp.acesapi.com/v1/get_surface_splits` | Résultats par surface |
+| AcesAPI | `POST mcp.acesapi.com/v1/get_data_status` | Solde de la clé, lu dans l'en-tête `X-Credits-Remaining` (1 crédit, seulement au clic) |
 
 **Documentation**
 - ESPN : API publique non officielle, sans clé, utilisée avec l'accord du professeur. Liste des endpoints documentée par la communauté : [Public-ESPN-API](https://github.com/pseudo-r/Public-ESPN-API).
-- AcesAPI : [acesapi.com](https://acesapi.com). Chaque appel consomme des crédits. Les réponses sont donc mises en cache une journée, et les appels ne partent que lorsque l'utilisateur ouvre un face-à-face ou un onglet de surface.
+- AcesAPI : [acesapi.com](https://acesapi.com). Chaque appel consomme des crédits. Les réponses sont donc mises en cache une journée, et les appels ne partent que lorsque l'utilisateur ouvre un face-à-face ou un onglet de surface, ou demande son solde sur la page `/credits`.
 
 ## 6. Responsive
 
