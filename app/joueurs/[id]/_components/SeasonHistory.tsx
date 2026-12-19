@@ -15,6 +15,7 @@ import {
 } from "../_lib/history";
 import { roundLabel } from "../_lib/rounds";
 import Portrait from "@/components/Portrait";
+import { matchHref } from "@/app/tournois/[id]/_lib/href";
 import { SURFACE_LABELS, tournamentSurface, type Surface } from "@/lib/data/tournaments";
 
 const arrowClass = "flex size-10 items-center justify-center rounded-lg";
@@ -171,7 +172,7 @@ export default async function SeasonHistory({
                             <li key={match.id}>
                                 {opponent ? (
                                     <Link
-                                        href={`/joueurs/${opponent.id}?circuit=${tour}`}
+                                        href={matchHref(event.id, tour, match.id)}
                                         className="group flex min-h-14 items-center gap-2 rounded-xl bg-brand-soft px-3 py-2.5 hover:bg-brand/15 min-[360px]:gap-3 md:gap-5 md:px-4"
                                     >
                                         {content}

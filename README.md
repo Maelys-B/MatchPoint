@@ -16,7 +16,7 @@ MatchPoint aide un fan de tennis à comprendre un joueur ou un match avant de le
 
 1. J'arrive sur l'**accueil** : titre du jour, joueur du jour, match ou tournoi à l'affiche, top 3 ATP et WTA.
 2. J'ouvre le **classement**, je bascule sur WTA ou je cherche un nom.
-3. J'ouvre la **fiche** d'une joueuse : classement, bilan de la saison, forces par surface, prochain tournoi.
+3. J'ouvre la **fiche** d'une joueuse : classement, bilan de la saison, forces par surface, prochain tournoi, et l'historique de la saison où chaque match ouvre sa feuille de match.
 4. Je clique sur **« Comparer avec… »** et je choisis son adversaire.
 5. La page **face-à-face** affiche leurs duels passés et leurs résultats par surface.
 
