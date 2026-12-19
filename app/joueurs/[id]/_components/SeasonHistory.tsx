@@ -132,7 +132,7 @@ export default async function SeasonHistory({
                                     </span>
                                     <span className="text-[11px] text-muted">{roundLabel(match.round.description)}</span>
                                 </span>
-                                <span className="flex shrink-0 gap-2 font-display text-[13px] font-bold text-brand-deep tabular-nums md:text-base">
+                                <span className="flex shrink-0 gap-1.5 font-display text-[13px] font-bold text-brand-deep tabular-nums min-[360px]:gap-2 md:text-base">
                                     {score
                                         ? score.map((set, index) => (
                                               <span key={index}>
@@ -172,13 +172,13 @@ export default async function SeasonHistory({
                                 {opponent ? (
                                     <Link
                                         href={`/joueurs/${opponent.id}?circuit=${tour}`}
-                                        className="group flex min-h-14 items-center gap-3 rounded-xl bg-brand-soft px-3 py-2.5 hover:bg-brand/15 md:gap-5 md:px-4"
+                                        className="group flex min-h-14 items-center gap-2 rounded-xl bg-brand-soft px-3 py-2.5 hover:bg-brand/15 min-[360px]:gap-3 md:gap-5 md:px-4"
                                     >
                                         {content}
                                         <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-ink transition-transform group-hover:translate-x-0.5" />
                                     </Link>
                                 ) : (
-                                    <div className="flex min-h-14 items-center gap-3 rounded-xl bg-brand-soft px-3 py-2.5 md:gap-5 md:px-4">{content}</div>
+                                    <div className="flex min-h-14 items-center gap-2 rounded-xl bg-brand-soft px-3 py-2.5 min-[360px]:gap-3 md:gap-5 md:px-4">{content}</div>
                                 )}
                             </li>
                         );

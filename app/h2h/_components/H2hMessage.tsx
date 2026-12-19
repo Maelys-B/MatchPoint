@@ -19,7 +19,7 @@ export default function H2hMessage({ eyebrow, title, text, action, href }: H2hMe
             <Link
                 href={href}
                 scroll={false}
-                className="flex min-h-13 min-w-56 items-center rounded-full bg-ball px-5 font-display text-lg font-bold text-brand-deep transition-colors hover:bg-white"
+                className="flex min-h-13 items-center min-[360px]:min-w-56 rounded-full bg-ball px-5 font-display text-lg font-bold text-brand-deep transition-colors hover:bg-white"
             >
                 {action}
             </Link>

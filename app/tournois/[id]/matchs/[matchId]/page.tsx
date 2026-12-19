@@ -33,7 +33,7 @@ const STATUS_BADGES: Record<MatchStatus, { label: string; className: string }> =
 };
 
 const buttonClass =
-    "flex min-h-13 items-center rounded-full px-5 font-display text-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:min-w-90";
+    "flex min-h-13 items-center rounded-full px-5 font-display text-lg font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand md:min-w-80";
 
 function resultLine(match: DrawMatch) {
     const winner = match.players.find((player) => player?.winner);
@@ -142,7 +142,7 @@ async function Match({ params, searchParams }: MatchProps) {
                 </Suspense>
             )}
 
-            <div className="flex flex-col gap-4 md:flex-row">
+            <div className="flex flex-col gap-4 md:flex-row md:flex-wrap">
                 {players.length === 2 && (
                     <Link
                         href={`/h2h?joueur1=${players[0].id}&joueur2=${players[1].id}&circuit=${tour}`}

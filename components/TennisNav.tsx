@@ -112,7 +112,7 @@ export default function TennisNav() {
                     }}
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex min-h-14 items-center rounded-xl px-1.5 pb-5 pt-2 text-sm whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand md:px-3.5 md:text-[15px] ${
+                    className={`flex min-h-14 items-center rounded-xl px-1 pt-2 pb-5 text-[13px] whitespace-nowrap min-[360px]:px-1.5 min-[360px]:text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand md:px-3.5 md:text-[15px] ${
                       active ? "font-semibold text-brand" : "font-medium text-ink/60 hover:text-ink"
                     }`}
                   >
