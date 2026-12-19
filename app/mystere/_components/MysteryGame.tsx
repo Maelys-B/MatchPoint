@@ -156,8 +156,8 @@ export default function MysteryGame({ candidates }: { candidates: Pick<Candidate
             </header>
 
             <div className="grid gap-6 lg:grid-cols-[2fr_3fr]">
-                <section aria-label="Portrait" className={`flex flex-col overflow-hidden rounded-3xl bg-brand lg:col-start-1 lg:self-center ${over ? "lg:row-start-2" : "lg:row-start-1"}`}>
-                    <div className="flex min-h-60 items-end justify-center px-6 pt-8">
+                <section aria-label="Portrait" className={`flex flex-col overflow-hidden rounded-3xl bg-brand lg:col-start-1 lg:self-stretch ${over ? "lg:row-start-2" : "lg:row-start-1"}`}>
+                    <div className="flex min-h-60 flex-1 items-end justify-center px-6 pt-8">
                         {silhouette ? (
                             <Image
                                 unoptimized

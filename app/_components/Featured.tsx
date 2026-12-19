@@ -57,18 +57,18 @@ async function LiveCard({ live }: { live: LiveMatch }) {
     const sets = (first.linescores ?? []).map((set, index) => `${set.value}–${second.linescores?.[index]?.value ?? 0}`);
 
     return (
-        <article className="flex flex-col gap-6 rounded-3xl bg-brand-deep p-5 text-white md:p-8">
+        <article className="flex flex-col gap-4 rounded-3xl bg-brand-deep p-5 text-white md:p-8">
             <div className="flex flex-col gap-2">
                 <p className="w-fit rounded-full bg-ball px-2.5 py-1 text-[10px] font-bold text-ink uppercase">En direct</p>
                 <p className="font-display text-sm font-bold md:text-base">
                     {live.eventName} · {live.match.round.displayName}
                 </p>
             </div>
-            <div className="grid grid-cols-[1fr_auto_1fr] items-end gap-4">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-4">
                 {[first, second].map((competitor, index) => (
-                    <div key={competitor.id} className={`flex flex-col items-center gap-3 ${index === 1 ? "col-start-3" : ""}`}>
-                        <span className="w-28 md:w-40 [&>img]:h-auto [&>img]:w-full">
-                            <Portrait src={headshot(competitor)} size={160} />
+                    <div key={competitor.id} className={`flex flex-col items-center gap-2 ${index === 1 ? "col-start-3" : ""}`}>
+                        <span className="w-full max-w-32 md:max-w-44 lg:max-w-48 [&>img]:h-auto [&>img]:w-full">
+                            <Portrait src={headshot(competitor)} size={192} />
                         </span>
                         <Link
                             href={`/joueurs/${competitor.id}?circuit=${live.tour}`}
@@ -78,7 +78,7 @@ async function LiveCard({ live }: { live: LiveMatch }) {
                         </Link>
                     </div>
                 ))}
-                <span aria-hidden="true" className="col-start-2 row-start-1 self-center font-display text-xl font-bold text-ball">
+                <span aria-hidden="true" className="col-start-2 row-start-1 self-center font-display text-2xl font-bold text-ball md:text-4xl lg:text-5xl">
                     VS
                 </span>
             </div>
