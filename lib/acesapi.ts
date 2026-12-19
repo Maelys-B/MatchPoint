@@ -24,6 +24,47 @@ async function postAces<T>(tool: string, body: Record<string, unknown>): Promise
   return json.data;
 }
 
+export type CreditsResult =
+  | { status: "ok"; remaining: number }
+  | { status: "mock" | "missing-key" | "refused" | "rate-limited" | "unavailable" };
+
+export async function getCredits(): Promise<CreditsResult> {
+  if (USE_MOCKS) {
+    return { status: "mock" };
+  }
+  const key = process.env.ACES_API_KEY;
+  if (!key) {
+    return { status: "missing-key" };
+  }
+
+  const response = await fetch(`${ACES_BASE}/get_data_status`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-api-key": key },
+    body: "{}",
+    cache: "no-store",
+  }).catch(() => null);
+
+  if (!response) {
+    return { status: "unavailable" };
+  }
+  if (response.status === 401 || response.status === 403) {
+    return { status: "refused" };
+  }
+  if (response.status === 429) {
+    return { status: "rate-limited" };
+  }
+  if (response.status === 402) {
+    return { status: "ok", remaining: 0 };
+  }
+
+  const header = response.headers.get("x-credits-remaining");
+  const remaining = Number(header);
+  if (!response.ok || header === null || !Number.isFinite(remaining)) {
+    return { status: "unavailable" };
+  }
+  return { status: "ok", remaining };
+}
+
 export async function getSurfaceSplits(tour: Tour, id: string, season: number): Promise<AcesSurfaceSplitsResponse> {
   "use cache";
   cacheLife("days");
