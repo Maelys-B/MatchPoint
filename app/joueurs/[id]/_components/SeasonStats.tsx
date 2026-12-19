@@ -56,7 +56,7 @@ export default async function SeasonStats({ tour, id, position }: { tour: Tour; 
                                 className={`flex flex-col-reverse justify-end gap-1 rounded-2xl bg-white p-3 md:col-span-1 md:gap-2 md:p-7 ${tile.span}`}
                             >
                                 <dt className="text-[11px] text-muted md:text-[13px]">{tile.label}</dt>
-                                <dd className="font-display text-[28px] leading-tight font-bold text-brand-deep md:text-5xl">{tile.value ?? "—"}</dd>
+                                <dd className="font-display text-[28px] leading-tight font-bold text-brand-deep md:text-3xl lg:text-5xl">{tile.value ?? "—"}</dd>
                             </div>
                         ))}
                     </dl>

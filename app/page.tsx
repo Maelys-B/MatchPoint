@@ -7,7 +7,7 @@ import LatestNews from "./_components/LatestNews";
 
 export default function Home() {
     return (
-        <div className="page-container flex flex-col gap-12 pt-6 pb-16 md:gap-16 md:pt-10 md:pb-24">
+        <div className="page-container flex flex-col gap-16 pt-6 pb-16 md:pt-10 md:pb-24">
             <Suspense fallback={<Loading />}>
                 <Hero />
             </Suspense>

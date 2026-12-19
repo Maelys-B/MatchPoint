@@ -17,7 +17,7 @@ type SearchParams = PageProps<"/classement">["searchParams"];
 
 export default function RankingsPage({ searchParams }: PageProps<"/classement">) {
     return (
-        <section className="page-container flex flex-col gap-10 pt-6 pb-16 md:gap-16 md:pt-10 md:pb-24">
+        <section className="page-container flex flex-col gap-16 pt-6 pb-16 md:pt-10 md:pb-24">
             <Suspense fallback={<Loading />}>
                 <Rankings searchParams={searchParams} />
             </Suspense>

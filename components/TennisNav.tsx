@@ -86,13 +86,13 @@ export default function TennisNav() {
   const mask = `radial-gradient(circle ${NOTCH_RADIUS}px at var(--notch-x) 100%, transparent ${NOTCH_RADIUS - 0.5}px, #000 ${NOTCH_RADIUS}px)`;
 
   return (
-    <nav aria-label="Navigation principale" className="page-container w-full pb-7 pt-3">
+    <nav aria-label="Navigation principale" className="sticky top-0 z-40 mx-auto w-full max-w-330 pb-7 md:static md:px-10 md:pt-3">
       <div className="relative">
         {/* L'ombre s'applique à la barre déjà creusée : le contour suit le creux */}
         <div className="nav-shadow">
           <ul
             ref={listRef}
-            className="relative flex justify-around rounded-[18px] bg-white px-1 md:px-2.5 motion-reduce:transition-none!"
+            className="relative flex justify-around bg-white px-1 md:rounded-[18px] md:px-2.5 motion-reduce:transition-none!"
             style={
               {
                 "--notch-x": `${tracker.x}px`,
@@ -112,7 +112,7 @@ export default function TennisNav() {
                     }}
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className={`flex min-h-14 items-center rounded-xl px-1.5 pb-5 pt-2 text-xs whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand md:px-3.5 md:text-[15px] ${
+                    className={`flex min-h-14 items-center rounded-xl px-1 pt-2 pb-5 text-[13px] whitespace-nowrap min-[360px]:px-1.5 min-[360px]:text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand md:px-3.5 md:text-[15px] ${
                       active ? "font-semibold text-brand" : "font-medium text-ink/60 hover:text-ink"
                     }`}
                   >

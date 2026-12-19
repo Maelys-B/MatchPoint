@@ -19,7 +19,7 @@ const TITLES = {
 
 export default function TournamentsPage({ searchParams }: PageProps<"/tournois">) {
     return (
-        <section className="page-container flex flex-col gap-10 pt-6 pb-16 md:gap-16 md:pt-10 md:pb-24">
+        <section className="page-container flex flex-col gap-16 pt-6 pb-16 md:pt-10 md:pb-24">
             <Suspense fallback={<Loading />}>
                 <Calendar searchParams={searchParams} />
             </Suspense>
