@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Palette } from "lucide-react";
 import CourtLines from "@/components/CourtLines";
+import ThemeMenu from "@/components/ThemeMenu";
+import type { SlamTheme } from "@/lib/theme";
 
-export default function Header() {
+export default function Header({ autoTheme }: { autoTheme: SlamTheme }) {
   return (
     <header className="relative bg-brand-deep text-white">
-      <CourtLines className="pointer-events-none absolute top-0 left-[41%] w-25 text-white/15 md:left-[58%] md:w-45" />
+      <CourtLines className="pointer-events-none absolute inset-y-0 left-[41%] h-full w-auto text-white/15 md:left-[58%]" />
 
       <a
         href="#contenu"
@@ -25,13 +26,7 @@ export default function Header() {
           </p>
           <p className="text-xs tracking-wide uppercase md:hidden">ATP / WTA</p>
 
-          <button
-            type="button"
-            aria-label="Choisir le thème"
-            className="flex size-11 items-center justify-center rounded-full hover:bg-white/10"
-          >
-            <Palette aria-hidden="true" className="size-6" />
-          </button>
+          <ThemeMenu autoTheme={autoTheme} />
         </div>
       </div>
     </header>
