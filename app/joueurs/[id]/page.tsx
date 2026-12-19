@@ -23,7 +23,7 @@ const HANDS: Record<string, string> = {
 
 export default function PlayerPage({ params, searchParams }: PageProps<"/joueurs/[id]">) {
     return (
-        <section className="page-container flex flex-col gap-6 pt-6 pb-16 md:gap-8 md:pt-10 md:pb-24">
+        <section className="page-container flex flex-col gap-16 pt-6 pb-16 md:gap-8 md:pt-10 md:pb-24">
             <Suspense fallback={<Loading />}>
                 <Player params={params} searchParams={searchParams} />
             </Suspense>
@@ -55,13 +55,15 @@ async function Player({ params, searchParams }: PlayerProps) {
 
     return (
         <>
-            <PlayerSearch key={query} id={id} tour={tour} query={query} />
+            <div className="flex flex-col gap-6 md:gap-8">
+                <PlayerSearch key={query} id={id} tour={tour} query={query} />
 
-            {query && (
-                <Suspense fallback={<Loading />}>
-                    <PlayerSearchResults query={query} />
-                </Suspense>
-            )}
+                {query && (
+                    <Suspense fallback={<Loading />}>
+                        <PlayerSearchResults query={query} />
+                    </Suspense>
+                )}
+            </div>
 
             <article className="flex flex-col gap-6 md:flex-row md:items-center md:gap-10 lg:gap-16">
                 <span className="relative aspect-16/15 w-full shrink-0 overflow-hidden rounded-2xl bg-brand md:w-80 lg:w-120 [&>img]:size-full [&>img]:object-cover [&>img]:object-bottom">

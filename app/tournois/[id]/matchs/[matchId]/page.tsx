@@ -51,7 +51,7 @@ function resultLine(match: DrawMatch) {
 
 export default function MatchPage({ params, searchParams }: PageProps<"/tournois/[id]/matchs/[matchId]">) {
     return (
-        <section className="page-container flex flex-col gap-12 pt-6 pb-16 md:gap-16 md:pt-10 md:pb-24">
+        <section className="page-container flex flex-col gap-16 pt-6 pb-16 md:pt-10 md:pb-24">
             <Suspense fallback={<Loading />}>
                 <Match params={params} searchParams={searchParams} />
             </Suspense>

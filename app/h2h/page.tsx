@@ -26,7 +26,7 @@ const pillClass =
 
 export default function H2hPage({ searchParams }: PageProps<"/h2h">) {
     return (
-        <section data-surface="dark" className="page-container flex flex-col gap-12 pt-6 pb-16 text-white md:gap-20 md:pt-10 md:pb-24">
+        <section data-surface="dark" className="page-container flex flex-col gap-16 pt-6 pb-16 text-white md:gap-20 md:pt-10 md:pb-24">
             <Suspense fallback={<Loading />}>
                 <H2h searchParams={searchParams} />
             </Suspense>

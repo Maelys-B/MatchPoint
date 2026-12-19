@@ -86,7 +86,7 @@ export default function TennisNav() {
   const mask = `radial-gradient(circle ${NOTCH_RADIUS}px at var(--notch-x) 100%, transparent ${NOTCH_RADIUS - 0.5}px, #000 ${NOTCH_RADIUS}px)`;
 
   return (
-    <nav aria-label="Navigation principale" className="sticky top-0 z-40 mx-auto w-full max-w-330 pb-7 md:px-10 md:pt-3">
+    <nav aria-label="Navigation principale" className="sticky top-0 z-40 mx-auto w-full max-w-330 pb-7 md:static md:px-10 md:pt-3">
       <div className="relative">
         {/* L'ombre s'applique à la barre déjà creusée : le contour suit le creux */}
         <div className="nav-shadow">
