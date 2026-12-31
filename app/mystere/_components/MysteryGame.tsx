@@ -10,7 +10,7 @@ import FoundHistory, { type Found } from "./FoundHistory";
 const STORAGE_KEY = "matchpoint-mystere";
 const HISTORY_KEY = "matchpoint-mystere-historique";
 const MAX_TRIES = 10;
-const SILHOUETTE_CLUE = 8;
+const SILHOUETTE_CLUE = 7;
 const SKIP = "passe";
 
 type Saved = { date: string; game?: string; guesses: string[] };
@@ -163,9 +163,9 @@ export default function MysteryGame({ candidates }: { candidates: Pick<Candidate
                                 unoptimized
                                 src={state.portrait}
                                 alt={over && state.answer ? `Portrait de ${state.answer.name}` : "Silhouette du joueur mystère"}
-                                width={320}
-                                height={240}
-                                className={`h-auto w-full max-w-80 transition-[filter] duration-700 ${over ? "" : "brightness-0"}`}
+                                width={600}
+                                height={436}
+                                className={`h-auto w-[125%] max-w-150 shrink-0 transition-[filter] duration-700 ${over ? "" : "brightness-0"}`}
                                 onError={(event) => {
                                     event.currentTarget.src = "/silhouette.svg";
                                 }}
