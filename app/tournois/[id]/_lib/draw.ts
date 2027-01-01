@@ -1,4 +1,4 @@
-import type { DrawMatch, DrawPlayer } from "@/lib/espn";
+import type { DrawMatch, DrawPlayer, DrawPosition } from "@/lib/espn";
 import type { ParamValue } from "@/lib/params";
 
 export type Slot = DrawMatch | null;
@@ -9,13 +9,14 @@ export type DrawRound = {
     long: string;
     upcoming: string;
     bracket: boolean;
+    linked?: boolean;
     qualifying?: boolean;
     slots: Slot[];
 };
 
 const GROUP_ROUNDS = ["Group Stage", "Round Robin"];
 
-const NAMED_ROUNDS: Record<number, Omit<DrawRound, "slots" | "bracket" | "qualifying">> = {
+const NAMED_ROUNDS: Record<number, Omit<DrawRound, "slots" | "bracket" | "linked" | "qualifying">> = {
     1: { key: "finale", short: "Finale", long: "Finale", upcoming: "La finale approche." },
     2: { key: "demies", short: "Demies", long: "Demi-finales", upcoming: "Les demies approchent." },
     4: { key: "quarts", short: "Quarts", long: "Quarts de finale", upcoming: "Les quarts approchent." },
@@ -24,7 +25,7 @@ const NAMED_ROUNDS: Record<number, Omit<DrawRound, "slots" | "bracket" | "qualif
 
 type Pending = DrawMatch | null | "open";
 
-function byDate(a: DrawMatch, b: DrawMatch) {
+export function byDate(a: DrawMatch, b: DrawMatch) {
     if (!a.date || !b.date) {
         return a.roundId - b.roundId || Number(a.id) - Number(b.id);
     }
@@ -150,7 +151,10 @@ function topMatches(labelled: DrawMatch[], pool: DrawMatch[], roundIds: number[]
     return finished.length > 0 ? finished : top;
 }
 
-function buildBracket(all: DrawMatch[]): Slot[][] {
+// linked : les matchs de ce tour mènent de façon sûre à ceux du tour suivant.
+type Level = { slots: Slot[]; linked: boolean };
+
+function buildBracket(all: DrawMatch[]): Level[] {
     const matches = withValidDates(all);
     const labelled = withoutDuplicates(matches.filter((match) => match.round)).toSorted(byDate);
     const mainDrawStart = labelled.find((match) => match.date)?.date.slice(0, 10) ?? "";
@@ -164,7 +168,7 @@ function buildBracket(all: DrawMatch[]): Slot[][] {
         return [];
     }
     const used = new Set(first.map((match) => match.id));
-    const levels: Slot[][] = [first];
+    const levels: Level[] = [{ slots: first, linked: false }];
     let pending: Pending[] = first;
 
     for (let level = 1; level < depth; level++) {
@@ -180,6 +184,7 @@ function buildBracket(all: DrawMatch[]): Slot[][] {
             );
         });
         const spare = labelled.filter((match) => !used.has(match.id) && match.roundId === roundIds[level]);
+        let linked = true;
         const filled = next.map((slot) => {
             if (slot !== "open") {
                 return slot;
@@ -187,6 +192,8 @@ function buildBracket(all: DrawMatch[]): Slot[][] {
             const match = spare.shift();
             if (match) {
                 used.add(match.id);
+                // ESPN ne dit pas où mène ce match : sa place est devinée, sauf si aucun joueur n'est encore connu.
+                linked &&= playerIds(match).length === 0;
             }
             return match ?? "open";
         });
@@ -194,7 +201,7 @@ function buildBracket(all: DrawMatch[]): Slot[][] {
         if (found * 2 < filled.length) {
             break;
         }
-        levels.unshift(filled.map((slot) => (slot === "open" ? null : slot)));
+        levels.unshift({ slots: filled.map((slot) => (slot === "open" ? null : slot)), linked });
         pending = filled;
     }
     return levels;
@@ -224,29 +231,113 @@ function buildQualifying(all: DrawMatch[]): DrawRound[] {
     }));
 }
 
+// Construit l'arbre à partir du tirage officiel. Renvoie null au moindre désaccord entre les matchs et les places.
+function buildOfficialBracket(all: DrawMatch[], positions: DrawPosition[]): Level[] | null {
+    const matches = withoutDuplicates(withValidDates(all).filter((match) => match.round)).toSorted(byDate);
+    const roundIds = [...new Set(matches.map((match) => match.roundId))].sort((a, b) => a - b);
+    const officialRounds = [...new Set(positions.map((entry) => entry.round))].sort((a, b) => a - b);
+    if (roundIds.length === 0 || roundIds.length !== officialRounds.length) {
+        return null;
+    }
+
+    const levels: Level[] = [];
+    let previous = new Map<string, number>();
+
+    for (const [index, roundId] of roundIds.entries()) {
+        const places = positions.filter((entry) => entry.round === officialRounds[index]);
+        const slots: Slot[] = Array(2 ** (roundIds.length - 1 - index)).fill(null);
+        const current = new Map<string, number>();
+        const unknown: DrawMatch[] = [];
+
+        for (const match of matches.filter((candidate) => candidate.roundId === roundId)) {
+            const ids = playerIds(match);
+            const official = places.find((entry) => entry.matchId === match.id || entry.players.some((id) => ids.includes(id)))?.position;
+            const expected = ids.flatMap((id) => (previous.has(id) ? [Math.ceil(previous.get(id)! / 2)] : []));
+            const position = official ?? expected[0];
+
+            if (position === undefined) {
+                if (ids.length > 0) {
+                    return null;
+                }
+                unknown.push(match);
+                continue;
+            }
+            if (position > slots.length || slots[position - 1] || expected.some((other) => other !== position)) {
+                return null;
+            }
+            slots[position - 1] = match;
+            ids.forEach((id) => current.set(id, position));
+        }
+
+        const free = places.map((entry) => entry.position).filter((position) => position <= slots.length && !slots[position - 1]);
+        if (unknown.length > free.length) {
+            return null;
+        }
+        unknown.forEach((match, order) => {
+            slots[free[order] - 1] = match;
+        });
+        levels.push({ slots, linked: true });
+        previous = current;
+    }
+    return levels;
+}
+
 const MIN_INFERRED_ROUNDS = 4;
 
-export function buildRounds(all: DrawMatch[]): DrawRound[] {
+export function buildRounds(all: DrawMatch[], positions: DrawPosition[] = []): DrawRound[] {
     const matches = all.filter((match) => !isQualifying(match));
     const labelled = matches.some((match) => match.round);
     const inferred = labelled ? [] : buildBracket(matches);
     const inGroup = isGroupStage(matches);
+    const mainDraw = matches.filter((match) => !inGroup(match));
     const group = inferred.length >= MIN_INFERRED_ROUNDS ? [] : matches.filter(inGroup);
-    const bracket = inferred.length >= MIN_INFERRED_ROUNDS ? inferred : buildBracket(matches.filter((match) => !inGroup(match)));
+    const bracket = inferred.length >= MIN_INFERRED_ROUNDS ? inferred : (buildOfficialBracket(mainDraw, positions) ?? buildBracket(mainDraw));
 
     const groupRound =
         bracket.length > 0
             ? { key: "poules", short: "Poules", long: "Phase de poules", upcoming: "Les poules approchent." }
             : { key: "matchs", short: "Matchs", long: "Matchs disponibles", upcoming: "Le prochain match approche." };
-    const top = bracket.at(-1) ?? [];
+    const top = bracket.at(-1)?.slots ?? [];
     const topSize = top.length > 1 ? (ROUND_SIZES[top[0]?.round ?? ""] ?? top.length) : 1;
-    const bracketRounds = bracket.map((slots, index) => ({
+    const bracketRounds = bracket.map(({ slots, linked }, index) => ({
         ...roundLabels(topSize * 2 ** (bracket.length - 1 - index), index + 1),
         bracket: true,
+        linked,
         slots,
     }));
     const groupRounds = group.length > 0 ? [{ ...groupRound, bracket: false, slots: group.toSorted(byDate) }] : [];
     return [...buildQualifying(all.filter(isQualifying)), ...groupRounds, ...bracketRounds];
+}
+
+export function hasUnknownLinks(rounds: DrawRound[]) {
+    return rounds.slice(0, -1).some((round) => round.bracket && !round.linked);
+}
+
+const COLUMNS = 3;
+
+// Tours affichés côte à côte avec le tour sélectionné : seulement ceux dont les liens sont sûrs.
+export function visibleRounds(rounds: DrawRound[], selected: number) {
+    const start = Math.max(0, Math.min(selected, rounds.length - COLUMNS));
+    let from = selected;
+    let to = selected;
+    while (from > start && rounds[from - 1].linked) {
+        from--;
+    }
+    while (to < start + COLUMNS - 1 && to < rounds.length - 1 && rounds[to].linked) {
+        to++;
+    }
+    return rounds.slice(from, to + 1).map((round, index) => ({ round, index: from + index }));
+}
+
+// Joueur exempté de 1er tour : il occupe la place vide, et on le retrouve au tour suivant.
+export function byePlayer(rounds: DrawRound[], roundIndex: number, slotIndex: number) {
+    const round = rounds[roundIndex];
+    if (!round.linked || round.slots[slotIndex] || !round.slots.some((match) => match?.round === "Round 1")) {
+        return null;
+    }
+    const player = rounds[roundIndex + 1]?.slots[Math.floor(slotIndex / 2)]?.players[slotIndex % 2] ?? null;
+    const played = round.slots.some((match) => match && player && playerIds(match).includes(player.id));
+    return played ? null : player;
 }
 
 export function isTbd(match: DrawMatch) {

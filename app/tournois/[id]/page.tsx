@@ -8,7 +8,7 @@ import { toTour } from "@/lib/params";
 import { findSlam, toDayKey } from "@/lib/slams";
 import { SURFACE_LABELS, tournamentSurface } from "@/lib/data/tournaments";
 import { categoryLabel, isOngoing, longDates } from "../_lib/calendar";
-import { toRoundIndex } from "./_lib/draw";
+import { toRoundIndex, visibleRounds } from "./_lib/draw";
 import { getTournament } from "./_lib/tournament";
 import { drawHref } from "./_lib/href";
 import Bracket from "./_components/Bracket";
@@ -41,6 +41,7 @@ async function Tournament({ params, searchParams }: TournamentProps) {
 
     const { entry, tour, rounds } = tournament;
     const selected = toRoundIndex(search.tour, rounds);
+    const shown = rounds.length > 0 ? visibleRounds(rounds, selected).length : 0;
 
     const live = isOngoing(entry, toDayKey(new Date(), "Europe/Paris"));
     const slam = findSlam(id);
@@ -104,8 +105,9 @@ async function Tournament({ params, searchParams }: TournamentProps) {
                         </ul>
                     </nav>
                     <p className="text-[11px] text-muted">
-                        {rounds[selected].bracket && <span className="hidden lg:inline">3 tours affichés à la fois · </span>}
+                        {shown > 1 && <span className="hidden lg:inline">{shown} tours affichés à la fois · </span>}
                         Sélectionnez un match pour voir sa fiche
+                        {shown === 1 && rounds[selected].bracket && " · L'arbre s'affichera quand les adversaires du tour suivant seront connus"}
                     </p>
                     <Bracket rounds={rounds} selected={selected} id={id} tour={tour} />
                 </section>
