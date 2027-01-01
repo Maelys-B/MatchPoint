@@ -104,7 +104,7 @@ async function Tournament({ params, searchParams }: TournamentProps) {
                         </ul>
                     </nav>
                     <p className="text-[11px] text-muted">
-                        <span className="hidden lg:inline">3 tours affichés à la fois · </span>
+                        {rounds[selected].bracket && <span className="hidden lg:inline">3 tours affichés à la fois · </span>}
                         Sélectionnez un match pour voir sa fiche
                     </p>
                     <Bracket rounds={rounds} selected={selected} id={id} tour={tour} />

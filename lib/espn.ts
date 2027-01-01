@@ -262,7 +262,5 @@ export async function getDraw(tour: Tour, eventId: string, start: string, end: s
   const event = scoreboard.events.find((candidate) => candidate.id === eventId);
   const competitions = event?.groupings?.find((group) => group.grouping.slug === singles)?.competitions ?? [];
 
-  return competitions
-    .filter((competition) => !competition.round?.displayName.startsWith("Qualifying"))
-    .map(toDrawMatch);
+  return competitions.map(toDrawMatch);
 }
