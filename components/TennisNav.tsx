@@ -13,20 +13,16 @@ const LINKS = [
   { href: "/actualites", label: "Actus" },
 ] as const;
 
-/** Diamètre de la balle, en pixels */
 const BALL_SIZE = 22;
-/** Espace entre la balle et le bord du creux, identique sur le dessus et les côtés */
 const NOTCH_GAP = 6;
-/** Rayon du creux : cercle centré sur la balle, donc écart constant tout autour */
 const NOTCH_RADIUS = BALL_SIZE / 2 + NOTCH_GAP;
-/** Animation commune au creux et à la balle */
 const EASE = "550ms cubic-bezier(0.34, 1.4, 0.64, 1)";
 
 type TrackerState = {
-  x: number;        // centre de l'onglet actif, en px depuis le bord gauche de la barre
-  rotation: number; // rotation cumulée de la balle (effet « roule »)
+  x: number;
+  rotation: number;
   visible: boolean;
-  animate: boolean; // false au premier affichage et au redimensionnement
+  animate: boolean;
 };
 
 function isActive(pathname: string, href: string): boolean {
@@ -42,7 +38,6 @@ export default function TennisNav() {
 
   const activeIndex = LINKS.findIndex((link) => isActive(pathname, link.href));
 
-  // Calcule où placer le creux et la balle : sous le centre de l'onglet actif
   const placeTracker = useCallback(
     (animate: boolean) => {
       const link = linkRefs.current[activeIndex];
@@ -54,7 +49,6 @@ export default function TennisNav() {
 
       setTracker((prev) => {
         const shouldAnimate = animate && prev.visible;
-        // Une balle qui roule fait un tour complet tous les π × diamètre pixels
         const turn = shouldAnimate ? ((x - prev.x) / (Math.PI * BALL_SIZE)) * 360 : 0;
         return { x, rotation: prev.rotation + turn, visible: true, animate: shouldAnimate };
       });
@@ -62,18 +56,13 @@ export default function TennisNav() {
     [activeIndex],
   );
 
-  // Dernière version de placeTracker, lue par le ResizeObserver sans le recréer
   const placeTrackerRef = useRef(placeTracker);
 
-  // Changement de page : le creux et la balle glissent
   useLayoutEffect(() => {
     placeTrackerRef.current = placeTracker;
     placeTracker(true);
   }, [placeTracker]);
 
-  // Changement de largeur (rotation d'écran, zoom) : repositionnement sans animation.
-  // Créé une seule fois : le recréer à chaque page relancerait son premier appel,
-  // qui couperait l'animation en cours.
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
@@ -82,13 +71,11 @@ export default function TennisNav() {
     return () => observer.disconnect();
   }, []);
 
-  // Le creux : un masque circulaire centré sur --notch-x, au ras du bord bas de la barre
   const mask = `radial-gradient(circle ${NOTCH_RADIUS}px at var(--notch-x) 100%, transparent ${NOTCH_RADIUS - 0.5}px, #000 ${NOTCH_RADIUS}px)`;
 
   return (
     <nav aria-label="Navigation principale" className="sticky top-0 z-40 mx-auto w-full max-w-330 pb-7 md:static md:px-10 md:pt-3">
       <div className="relative">
-        {/* L'ombre s'applique à la barre déjà creusée : le contour suit le creux */}
         <div className="nav-shadow">
           <ul
             ref={listRef}
@@ -131,7 +118,6 @@ export default function TennisNav() {
           </ul>
         </div>
 
-        {/* La balle, posée dans le creux : décorative, ignorée par les lecteurs d'écran */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-0 top-full h-0 w-0 motion-reduce:transition-none!"

@@ -67,7 +67,7 @@ Toute la logique d'API vit dans `lib/`. Les pages appellent des fonctions typée
 | `/classement?circuit=atp` | Classement ATP ou WTA, avec recherche (`q`), filtres et pagination |
 | `/joueurs/[id]?circuit=atp` | Fiche d'un joueur |
 | `/tournois` | Calendrier de la saison et archives |
-| `/tournois/[id]?circuit=atp&tour=…` | Tableau d'un tournoi, tour par tour |
+| `/tournois/[id]?circuit=atp&tour=…` | Tableau d'un tournoi, tour par tour, qualifications comprises |
 | `/tournois/[id]/matchs/[matchId]` | Feuille de match, avec actualisation du direct |
 | `/h2h?circuit=atp&joueur1=…&joueur2=…` | Face-à-face entre deux joueurs |
 | `/actualites?circuit=…` | Actualités ESPN, filtrables par circuit |
@@ -106,16 +106,23 @@ ESPN ne donne pas la surface des tournois. `lib/data/tournaments.ts` la retrouve
 | API | Endpoint | Utilisé pour |
 | --- | --- | --- |
 | ESPN (site) | `site.api.espn.com/apis/site/v2/sports/tennis/{atp\|wta}/rankings` | Classements |
+| ESPN (core) | `…/leagues/{atp\|wta}/rankings`, puis `…/tennis/athletes/{id}` pour chaque joueur | Classement de secours, quand le classement habituel est vide |
 | ESPN (site) | `…/{atp\|wta}/scoreboard` (avec ou sans `?dates=`) | Tournois en cours, calendrier, tableaux, scores en direct |
 | ESPN (site) | `…/{atp\|wta}/news` | Actualités |
 | ESPN (core) | `sports.core.api.espn.com/v2/sports/tennis/leagues/{atp\|wta}/athletes/{id}` | Fiche joueur |
 | ESPN (core) | `…/seasons/{année}/types/2/athletes/{id}/statistics` | Statistiques de la saison |
 | ESPN (core) | `…/seasons/{année}/athletes/{id}/eventlog` | Historique des matchs de la saison |
 | ESPN (core) | `…/events/{id}` | Détail d'un tournoi |
+| ESPN (page web) | `www.espn.com/tennis/bracket/_/year/{année}/tournamentId/{id}/type/{1\|2}` | Place de chaque match dans le tirage |
 | ESPN (recherche) | `site.web.api.espn.com/apis/common/v3/search?type=player&sport=tennis` | Recherche de joueurs |
 | AcesAPI | `POST mcp.acesapi.com/v1/get_head_to_head` | Face-à-face |
 | AcesAPI | `POST mcp.acesapi.com/v1/get_surface_splits` | Résultats par surface |
 | AcesAPI | `POST mcp.acesapi.com/v1/get_data_status` | Solde de la clé, lu dans l'en-tête `X-Credits-Remaining` (1 crédit, seulement au clic) |
+
+**Quand ESPN ne suffit pas**
+- **Classement vide** : en début d'année, ESPN peut renvoyer un classement sans joueurs. Le site reprend alors le dernier classement publié, reconstitué joueur par joueur, et revérifie environ toutes les heures.
+- **Tirage d'un tournoi** : l'API donne les matchs, mais pas quel match mène à quel autre. Leur place est lue dans la page web du tableau, seulement quand des adversaires ne sont pas encore connus. Si cette page est indisponible, change de format ou contredit les matchs, le tour s'affiche en liste, sans traits, plutôt qu'avec des liens devinés.
+- **Dates des matchs** : tant qu'un horaire n'est pas fixé, le jour affiché est la date provisoire d'ESPN.
 
 **Documentation**
 - ESPN : API publique non officielle, sans clé, utilisée avec l'accord du professeur. Liste des endpoints documentée par la communauté : [Public-ESPN-API](https://github.com/pseudo-r/Public-ESPN-API).
@@ -129,7 +136,7 @@ Le site est conçu **mobile-first**, de 320 à 1920 px, sans défilement horizon
 | --- | --- | --- |
 | **< 768 px** (mobile) | Une seule colonne. La barre de navigation reste collée en haut de l'écran, sur toute la largeur, avec « H2H » au lieu de « Face-à-face ». Le tableau d'un tournoi affiche un tour à la fois, avec des onglets. | Sous 768 px, les 5 onglets ne tiennent avec leurs libellés complets qu'en réduisant le texte sous 14 px, et deux colonnes de contenu deviennent trop étroites pour les noms longs (« Auger-Aliassime »). |
 | **≥ 768 px** (`md:`) | Mise en page en colonnes : face-à-face en 3 colonnes (joueur · statistiques · joueur), fiche joueur avec la photo à côté des infos, accueil et classement sur 2 colonnes, actualités sur 2 colonnes. La barre de navigation n'est plus collante. | À partir de 768 px, le tableau du classement affiche ses colonnes et les noms longs sans être coupés, et chaque colonne garde une largeur de lecture confortable. |
-| **≥ 1024 px** (`lg:`) | Tableau d'un tournoi : les tours s'affichent côte à côte, reliés par des traits. Actualités sur 3 colonnes. Photo du joueur agrandie. | Trois tours de cartes de match, avec leurs traits de liaison, ont besoin d'environ 1 000 px pour rester lisibles. En dessous, on garde un tour à la fois. |
+| **≥ 1024 px** (`lg:`) | Tableau d'un tournoi : les tours s'affichent côte à côte, reliés par des traits, et les joueurs exemptés de 1er tour occupent leur place dans l'arbre. Les qualifications restent en liste. Actualités sur 3 colonnes. Photo du joueur agrandie. | Trois tours de cartes de match, avec leurs traits de liaison, ont besoin d'environ 1 000 px pour rester lisibles. En dessous, on garde un tour à la fois. |
 
 **Accessibilité de base** : navigation au clavier avec contour de focus visible, lien « Aller au contenu », cibles d'au moins 44 px, `aria-current` sur la page active, animations coupées si l'utilisateur a activé `prefers-reduced-motion`.
 

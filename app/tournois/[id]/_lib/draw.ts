@@ -151,7 +151,6 @@ function topMatches(labelled: DrawMatch[], pool: DrawMatch[], roundIds: number[]
     return finished.length > 0 ? finished : top;
 }
 
-// linked : les matchs de ce tour mènent de façon sûre à ceux du tour suivant.
 type Level = { slots: Slot[]; linked: boolean };
 
 function buildBracket(all: DrawMatch[]): Level[] {
@@ -192,7 +191,6 @@ function buildBracket(all: DrawMatch[]): Level[] {
             const match = spare.shift();
             if (match) {
                 used.add(match.id);
-                // ESPN ne dit pas où mène ce match : sa place est devinée, sauf si aucun joueur n'est encore connu.
                 linked &&= playerIds(match).length === 0;
             }
             return match ?? "open";
@@ -231,7 +229,6 @@ function buildQualifying(all: DrawMatch[]): DrawRound[] {
     }));
 }
 
-// Construit l'arbre à partir du tirage officiel. Renvoie null au moindre désaccord entre les matchs et les places.
 function buildOfficialBracket(all: DrawMatch[], positions: DrawPosition[]): Level[] | null {
     const matches = withoutDuplicates(withValidDates(all).filter((match) => match.round)).toSorted(byDate);
     const roundIds = [...new Set(matches.map((match) => match.roundId))].sort((a, b) => a - b);
@@ -315,7 +312,6 @@ export function hasUnknownLinks(rounds: DrawRound[]) {
 
 const COLUMNS = 3;
 
-// Tours affichés côte à côte avec le tour sélectionné : seulement ceux dont les liens sont sûrs.
 export function visibleRounds(rounds: DrawRound[], selected: number) {
     const start = Math.max(0, Math.min(selected, rounds.length - COLUMNS));
     let from = selected;
@@ -329,7 +325,6 @@ export function visibleRounds(rounds: DrawRound[], selected: number) {
     return rounds.slice(from, to + 1).map((round, index) => ({ round, index: from + index }));
 }
 
-// Joueur exempté de 1er tour : il occupe la place vide, et on le retrouve au tour suivant.
 export function byePlayer(rounds: DrawRound[], roundIndex: number, slotIndex: number) {
     const round = rounds[roundIndex];
     if (!round.linked || round.slots[slotIndex] || !round.slots.some((match) => match?.round === "Round 1")) {

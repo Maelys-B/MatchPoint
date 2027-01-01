@@ -105,7 +105,6 @@ function birthCity(summary?: string) {
     return summary?.split(",")[0]?.trim() || undefined;
 }
 
-// Lève une erreur si un tournoi est indisponible, pour ne pas garder en cache un résultat incomplet.
 async function bestSlamResult(tour: Tour, id: string, year: number): Promise<string | null> {
     "use cache";
     cacheLife("days");

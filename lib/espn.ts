@@ -50,7 +50,6 @@ async function fetchRankedAthlete(rank: EspnCoreRankingResponse["ranks"][number]
   };
 }
 
-// Dernier classement publié, reconstitué joueur par joueur : utilisé quand ESPN renvoie un classement vide (début d'année).
 async function fetchLastRankings(tour: Tour): Promise<EspnRankingsResponse> {
   const list = await fetchEspn<EspnRefsResponse>(`${ESPN_CORE_BASE}/${tour}/rankings`);
   const ref = list.items[0]?.$ref;
@@ -302,7 +301,6 @@ function toDrawMatch(competition: EspnCompetition): DrawMatch {
   };
 }
 
-// Place d'un match dans le tirage officiel : round croissant jusqu'à la finale, position à partir de 1.
 export type DrawPosition = {
   round: number;
   position: number;
@@ -323,7 +321,6 @@ function parsePositions(html: string): DrawPosition[] {
   }));
 }
 
-// L'API d'ESPN ne dit pas quel match mène à quel autre : la place dans le tirage n'existe que sur la page web du tableau.
 export async function getDrawPositions(tour: Tour, eventId: string): Promise<DrawPosition[]> {
   "use cache";
   cacheLife("hours");
