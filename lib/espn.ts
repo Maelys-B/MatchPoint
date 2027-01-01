@@ -5,6 +5,7 @@ import type { EspnCoreAthleteResponse, EspnCoreRankingResponse, EspnRank, EspnRe
 const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/tennis";
 const ESPN_CORE_BASE = "https://sports.core.api.espn.com/v2/sports/tennis/leagues";
 const ESPN_ATHLETES = "https://sports.core.api.espn.com/v2/sports/tennis/athletes";
+const ESPN_BRACKET = "https://www.espn.com/tennis/bracket/_";
 const ESPN_SEARCH = "https://site.web.api.espn.com/apis/common/v3/search";
 
 export type Tour = "atp" | "wta";
@@ -299,6 +300,44 @@ function toDrawMatch(competition: EspnCompetition): DrawMatch {
     note: competition.notes?.map((note) => note.text).join(" ") || undefined,
     players: [toDrawPlayer(competitors[0]), toDrawPlayer(competitors[1])],
   };
+}
+
+// Place d'un match dans le tirage officiel : round croissant jusqu'à la finale, position à partir de 1.
+export type DrawPosition = {
+  round: number;
+  position: number;
+  matchId?: string;
+  players: string[];
+};
+
+function parsePositions(html: string): DrawPosition[] {
+  const slam = [...html.matchAll(/"bracketLocation":(\d+),"matchupId":"(\d+)","roundId":(\d+)/g)];
+  if (slam.length > 0) {
+    return slam.map(([, position, matchId, round]) => ({ round: Number(round), position: Number(position), matchId, players: [] }));
+  }
+  const games = html.matchAll(/class="game round-(-?\d+)[^"]*" data-draw-order="(\d+)"([\s\S]*?)(?=class="game round-|$)/g);
+  return [...games].map(([, round, position, content]) => ({
+    round: Number(round),
+    position: Number(position),
+    players: [...content.matchAll(/\/player\/_\/id\/(\d+)/g)].map((match) => match[1]),
+  }));
+}
+
+// L'API d'ESPN ne dit pas quel match mène à quel autre : la place dans le tirage n'existe que sur la page web du tableau.
+export async function getDrawPositions(tour: Tour, eventId: string): Promise<DrawPosition[]> {
+  "use cache";
+  cacheLife("hours");
+
+  if (USE_MOCKS) {
+    return [];
+  }
+  const [tournamentId, year] = eventId.split("-");
+  const url = `${ESPN_BRACKET}/year/${year}/tournamentId/${tournamentId}/type/${tour === "atp" ? 1 : 2}`;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`ESPN a répondu ${response.status} pour ${url}`);
+  }
+  return parsePositions(await response.text());
 }
 
 function toEspnDay(date: string) {
