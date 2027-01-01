@@ -9,12 +9,13 @@ export type DrawRound = {
     long: string;
     upcoming: string;
     bracket: boolean;
+    qualifying?: boolean;
     slots: Slot[];
 };
 
 const GROUP_ROUNDS = ["Group Stage", "Round Robin"];
 
-const NAMED_ROUNDS: Record<number, Omit<DrawRound, "slots" | "bracket">> = {
+const NAMED_ROUNDS: Record<number, Omit<DrawRound, "slots" | "bracket" | "qualifying">> = {
     1: { key: "finale", short: "Finale", long: "Finale", upcoming: "La finale approche." },
     2: { key: "demies", short: "Demies", long: "Demi-finales", upcoming: "Les demies approchent." },
     4: { key: "quarts", short: "Quarts", long: "Quarts de finale", upcoming: "Les quarts approchent." },
@@ -199,9 +200,34 @@ function buildBracket(all: DrawMatch[]): Slot[][] {
     return levels;
 }
 
+function isQualifying(match: DrawMatch) {
+    return match.round.startsWith("Qualifying");
+}
+
+function qualifyingLabels(round: string) {
+    const number = round.match(/\d/)?.[0];
+    if (!number) {
+        return { key: "qualifs-finale", short: "Qualifs · Fin", long: "Qualifications · Dernier tour", upcoming: "Le dernier tour des qualifications approche." };
+    }
+    const label = number === "1" ? "1er tour" : `${number}e tour`;
+    return { key: `qualifs-${number}`, short: `Qualifs · ${number}`, long: `Qualifications · ${label}`, upcoming: `Le ${label} des qualifications approche.` };
+}
+
+function buildQualifying(all: DrawMatch[]): DrawRound[] {
+    const matches = withoutDuplicates(withValidDates(all)).toSorted(byDate);
+    const names = new Map(matches.toSorted((a, b) => a.roundId - b.roundId).map((match) => [match.roundId, match.round]));
+    return [...names].map(([roundId, name]) => ({
+        ...qualifyingLabels(name),
+        bracket: false,
+        qualifying: true,
+        slots: matches.filter((match) => match.roundId === roundId),
+    }));
+}
+
 const MIN_INFERRED_ROUNDS = 4;
 
-export function buildRounds(matches: DrawMatch[]): DrawRound[] {
+export function buildRounds(all: DrawMatch[]): DrawRound[] {
+    const matches = all.filter((match) => !isQualifying(match));
     const labelled = matches.some((match) => match.round);
     const inferred = labelled ? [] : buildBracket(matches);
     const inGroup = isGroupStage(matches);
@@ -220,7 +246,7 @@ export function buildRounds(matches: DrawMatch[]): DrawRound[] {
         slots,
     }));
     const groupRounds = group.length > 0 ? [{ ...groupRound, bracket: false, slots: group.toSorted(byDate) }] : [];
-    return [...groupRounds, ...bracketRounds];
+    return [...buildQualifying(all.filter(isQualifying)), ...groupRounds, ...bracketRounds];
 }
 
 export function isTbd(match: DrawMatch) {
@@ -231,8 +257,13 @@ export function isFinished(match: DrawMatch) {
     return match.state === "post" && match.completed;
 }
 
+function mainDrawStarted(rounds: DrawRound[]) {
+    return rounds.some((round) => !round.qualifying && round.slots.some((match) => match && (match.state === "in" || isFinished(match))));
+}
+
 export function currentRound(rounds: DrawRound[]) {
-    const index = rounds.findIndex((round) => round.slots.some((match) => match && !isFinished(match)));
+    const started = mainDrawStarted(rounds);
+    const index = rounds.findIndex((round) => !(started && round.qualifying) && round.slots.some((match) => match && !isFinished(match)));
     return index === -1 ? rounds.length - 1 : index;
 }
 
@@ -274,7 +305,9 @@ export function matchScore(match: DrawMatch) {
 }
 
 export function nextMatch(rounds: DrawRound[]) {
+    const started = mainDrawStarted(rounds);
     return rounds
+        .filter((round) => !(started && round.qualifying))
         .flatMap((round) => round.slots.filter((match): match is DrawMatch => match !== null && match.state === "pre").map((match) => ({ match, round })))
         .sort((a, b) => byDate(a.match, b.match))[0];
 }

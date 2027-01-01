@@ -14,7 +14,8 @@ function Card({ kicker, title, children }: { kicker: string; title: string; chil
 }
 
 export default function NextUp({ rounds }: { rounds: DrawRound[] }) {
-    const last = rounds.at(-1)?.slots ?? [];
+    const lastRound = rounds.at(-1);
+    const last = lastRound && !lastRound.qualifying ? lastRound.slots : [];
     const final = last.length === 1 ? last[0] : null;
 
     if (final && isFinished(final)) {
