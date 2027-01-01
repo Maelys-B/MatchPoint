@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { connection } from "next/server";
-import { getRankings } from "@/lib/espn";
+import { getRanks } from "@/app/h2h/_lib/players";
 import { getNextSlam, toDayKey } from "@/lib/slams";
 import { headline, otherTour, playerOfTheDay, tourOfTheDay } from "../_lib/home";
 import PlayerOfTheDay from "./PlayerOfTheDay";
@@ -11,15 +11,14 @@ export default async function Hero() {
     const dayTour = tourOfTheDay(today);
     const titleTour = otherTour(dayTour);
 
-    const [slam, dayRankings, titleRankings] = await Promise.all([
+    const [slam, dayRanks, titleRanks] = await Promise.all([
         getNextSlam(today).catch(() => null),
-        getRankings(dayTour),
-        getRankings(titleTour),
+        getRanks(dayTour),
+        getRanks(titleTour),
     ]);
 
-    const titleRanks = titleRankings.rankings[0].ranks;
     const { eyebrow, title, subtitle } = headline(today, slam, titleRanks);
-    const player = playerOfTheDay(today, dayRankings.rankings[0].ranks);
+    const player = playerOfTheDay(today, dayRanks);
 
     return (
         <section aria-labelledby="home-title" className="grid gap-8 md:grid-cols-2 md:items-center lg:gap-16">
