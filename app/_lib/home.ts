@@ -29,24 +29,26 @@ export function formatPoints(points: number) {
 
 export function headline(today: string, slam: SlamDates | null, ranks: EspnRank[]) {
     const [first, second] = ranks;
-    const leader = first.athlete.lastName;
-    const subtitle = second ? `${formatPoints(first.points - second.points)} points séparent le n°1 du n°2.` : undefined;
+    const leader = first?.athlete.lastName;
+    const subtitle = first && second ? `${formatPoints(first.points - second.points)} points séparent le n°1 du n°2.` : undefined;
+
+    const lead = leader ? ` : ${leader} en tête` : "";
 
     if (!slam) {
-        return { eyebrow: undefined, title: `${leader} en tête du classement`, subtitle };
+        return { eyebrow: undefined, title: leader ? `${leader} en tête du classement` : "Le tennis au jour le jour", subtitle };
     }
     if (today < slam.start) {
         const days = daysBetween(today, slam.start);
         return {
             eyebrow: `J–${days} · ${slam.name}`,
-            title: `J–${days} avant ${slam.withArticle} : ${leader} en tête`,
+            title: `J–${days} avant ${slam.withArticle}${lead}`,
             subtitle,
         };
     }
     const day = daysBetween(slam.start, today) + 1;
     return {
         eyebrow: `En cours · ${slam.name}`,
-        title: `${slam.name}, jour ${day} : ${leader} en tête`,
+        title: `${slam.name}, jour ${day}${lead}`,
         subtitle,
     };
 }

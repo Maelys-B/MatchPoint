@@ -46,6 +46,37 @@ export type EspnRankingsResponse = {
   rankings: EspnRanking[];
 };
 
+export type EspnRefsResponse = {
+  items: EspnRef[];
+};
+
+export type EspnCoreRankingResponse = {
+  lastUpdated: string;
+  ranks: {
+    current: number;
+    previous: number;
+    points: number;
+    trend: string;
+    athlete: EspnRef;
+  }[];
+};
+
+export type EspnCoreAthleteResponse = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  displayName: string;
+  shortName: string;
+  age?: number;
+  flag?: EspnFlag;
+  headshot?: {
+    href: string;
+  };
+  citizenshipCountry?: {
+    abbreviation: string;
+  };
+};
+
 export type EspnStatus = {
   period: number;
   type: {

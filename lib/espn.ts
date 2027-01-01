@@ -1,9 +1,10 @@
 import { cacheLife } from "next/cache";
 import { USE_MOCKS, readMock } from "./mocks";
-import type { EspnRankingsResponse, EspnScoreboardResponse, EspnNewsResponse, EspnSearchResponse, EspnAthleteResponse, EspnAthleteStatsResponse, EspnEventsResponse, EspnEventLogResponse, EspnEventResponse, EspnCompetition, EspnCompetitor, EspnScoreboardEvent } from "./types/espn";
+import type { EspnCoreAthleteResponse, EspnCoreRankingResponse, EspnRank, EspnRefsResponse, EspnRankingsResponse, EspnScoreboardResponse, EspnNewsResponse, EspnSearchResponse, EspnAthleteResponse, EspnAthleteStatsResponse, EspnEventsResponse, EspnEventLogResponse, EspnEventResponse, EspnCompetition, EspnCompetitor, EspnScoreboardEvent } from "./types/espn";
 
 const ESPN_BASE = "https://site.api.espn.com/apis/site/v2/sports/tennis";
 const ESPN_CORE_BASE = "https://sports.core.api.espn.com/v2/sports/tennis/leagues";
+const ESPN_ATHLETES = "https://sports.core.api.espn.com/v2/sports/tennis/athletes";
 const ESPN_SEARCH = "https://site.web.api.espn.com/apis/common/v3/search";
 
 export type Tour = "atp" | "wta";
@@ -20,14 +21,68 @@ async function fetchEspn<T>(url: string): Promise<T> {
   return (await response.json()) as T;
 }
 
+const ATHLETES_BATCH = 25;
+
+async function fetchRankedAthlete(rank: EspnCoreRankingResponse["ranks"][number]): Promise<EspnRank | null> {
+  const id = rank.athlete.$ref.match(/athletes\/(\d+)/)?.[1];
+  const athlete = id ? await fetchEspn<EspnCoreAthleteResponse>(`${ESPN_ATHLETES}/${id}`).catch(() => null) : null;
+  if (!athlete) {
+    return null;
+  }
+  return {
+    current: rank.current,
+    previous: rank.previous,
+    points: rank.points,
+    trend: rank.trend,
+    athlete: {
+      id: athlete.id,
+      firstName: athlete.firstName,
+      lastName: athlete.lastName,
+      displayName: athlete.displayName,
+      shortname: athlete.shortName,
+      flag: athlete.flag?.href ?? "",
+      flagAltText: athlete.flag?.alt ?? "",
+      headshot: athlete.headshot?.href,
+      age: athlete.age ?? 0,
+      citizenshipCountry: athlete.citizenshipCountry?.abbreviation ?? "",
+    },
+  };
+}
+
+// Dernier classement publié, reconstitué joueur par joueur : utilisé quand ESPN renvoie un classement vide (début d'année).
+async function fetchLastRankings(tour: Tour): Promise<EspnRankingsResponse> {
+  const list = await fetchEspn<EspnRefsResponse>(`${ESPN_CORE_BASE}/${tour}/rankings`);
+  const ref = list.items[0]?.$ref;
+  if (!ref) {
+    throw new Error(`Aucun classement ${tour} disponible`);
+  }
+  const ranking = await fetchEspn<EspnCoreRankingResponse>(ref.replace("http://", "https://"));
+
+  const ranks: EspnRank[] = [];
+  for (let start = 0; start < ranking.ranks.length; start += ATHLETES_BATCH) {
+    const batch = await Promise.all(ranking.ranks.slice(start, start + ATHLETES_BATCH).map(fetchRankedAthlete));
+    ranks.push(...batch.filter((rank) => rank !== null));
+  }
+  if (ranks.length === 0) {
+    throw new Error(`Aucun classement ${tour} disponible`);
+  }
+  return { rankings: [{ name: tour.toUpperCase(), update: ranking.lastUpdated, ranks }] };
+}
+
 export async function getRankings(tour: Tour): Promise<EspnRankingsResponse> {
   "use cache";
-  cacheLife("days");
 
   if (USE_MOCKS) {
+    cacheLife("days");
     return readMock<EspnRankingsResponse>(`espn-rankings-${tour}.json`);
   }
-  return fetchEspn<EspnRankingsResponse>(`${ESPN_BASE}/${tour}/rankings`);
+  const current = await fetchEspn<EspnRankingsResponse>(`${ESPN_BASE}/${tour}/rankings`).catch(() => null);
+  if (current?.rankings?.[0]?.ranks?.length) {
+    cacheLife("days");
+    return current;
+  }
+  cacheLife("hours");
+  return fetchLastRankings(tour);
 }
 
 export async function getScoreboard(tour: Tour): Promise<EspnScoreboardResponse> {

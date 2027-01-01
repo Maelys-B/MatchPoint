@@ -2,11 +2,12 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
-import { getAthlete, getRankings, headshotUrl } from "@/lib/espn";
+import { getAthlete, headshotUrl } from "@/lib/espn";
 import Portrait from "@/components/Portrait";
 import { countryName } from "@/lib/data/countries";
 import Loading from "@/components/Loading";
 import { toQuery, toTour } from "@/lib/params";
+import { getRanks } from "@/app/h2h/_lib/players";
 import { h2hHref } from "@/app/h2h/_lib/params";
 import SeasonStats from "./_components/SeasonStats";
 import NextTournament from "./_components/NextTournament";
@@ -42,8 +43,8 @@ async function Player({ params, searchParams }: PlayerProps) {
         notFound();
     }
 
-    const rankings = await getRankings(tour);
-    const rank = rankings.rankings[0].ranks.find((entry) => entry.athlete.id === id);
+    const ranks = await getRanks(tour);
+    const rank = ranks.find((entry) => entry.athlete.id === id);
 
     const country = rank ? countryName(rank.athlete.flagAltText) : undefined;
     const hand = athlete.hand?.displayValue;
@@ -90,7 +91,7 @@ async function Player({ params, searchParams }: PlayerProps) {
                                 {String(rank.current).padStart(2, "0")} · {country}
                             </>
                         ) : (
-                            `Hors top 150 · ${tour.toUpperCase()}`
+                            `${ranks.length > 0 ? "Hors top 150" : "Classement indisponible"} · ${tour.toUpperCase()}`
                         )}
                     </p>
 
