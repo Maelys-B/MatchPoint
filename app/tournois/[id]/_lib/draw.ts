@@ -258,7 +258,7 @@ export function isFinished(match: DrawMatch) {
 }
 
 function mainDrawStarted(rounds: DrawRound[]) {
-    return rounds.some((round) => !round.qualifying && round.slots.some((match) => match && match.state !== "pre"));
+    return rounds.some((round) => !round.qualifying && round.slots.some((match) => match && (match.state === "in" || isFinished(match))));
 }
 
 export function currentRound(rounds: DrawRound[]) {
